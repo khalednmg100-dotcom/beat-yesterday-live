@@ -473,6 +473,17 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
 #menu .mb.towm{border-color:#c77dff88;background:linear-gradient(100deg,#2a1450ee,#1b1740ee 60%)}
 #menu .mb.tagm{border-color:#7ec8ff88;background:linear-gradient(100deg,#0f2a44ee,#1b1740ee 60%)}
 #menu .mb.wbm img,#menu .mb.towm img,#menu .mb.tagm img{border-radius:50%;object-fit:cover}
+.screen:not(#play){zoom:.88}
+#cs,#pfPop,#lbPop,#trr,#rq,#ldg,#upCard,#pgsAsk{zoom:.92}
+.atop b{font-size:20px!important}
+#ups .perk{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:start}
+#ups .perk .h{display:flex;align-items:center;gap:6px}#ups .perk .h b{flex:1}#ups .perk .plv{font-size:11px;font-weight:800;color:#ffe680}
+#ups .perk .e{font-size:11px;opacity:.85;white-space:normal}
+#ups .perk .pbar{height:5px;border-radius:4px;background:#ffffff1a;overflow:hidden}#ups .perk .pbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb23e,#ffe680)}
+#ups .perk .c{align-self:flex-end;display:flex;align-items:center;gap:4px;font-weight:900;font-size:13px;color:#ffe680}
+#ups .perk.poor .c{color:#ff8a8a}#ups .perk.maxed{border-color:#ffd23e88}
+#ups .perk .ski,#ups .perk .sk,#ups .perk .skb{display:none!important}
+#pts,#upNote,.ptsbox{display:none!important}
 #pAll{background:linear-gradient(#7dffa8,#2fbf6a);color:#05210f}
 .side .bar{height:13px;border-radius:7px;background:#00000066;border:1.5px solid #ffffff2e}
 .side .bar i{width:100%;transform-origin:left;will-change:transform} .side.en .bar i{transform-origin:right}
@@ -928,7 +939,7 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
   <section id="shop" class="screen">
     <div class="atop"><button class="ico" id="sBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><b>الشوب</b><span class="coins" hidden><i class="coin"></i><b id="sCoins">0</b></span></div>
     <div class="sgrid">
-      <div class="sxrow"><div class="sxc roll"><div class="sxi"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/av/rookie.webp" alt=""><i>?</i></div><div class="sxt"><b id="rbT">ريرول شخصية</b><small id="rbS"></small></div><button class="sxinfo" id="rbInfo" aria-label="info">i</button><button class="sxb" id="sRoll"><i class="coin"></i>600</button></div><div class="sxc name"><div class="sxi"><span class="idc"><em></em><em></em><em></em></span></div><div class="sxt"><b id="ncT">كارت تغيير اسم</b><small id="ncS"></small></div><button class="sxb" id="sName"><i class="coin"></i>10K</button></div></div>
+      <div class="sxrow"><div class="sxc roll"><div class="sxi"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/comp/phoenix.webp" alt=""><i>?</i></div><div class="sxt"><b id="rbT">ريرول شخصية</b><small id="rbS"></small></div><button class="sxinfo" id="rbInfo" aria-label="info">i</button><button class="sxb" id="sRoll"><i class="coin"></i>600</button></div><div class="sxc name"><div class="sxi"><span class="idc"><em></em><em></em><em></em></span></div><div class="sxt"><b id="ncT">كارت تغيير اسم</b><small id="ncS"></small></div><button class="sxb" id="sName"><i class="coin"></i>10K</button></div></div>
       <div class="scol"><div id="sGrid" class="schars"></div><h4 class="sh">المرافقين <span>واحد بيطير فوقك ويساعدك، وبيندمج مع ضربتك القاضية</span></h4><div id="sComps" class="schars"></div></div>
     </div>
   </section>
@@ -3128,6 +3139,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:101,ar:['ترقيات جديدة بالعملات لكل بطل زي الآيتمز: القوة والتحمّل والرشاقة والذكاء، كل مرة أغلى من اللي قبلها','في الرانكد الخصم بيبقى عنده ترقيات قريبة من بتاعتك عشان يفضل عادل، وفي القصة والبرج والبوص بتحس إنك قويت','النقط القديمة رجعتلك عملات','الريرول في الشوب بقى للمرافقين بس','الخطوط والأزرار بقت أصغر والشكل أبسط'],en:['New coin perks for every hero, like items: Strength, Endurance, Agility and Intelligence, each level costs more','In ranked your opponent gets perks close to yours so it stays fair; in story, tower and the boss you feel the power','Old points were refunded as coins','The shop reroll now gives companions only','Smaller text and buttons for a cleaner look']},
  {v:100,ar:['الرانكد بقى أصعب: البوتات بتلعب أذكى كل ما رانكك يعلى، والنقط بتقل في الفوز وتزيد في الخسارة في الرانكات العالية','الضربة القاضية: سلو موشن أطول وأحلى، ومحدش يقدر يضربك أو يضيّعها وهي شغالة','زرار المتصدرين بيفتح اللوحة الحقيقية جوه اللعبة','بوص الأسبوع والبرج و3 ضد 3 بقى كل واحد ليه زرار في الشاشة الرئيسية بدل شاشة التحديات','المهام اليومية اتشالت من التحديات خالص'],en:['Ranked is harder: bots play smarter as your rank rises, and high ranks give fewer points for wins and take more for losses','Finishers: longer, deeper slow motion, and nobody can hit you or cancel it while it plays','The Leaderboards button opens the real board inside the game','Weekly Boss, Tower and Tag 3v3 each have their own button on the main screen instead of a Challenges screen','Daily quests are fully removed from challenges']},
  {v:99,ar:['لوحة المتصدرين في شاشة الرانكد بقت حقيقية من جوجل بلاي: أعلى رانك، أعلى دمج، وضرر البوص بأسامي اللاعيبة الحقيقية'],en:['The ranked screen leaderboard is now real (Google Play): top rank, top damage and boss damage with real player names']},
  {v:98,ar:['التحديثات بقت بتشتغل على طول بزرار حدّث دلوقتي، من غير ما تقفل اللعبة'],en:['Updates now apply right away with an Update now button, no need to close the game']},
@@ -3905,7 +3917,6 @@ try{pgsUpload=(f=>function(force){return withRealLv(()=>f(force))})(pgsUpload)}c
 switchChar=(f=>function(id){if(S._realLv){lvRestore();const r=f(id);lvSwap();return r}return f(id)})(switchChar);
 achVal=(f=>function(k){if(k==='lvl'&&S._realLv)return total(S._realLv);return f(k)})(achVal);
 startRun=(f=>function(mode){const m=mode||'train';
-  if(m==='train'){lvRestore();return f(mode)}
   lvSwap();let o0=null;if(m==='pvp'&&OPP){o0=OPP.lv0||OPP.lv;OPP.lv0=o0;OPP.lv=roleLv(OPP.char);OPP.hpm=1}
   const r=f(mode);
   try{if(R&&R.P){roleApply(R.P,S.char||'fighter',m==='pvp');R.P.look=lookOf(S._realLv||S.lv)}
@@ -4105,6 +4116,55 @@ function menuChallengeInfo(){try{const W=wbS(),B=wbCur(),T=twS(),r=rankOf(S.tagR
   const c=$('mTagInfo');if(c)c.textContent=LL('تصنيف: ','Rating: ')+tr(r.full);
   const wb=document.querySelector('#mWboss img');if(wb&&B.bn&&!wb.dataset.set){wb.dataset.set=1;wb.src=UI_IMG(B.bn)}}catch(e){}}
 setInterval(()=>{if(document.querySelector('#menu.on'))menuChallengeInfo()},1500);
+
+/* ---------- companion reroll ---------- */
+reroll=function(){if((S.coins||0)<REROLL_COST){sfx('lose');toast(LL('الريرول بـ ','The reroll costs ')+REROLL_COST+LL(' عملة',' coins'));return}
+  const pool=COMP_IDS.filter(id=>COMPS[id]&&COMPS[id].price>0);if(!pool.length)return;S.coins-=REROLL_COST;
+  const w=pool.map(id=>1/Math.max(500,COMPS[id].price));let r=Math.random()*w.reduce((a,b)=>a+b,0),id=pool[0];for(let i=0;i<pool.length;i++){if(r<w[i]){id=pool[i];break}r-=w[i]}
+  S.comps=S.comps||[];const dup=S.comps.includes(id);if(dup)S.coins+=REROLL_BACK;else S.comps.push(id);save();compRollAnim(id,dup);try{renderShop()}catch(e){}};
+function compRollAnim(id,dup){const ov=$('roll');ov.classList.add('on');ov.classList.remove('rev');$('rollTxt').textContent='?';$('rollTxt').style.color='';$('rollSub').textContent='';$('rollOk').hidden=true;$('rollFig').hidden=true;const art=$('rollArt');art.hidden=false;
+  const seq=COMP_IDS.filter(x=>COMPS[x]);let i=Math.floor(Math.random()*seq.length),delay=60;
+  const tick=()=>{art.src='https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/comp/'+seq[i++%seq.length]+'.webp';art.style.filter='brightness(0) drop-shadow(0 0 8px #ffffff66)';sfx('step');delay*=1.17;
+    if(delay<520)setTimeout(tick,delay);else{art.src='https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/comp/'+id+'.webp';art.style.filter='';$('rollTxt').textContent=COMPS[id].name;$('rollTxt').style.color=COMPS[id].col||'#ffe680';
+      $('rollSub').textContent=dup?LL('مكرر · رجعلك ','Duplicate · refunded ')+REROLL_BACK:LL('مرافق جديد!','New companion!');sfx(dup?'up':'morph');$('rollOk').hidden=false;ov.classList.add('rev')}};tick()}
+renderShop=(f=>function(){const r=f.apply(this,arguments);try{const t=$('rbT');if(t)t.textContent=LL('ريرول مرافق','Companion reroll');const e=$('rbS');if(e)e.textContent=LL('مرافق عشوائي · لو مكرر ترجعلك 250','Random companion · duplicates refund 250')}catch(x){}return r})(renderShop);
+
+/* ---------- perks: coin upgrades per hero (item-like, rising price) ---------- */
+const PERK_COST=[300,500,800,1200,1800,2700,4000,6000,9000,13000],PERK_MAX=10;
+const PERK={str:{n:()=>LL('القوة','Strength'),v:.06,d:n=>'+'+Math.round(n*6)+'% '+LL('ضرر','damage')},
+  end:{n:()=>LL('التحمّل','Endurance'),v:.07,d:n=>'+'+Math.round(n*7)+'% '+LL('صحة','health')},
+  spd:{n:()=>LL('الرشاقة','Agility'),v:.035,d:n=>LL('بتمتص ','absorbs ')+(n*3.5).toFixed(1)+'% '+LL('من الضرر','of damage')},
+  int:{n:()=>LL('الذكاء','Intelligence'),v:.08,d:n=>'+'+Math.round(n*8)+'% '+LL('ضرر الضربة القاضية','finisher damage')}};
+function perksOf(id){S.perks=S.perks||{};return S.perks[id]||(S.perks[id]={str:0,spd:0,int:0,end:0})}
+function perkPower(pk){return (pk.str||0)+(pk.spd||0)+(pk.int||0)+(pk.end||0)}
+function perkMirror(pk){const o={};for(const k of KEYS)o[k]=Math.max(0,Math.min(PERK_MAX,(pk[k]||0)+Math.round(Math.random()*2-1)));return o}
+function perkApply(F,pk){if(!F||!pk)return;F.perk=pk;F.hp=F.max=Math.round(F.max*(1+PERK.end.v*(pk.end||0)));F.dmg*=1+PERK.str.v*(pk.str||0)}
+function perkInit(){try{if(S.perkInit)return;let refund=0;const L=S._realLv||S.lv;if(L)for(const k of KEYS)refund+=Math.max(0,(L[k]||1)-1)*5;
+  if(S.prog)for(const id in S.prog){if(id===(S.char||'fighter'))continue;const l=S.prog[id]&&S.prog[id].lv;if(l)for(const k of KEYS)refund+=Math.max(0,(l[k]||1)-1)*5}
+  S.coins=(S.coins||0)+refund;S.perkInit=1;if(refund)setTimeout(()=>toast(LL('الترقيات بقت بالعملات · رجعلك ','Upgrades now cost coins · refunded ')+fmt(refund)+LL(' عملة',' coins')),2500);save()}catch(e){}}
+load=(f=>function(d){f(d);perkInit()})(load);
+startRun=(f=>function(mode){const r=f(mode);try{if(R&&R.P){perkApply(R.P,perksOf(S.char||'fighter'));
+  if((mode==='pvp')&&R.E){OPP.perk=OPP.perk||perkMirror(perksOf(S.char||'fighter'));perkApply(R.E,OPP.perk)}}}catch(e){}return r})(startRun);
+tagNextP=(f=>function(){const r=f.apply(this,arguments);try{if(R&&R.P)perkApply(R.P,perksOf(S.char))}catch(e){}return r})(tagNextP);
+tagFoe=(f=>function(i){const e=f.apply(this,arguments);try{if(e)perkApply(e,perkMirror(perksOf(S.char||'fighter')))}catch(x){}return e})(tagFoe);
+foe=(f=>function(round){if(MODE==='train'&&S._realLv){const g=S.ghost;S.ghost=roleLv(S.char||'fighter');try{return f(round)}finally{S.ghost=g}}return f(round)})(foe);
+step=(f=>function(dt){const P=R&&R.P,E=R&&R.E,ph=P?P.hp:0,eh=E?E.hp:0,u=R&&R.ult&&R.ult.a;const r=f(dt);
+  try{for(const [A,B,ah,bh] of [[P,E,ph,eh],[E,P,eh,ph]]){if(!A||!B||!A.perk)continue;
+    if(A.hp<ah&&A.hp>0&&A.perk.spd)A.hp+= (ah-A.hp)*PERK.spd.v*A.perk.spd;
+    if(u===A&&B.hp<bh&&B.hp>0&&A.perk.int)B.hp-=(bh-B.hp)*PERK.int.v*A.perk.int}}catch(e){}return r})(step);
+/* the four cards on the hero screen become perk cards */
+function perkRender(){try{const id=S.char||'fighter',pk=perksOf(id);for(const k of KEYS){const b=$('up-'+k);if(!b)continue;const n=pk[k]||0,max=n>=PERK_MAX,c=max?0:PERK_COST[n];
+  const nm=b.querySelector('.h b');if(nm)nm.textContent=PERK[k].n();const lv=b.querySelector('.plv');if(lv)lv.textContent=n+'/'+PERK_MAX;
+  const e=b.querySelector('.e');if(e)e.textContent=n?PERK[k].d(n)+(max?'':' → '+PERK[k].d(n+1)):PERK[k].d(1);
+  const bar=b.querySelector('.pbar i');if(bar)bar.style.width=(n/PERK_MAX*100)+'%';
+  const cc=b.querySelector('.c');if(cc)cc.innerHTML=max?LL('أقصى','MAX'):`<i class="coin"></i>${fmt(c)}`;b.disabled=false;b.classList.toggle('poor',!max&&(S.coins||0)<c);b.classList.toggle('maxed',max)}}catch(e){}}
+function perkBuy(k){const id=S.char||'fighter',pk=perksOf(id),n=pk[k]||0;if(n>=PERK_MAX)return;const c=PERK_COST[n];
+  if((S.coins||0)<c){sfx('lose');toast(LL('محتاج ','You need ')+fmt(c)+LL(' عملة',' coins'));return}auInit();S.coins-=c;pk[k]=n+1;save();sfx('up');
+  toast(PERK[k].n()+' '+(n+1)+'/'+PERK_MAX+' · '+PERK[k].d(n+1));perkRender();try{menuProf&&menuProf()}catch(e){}}
+buildUps=function(){const box=$('ups');if(!box)return;box.innerHTML=KEYS.map(k=>`<button class="up perk" id="up-${k}" data-k="${k}"><span class="h"><i class="i"><svg viewBox="0 0 24 24">${STAT[k].i}</svg></i><b></b><span class="plv"></span></span><img class="ski" alt=""><span class="e"></span><span class="sk"></span><span class="skb"><i></i></span><span class="pbar"><i></i></span><span class="c"></span></button>`).join('');
+  if(!box._perk){box._perk=1;box.addEventListener('click',ev=>{const b=ev.target.closest('.perk');if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();perkBuy(b.dataset.k)},true)}perkRender()};
+renderHome=(f=>function(){const r=f.apply(this,arguments);try{if(!document.querySelector('#ups .perk'))buildUps();else perkRender()}catch(e){}return r})(renderHome);
+setTimeout(()=>{try{buildUps()}catch(e){}},0);
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
