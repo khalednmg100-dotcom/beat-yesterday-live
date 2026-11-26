@@ -458,6 +458,21 @@ body.nofx *,body.nofx *::before,body.nofx *::after{filter:none!important;backdro
 .lbt.on{background:linear-gradient(160deg,#ffb23e,#ff8a2a);color:#1a1236;border-color:transparent}
 .lbmsg{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:14px 8px;opacity:.9;font-size:13px}
 .lbme{border-top:1px dashed #ffffff33;margin-top:4px;padding-top:4px}
+body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:radial-gradient(ellipse at center,transparent 38%,#0008 72%,#000c 100%),repeating-conic-gradient(from 0deg at 50% 55%,#ffffff12 0 2deg,transparent 2deg 9deg);animation:ultfx .9s linear infinite}
+@keyframes ultfx{from{filter:hue-rotate(0)}to{filter:hue-rotate(25deg)}}
+#lbPop{position:fixed;inset:0;z-index:9700;background:#05030ecc;display:grid;place-items:center;padding:10px}
+.lbpc{position:relative;width:min(620px,100%);max-height:calc(100% - 8px);overflow:auto;background:linear-gradient(160deg,#241e52,#120e2e);border:1.5px solid #ffb23e88;border-radius:18px;padding:10px 12px}
+.lbx{position:absolute;top:8px;right:8px;width:32px;height:32px;z-index:2}
+#lbBox .row{display:grid;grid-template-columns:52px 1fr auto auto;gap:8px;align-items:center;padding:5px 8px;border-radius:10px;background:#ffffff0a;margin-bottom:4px}
+#lbBox .row.me{background:linear-gradient(90deg,#ffb23e33,#ffffff0a);border:1px solid #ffb23e66}
+#lbBox h4{margin:0 40px 4px 0;color:#ffe680}
+#menu .mbtns{grid-template-columns:repeat(4,1fr)!important;max-width:980px!important;gap:7px!important}
+#menu .mbtns .mb{min-width:0}#menu .mbtns .mb b{font-size:16px}
+#menu .mb.wbm{border-color:#ff5a6e88;background:linear-gradient(100deg,#3a0f1aee,#1b1740ee 60%)}
+#menu .mb.towm{border-color:#c77dff88;background:linear-gradient(100deg,#2a1450ee,#1b1740ee 60%)}
+#menu .mb.tagm{border-color:#7ec8ff88;background:linear-gradient(100deg,#0f2a44ee,#1b1740ee 60%)}
+#menu .mb.wbm img,#menu .mb.towm img,#menu .mb.tagm img{border-radius:50%;object-fit:cover}
 #pAll{background:linear-gradient(#7dffa8,#2fbf6a);color:#05210f}
 .side .bar{height:13px;border-radius:7px;background:#00000066;border:1.5px solid #ffffff2e}
 .side .bar i{width:100%;transform-origin:left;will-change:transform} .side.en .bar i{transform-origin:right}
@@ -848,7 +863,7 @@ body.nofx *,body.nofx *::before,body.nofx *::after{filter:none!important;backdro
       <button class="mb" id="mTrain"><img src="img/ic/str4.webp" alt=""><span class="mt"><b>طوّر مستواك</b><span>درّب نفسك واغلب نسخة امبارح</span></span></button>
       <button class="mb pvp" id="mPvp"><img src="img/ic/ult.webp" alt=""><span class="mt"><b>نافس آخرين</b><span>رانكك: <em id="mRank">برونز III</em></span></span></button>
       <button class="mb storym" id="mStory"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/story.webp" alt=""><span class="mt"><b>القصة</b><span id="mStoryInfo">100 مرحلة وبوص كل 10</span></span></button>
-      <button class="mb modem" id="mModes"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/challenges.webp" alt=""><span class="mt"><b>التحديات</b><span id="mModesInfo"></span></span></button>
+      <button class="mb wbm" id="mWboss"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/boss_iron.webp" alt=""><span class="mt"><b>بوص الأسبوع</b><span id="mWbInfo"></span></span></button><button class="mb towm" id="mTower"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/tower.webp" alt=""><span class="mt"><b>البرج</b><span id="mTwInfo"></span></span></button><button class="mb tagm" id="mTag"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/tag.webp" alt=""><span class="mt"><b>فرق 3 ضد 3</b><span id="mTagInfo"></span></span></button><button class="mb modem" id="mModes" hidden><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/challenges.webp" alt=""><span class="mt"><b>التحديات</b><span id="mModesInfo"></span></span></button>
       <button class="mb tourm" id="mTour"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/tour.webp" alt=""><span class="mt"><b>البطولة</b><span id="mTourInfo">مجموعات وأدوار إقصائية · اكسب الكاس</span></span></button>
     </div>
   </section>
@@ -2742,7 +2757,7 @@ function makeOpp(){const myT=total(S.lv)-4,rp=Math.max(0,Math.round((S.rp||0)+ra
   const hpm=Math.max(.78,Math.min(1.35,Math.pow(Math.max(1,T)/Math.max(1,myT),.7)))*rand(.88,1.12);return{name,lv,rp,style,hpm,char:CHAR_IDS[Math.floor(Math.random()*CHAR_IDS.length)],comp:rp>=100&&Math.random()<.55?COMP_IDS[Math.floor(Math.random()*COMP_IDS.length)]:null,ai:{dodge:.14+.42*sk,block:.2+.32*sk,skill:.45+.35*sk,combo:.3+.5*sk,pace:.85-.5*sk}}}
 function pvpFinish(win){if(R.tour){tourFinish(win);return}
   R.phase='over';R.ult=null;const o=OPP,before=rankOf(S.rp),rel=Math.log(power(o.lv)/power(S.lv));
-  let dRP=win?Math.round(Math.max(12,Math.min(40,24+rel*14))+Math.min(10,(S.streak||0)*2)):-Math.round(Math.max(8,Math.min(20,15-rel*6)));
+  let dRP=(()=>{const f=Math.min(1,rankOf(S.rp||0).idx/RK_TOP);return win?Math.round(Math.max(8,Math.min(32,26-12*f+rel*8))+Math.min(6,(S.streak||0)*1.5)):-Math.round(Math.max(8,Math.min(28,12+14*f-rel*4)))})();
   if(!win&&(S.shield||0)>0){S.shield--;dRP=0;setTimeout(()=>toast('درع الرانك حماك: منقصتش نقط'),600)}bpGain(win?40:12);
   S.rp=Math.max(0,(S.rp||0)+dRP);if(win){S.w=(S.w||0)+1;S.streak=(S.streak||0)+1}else{S.l=(S.l||0)+1;S.streak=0}
   const reward=Math.round((win?70:18)*dayMult(S.day)*intMult(S.lv));S.pts+=reward+R.earned;lastGain=reward+R.earned;save();music(false);sfx(win?'win':'lose');
@@ -3113,6 +3128,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:100,ar:['الرانكد بقى أصعب: البوتات بتلعب أذكى كل ما رانكك يعلى، والنقط بتقل في الفوز وتزيد في الخسارة في الرانكات العالية','الضربة القاضية: سلو موشن أطول وأحلى، ومحدش يقدر يضربك أو يضيّعها وهي شغالة','زرار المتصدرين بيفتح اللوحة الحقيقية جوه اللعبة','بوص الأسبوع والبرج و3 ضد 3 بقى كل واحد ليه زرار في الشاشة الرئيسية بدل شاشة التحديات','المهام اليومية اتشالت من التحديات خالص'],en:['Ranked is harder: bots play smarter as your rank rises, and high ranks give fewer points for wins and take more for losses','Finishers: longer, deeper slow motion, and nobody can hit you or cancel it while it plays','The Leaderboards button opens the real board inside the game','Weekly Boss, Tower and Tag 3v3 each have their own button on the main screen instead of a Challenges screen','Daily quests are fully removed from challenges']},
  {v:99,ar:['لوحة المتصدرين في شاشة الرانكد بقت حقيقية من جوجل بلاي: أعلى رانك، أعلى دمج، وضرر البوص بأسامي اللاعيبة الحقيقية'],en:['The ranked screen leaderboard is now real (Google Play): top rank, top damage and boss damage with real player names']},
  {v:98,ar:['التحديثات بقت بتشتغل على طول بزرار حدّث دلوقتي، من غير ما تقفل اللعبة'],en:['Updates now apply right away with an Update now button, no need to close the game']},
  {v:97,ar:['بانر رانك جديد زي ليج: كل رانك ليه شكل مختلف (أطراف وأجنحة وتاج وهالة) في شاشة المواجهة والبروفايل'],en:['New LoL-style rank banners: every rank has its own shape (points, wings, crown, halo) on the VS screen and profiles']},
@@ -3266,9 +3282,8 @@ function renderModes(){const W=wbS(),B=wbCur(),T=twS();{const h=document.querySe
   $('moGrid').innerHTML=tile('wboss',`<img src="${UI_IMG(B.bn)}" alt="" class="wbimg">`,LL('بوص الأسبوع','Weekly Boss')+': '+LL(B.n[0],B.n[1]),LL('محاولات النهارده ','Tries today ')+(3-W.tries)+'/3 · '+LL('أحسن ضرر ','Best ')+Math.round(W.best*100)+'%',`<div class="motb">${WB_TIER.map((x,i)=>`<i class="${i<W.got?'on':''}">${Math.round(x[0]*100)}% · ${fmt(x[1])}</i>`).join('')}</div>`)+
     tile('wlb',`<img src="${UI_IMG('challenges')}" alt="">`,LL('ترتيب بوص الأسبوع','Weekly boss leaderboard'),LL('أكتر ضرر وأسرع قتل','Most damage and fastest kill'))+
     tile('tower',`<img src="${UI_IMG('tower')}" alt="">`,LL('البرج','The Tower'),LL('الدور ','Floor ')+T.cur+' · '+LL('أعلى دور ','Best ')+T.best,`<div class="motb"><i>${LL('كل دور أصعب · بوص كل 5','Harder every floor · boss every 5')}</i></div>`)+
-    tile('tag',`<img src="${UI_IMG('tag')}" alt="">`,LL('فرق 3 ضد 3','Tag Team 3v3'),LL('تصنيف: ','Rating: ')+tr(rankOf(S.tagRp||0).full)+' · '+LL('أبطالك بيدخلوا ورا بعض','heroes tag in one by one'))+
-    tile('quests',`<img src="${UI_IMG('quests')}" alt="">`,LL('المهام اليومية','Daily Quests'),qReady()?LL('فيه جوايز مستنياك!','Rewards waiting!'):LL('مهام جديدة كل يوم','New quests every day'))}
-$('moGrid').addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(!b)return;const m=b.dataset.mo;if(m==='wboss')wbossPlay();else if(m==='wlb')wbBoard();else if(m==='tower')towerPlay();else if(m==='tag')tagPick();else{sfx('click');show('quests');renderQuests()}});
+    tile('tag',`<img src="${UI_IMG('tag')}" alt="">`,LL('فرق 3 ضد 3','Tag Team 3v3'),LL('تصنيف: ','Rating: ')+tr(rankOf(S.tagRp||0).full)+' · '+LL('أبطالك بيدخلوا ورا بعض','heroes tag in one by one'))}
+$('moGrid').addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(!b)return;const m=b.dataset.mo;if(m==='wboss')wbossPlay();else if(m==='wlb'){LB.kind='boss';lbOpen()}else if(m==='tower')towerPlay();else if(m==='tag')tagPick();else{sfx('click');show('quests');renderQuests()}});
 $('mModes').onclick=()=>{auInit();sfx('click');show('modes');renderModes()};$('moBack').onclick=()=>{sfx('click');show('menu')};
 function engMenu(){try{qS();qBadge();{const b=document.querySelector('#mModes b');if(b)b.textContent=LL('التحديات','Challenges')}const e=$('mModesInfo');if(e)e.textContent=LL('بوص الأسبوع · البرج · 3 ضد 3','Weekly boss · Tower · 3v3');if(streakReady()&&!document.getElementById('nmAsk')&&!document.getElementById('notesBox')&&S.name&&!S._stkShown){S._stkShown=1;setTimeout(()=>{if(mode==='menu'&&!document.getElementById('notesBox')&&!document.getElementById('nmAsk')){show('quests');renderQuests()}else S._stkShown=0},1500)}}catch(e){}}
 
@@ -4050,7 +4065,7 @@ async function lbLoad(kind,force){const id={rank:PGS.ids.lb.rank,dmg:PGS.ids.lb.
 function lbRow(e,kind,me){const nm=(lbUntag(e.tag)||e.name||'?').replace(/[<>&]/g,'');let val;
   if(kind==='rank'){const k=rankOf(e.score||0);val=`<span class="rk" style="color:${k.col}"><img class="rki" src="${rankPic(k)}" alt="">${tr(k.full)}</span><b>${e.score}</b>`}else val=`<span class="rk"></span><b>${fmt(e.score||0)}</b>`;
   const medal=e.rank<=3?['🥇','🥈','🥉'][e.rank-1]:'#'+e.rank;return `<div class="row${me?' me':''} rr"><span class="p">${medal}</span><span class="n">${nm}</span>${val}</div>`}
-async function arenaBoard(){const box=$('aBoard');if(!box)return;const kind=LB.kind;
+async function arenaBoard(el){const box=el&&el.nodeType?el:$('aBoard');if(!box)return;const kind=LB.kind;
   const tabs=`<div class="lbtabs">${[['rank',LL('أعلى رانك','Top rank')],['dmg',LL('أعلى دمج','Top damage')],['boss',LL('ضرر البوص','Boss damage')]].map(([k,t])=>`<button class="lbt${k===kind?' on':''}" data-lb="${k}">${t}</button>`).join('')}</div>`;
   const head=`<h4>${LL('المتصدرين في العالم · Google Play','World leaderboard · Google Play')}</h4>`+tabs;
   if(!PGS.avail){box.innerHTML=head+`<div class="lbmsg">${LL('لوحة المتصدرين الحقيقية شغالة في نسخة اللعبة من جوجل بلاي','The real leaderboard works in the Google Play version of the game')}</div>`;return}
@@ -4062,8 +4077,34 @@ async function arenaBoard(){const box=$('aBoard');if(!box)return;const kind=LB.k
     box.innerHTML=head+rows+mine}
   catch(e){box.innerHTML=head+`<div class="lbmsg">${LL('حدّث اللعبة من جوجل بلاي عشان تشوف اللوحة هنا، أو افتحها من جوجل:','Update the game from Google Play to see the board here, or open it in Google:')}<button class="go alt" id="lbG">${LL('افتح لوحة جوجل','Open Google leaderboard')}</button></div>`;
     const g=$('lbG');if(g)g.onclick=()=>{const id={rank:PGS.ids.lb.rank,dmg:PGS.ids.lb.dmg,boss:PGS.ids.lb.boss}[kind];PGS.P.showLeaderboard({id}).catch(()=>{})}}}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#aBoard [data-lb]');if(!b)return;LB.kind=b.dataset.lb;sfx('click');arenaBoard()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#aBoard [data-lb],#lbBox [data-lb]');if(!b)return;LB.kind=b.dataset.lb;sfx('click');arenaBoard(b.closest('#lbBox')||$('aBoard'))});
 renderArena=(f=>function(){const r=f.apply(this,arguments);try{arenaBoard()}catch(e){}return r})(renderArena);
+
+/* ---------- smarter ranked bots ---------- */
+makeOpp=(f=>function(){const o=f.apply(this,arguments);try{if(o){const fr=Math.min(1,rankOf(S.rp||0).idx/RK_TOP),sk=Math.max(0,Math.min(1,.32+.68*fr+(Math.random()*.1-.05)));
+  o.ai={dodge:.2+.45*sk,block:.25+.35*sk,skill:.5+.35*sk,combo:.4+.5*sk,pace:.8-.5*sk};o.sk=sk}}catch(e){}return o})(makeOpp);
+/* ---------- finishers: untouchable caster, deeper slow motion, screen frame ---------- */
+step=(f=>function(dt){const U=R&&R.ult,A=U&&U.a,hp=A?A.hp:0,ph=U&&U.ph;const r=f(dt);
+  try{if(A&&!A.dead&&R&&R.phase!=='over'){if(A.hp<hp&&A.hp>0)A.hp=hp;else if(A.hp<=0&&hp>0){A.hp=hp;A.dead=false}
+    if(!R.ult&&ph==='charge'&&A.hp>0&&!A.dead&&R.phase==='fight'){A.st='wind';A.kind='special';R.ult=U}}
+    document.body.classList.toggle('ulting',!!(R&&R.ult))}catch(e){}return r})(step);
+slowmo=(f=>function(d,k){if(R&&R.ult){d*=1.6;k=(k||.35)*.75}return f(d,k)})(slowmo);
+ultStart=(f=>function(A){const r=f.apply(this,arguments);try{slowmo(ULT_CHARGE*.9,.55)}catch(e){}return r})(ultStart);
+/* ---------- in-game leaderboard popup ---------- */
+function lbOpen(){document.getElementById('lbPop')?.remove();const d=document.createElement('div');d.id='lbPop';d.innerHTML=`<div class="lbpc"><button class="ico lbx" aria-label="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="lbBox" class="board"></div></div>`;
+  document.body.appendChild(d);d.onclick=e=>{if(e.target===d||e.target.closest('.lbx'))d.remove()};sfx('click');arenaBoard($('lbBox'))}
+pgsUI=(f=>function(){f();try{const al=$('achLb');if(al)al.onclick=()=>lbOpen();const gl=$('gpgLb');if(gl)gl.onclick=()=>lbOpen()}catch(e){}})(pgsUI);
+
+/* ---------- one menu card per challenge ---------- */
+(function(){const on=(id,fn)=>{const b=$(id);if(b)b.onclick=()=>{auInit();sfx('click');fn()}};
+  on('mWboss',()=>{try{wbossPlay()}catch(e){show('modes');renderModes()}});on('mTower',()=>{try{towerPlay()}catch(e){}});on('mTag',()=>{try{tagPick()}catch(e){}})})();
+(function(){try{const t=$('mTour'),w=$('mWboss');if(t&&w&&t.parentElement===w.parentElement)w.parentElement.insertBefore(t,w)}catch(e){}})();
+function menuChallengeInfo(){try{const W=wbS(),B=wbCur(),T=twS(),r=rankOf(S.tagRp||0);
+  const a=$('mWbInfo');if(a)a.textContent=LL(B.n[0],B.n[1])+' · '+LL('محاولات ','Tries ')+(3-W.tries)+'/3';
+  const b=$('mTwInfo');if(b)b.textContent=LL('الدور ','Floor ')+T.cur+' · '+LL('أعلى دور ','Best ')+(T.best||0);
+  const c=$('mTagInfo');if(c)c.textContent=LL('تصنيف: ','Rating: ')+tr(r.full);
+  const wb=document.querySelector('#mWboss img');if(wb&&B.bn&&!wb.dataset.set){wb.dataset.set=1;wb.src=UI_IMG(B.bn)}}catch(e){}}
+setInterval(()=>{if(document.querySelector('#menu.on'))menuChallengeInfo()},1500);
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
