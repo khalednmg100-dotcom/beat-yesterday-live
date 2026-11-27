@@ -515,7 +515,7 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
 .ucut .ucb{position:absolute;left:-10%;right:-10%;top:30%;height:40%;transform:skewY(-7deg);background:linear-gradient(90deg,#0b0920f2,#1b1240f2 60%,#0b0920f2);
   border-top:3px solid var(--uc);border-bottom:3px solid var(--uc);box-shadow:0 0 30px var(--uc);animation:ucIn 1.15s cubic-bezier(.2,.9,.2,1) forwards;overflow:hidden}
 .ucut .ucl{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,#ffffff22 22px 24px,transparent 24px 60px);animation:ucLines .35s linear infinite;opacity:.8}
-.ucut img{position:absolute;left:12%;top:-12%;height:250%;transform:skewY(7deg);filter:drop-shadow(0 0 14px var(--uc));animation:ucArt 1.15s ease-out forwards}
+.ucut img{position:absolute;left:12%;top:-12%;height:250%;transform:skewY(7deg);will-change:translate,opacity;animation:ucArt 1.15s ease-out forwards}
 .ucut b{position:absolute;right:12%;top:50%;transform:translateY(-50%) skewY(7deg);font-family:var(--display);font-size:34px;font-weight:400;color:#fff;
   text-shadow:0 0 12px var(--uc),3px 3px 0 #000;letter-spacing:1px;animation:ucTxt 1.15s ease-out forwards;white-space:nowrap}
 .ucut.foe .ucb{transform:skewY(7deg)}.ucut.foe img{left:auto;right:12%;transform:skewY(-7deg) scaleX(-1)}.ucut.foe b{right:auto;left:12%;transform:translateY(-50%) skewY(-7deg)}
@@ -544,6 +544,15 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
 #hSheet .hsk img{width:40px;height:40px;border-radius:10px}#hSheet .hsk small{font-size:10px;line-height:1.15}
 #hSheet .hsbt{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}#hSheet .hsbt button{flex:1;min-width:110px;padding:9px 10px;font-size:14px}
 #hSheet .hsx{position:absolute;top:6px;inset-inline-end:8px;background:none;border:0;color:#fff;font-size:18px;cursor:pointer;z-index:1}
+#tagAr{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;gap:8px;padding:10px 14px;background:radial-gradient(120% 90% at 50% 20%,#2a1c5a,#0b0920 75%);color:#fff}
+#tagAr .ta-top{display:flex;align-items:center;gap:12px}#tagAr .ta-top b{font-family:var(--display);font-weight:400;font-size:24px;color:#ffd23e}#tagAr .ta-top span{margin-inline-start:auto;font-size:12px;opacity:.85}
+#tagAr .ta-back{width:36px;height:36px;border-radius:50%;border:1.5px solid #ffffff33;background:#ffffff12;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+#tagAr .ta-body{flex:1;min-height:0;display:flex;gap:12px}#tagAr .ta-left{flex:0 0 32%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:16px;background:#1b1740;border:1.5px solid #ffb23e66;padding:8px}
+#tagAr .ta-left .rbn{height:150px;width:auto}#tagAr .ta-rk{font-size:20px}#tagAr .ta-bar{width:80%;height:8px;border-radius:5px;background:#ffffff1a;overflow:hidden}#tagAr .ta-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23e,#ffb23e)}
+#tagAr .ta-left small{font-size:11px;opacity:.8}#tagAr .ta-board{flex:1;min-width:0}#tagAr .ta-board h4{margin:0 0 6px;color:#cfc8ff}
+#tagAr .ta-go{align-self:center;min-width:280px;padding:12px 20px;font-size:17px}
+#arena .rankbox.ta-left>:not(.ta-wrap){display:none!important}#arena .rankbox .ta-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}#arena .rankbox.ta-left{border:1.5px solid #ffb23e66}#arena .rankbox.ta-left .rbn{height:150px;width:auto}#arena .rankbox .ta-rk{font-size:20px}
+#arena .rankbox .ta-bar{width:80%;height:8px;border-radius:5px;background:#ffffff1a;overflow:hidden}#arena .rankbox .ta-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23e,#ffb23e)}#arena .rankbox small{font-size:11px;opacity:.8}
 #pAll{background:linear-gradient(#7dffa8,#2fbf6a);color:#05210f}
 .side .bar{height:13px;border-radius:7px;background:#00000066;border:1.5px solid #ffffff2e}
 .side .bar i{width:100%;transform-origin:left;will-change:transform} .side.en .bar i{transform-origin:right}
@@ -3176,7 +3185,7 @@ function storyFoe(){const st=stS().cur,ci=Math.floor((st-1)/10),C=STORY[ci],boss
   let ch=boss?C.boss.ch:CHAR_IDS[(st*7+ci)%CHAR_IDS.length];if(ch==='self')ch=S.char||'fighter';
   const look=lookOf(lv,null,ch);if(boss)look.sc*=1.12;
   return mk(false,lv,hp,dm,{capHit:boss?.08:.2,name:boss?LL(C.boss.n[0],C.boss.n[1]):LL(C.foe[0],C.foe[1])+' '+(st%10),look,char:ch,comp:boss&&st>=30?COMP_IDS[ci%COMP_IDS.length]:null,smart:true,ai,story:true,sboss:boss,mech,slide:slideIn()})}
-function bossMech(f,dt){if(f.mech.includes('regen')&&!Object.keys(f.mk||{}).length&&f.hp<f.max)f.hp=Math.min(f.max,f.hp+f.max*.012*dt);
+function bossMech(f,dt){const clk=R.clock||0;if(f._lh==null||f.hp<f._lh)f._hurt=clk;f._lh=f.hp;if(f.mech.includes('regen')&&!Object.keys(f.mk||{}).length&&f.hp<f.max&&clk-(f._hurt||0)>4){f.hp=Math.min(f.max,f.hp+f.max*.003*dt);f._lh=f.hp}if(SUB==='wboss'&&R.phase==='fight'&&f===R.E){const left=Math.max(0,Math.ceil(WB_TIME-clk)),tm=$('timer');if(tm){tm.hidden=false;const t=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(tm.textContent!==t)tm.textContent=t}if(left<=0){finish(false);return}}
   if(f.mech.includes('rage')&&!f.raged&&f.hp<f.max*.5){f.raged=1;f.dmg*=1.35;if(f.ai)f.ai.pace*=.7;f.look.acc='#ff2e55';f.look.ex.add('aura');R.fx.push({k:'name',txt:LL('غضب!','RAGE!'),col:'#ff2e55',t:0,d:1},{k:'ring',x:xOf(f),y:FLOOR-62,t:0,d:.6,col:'#ff2e55',r:160});sfx('morph');R.shake=Math.max(R.shake,.5)}}
 function storyPlay(st){SUB='story';const T=stS();if(st>T.best)return;T.cur=st;save();auInit();sfx('click');show('play');startRun('story');music(true);
   const C=STORY[Math.floor((st-1)/10)];if(st%10===0&&!S.tipsOff)$('hint').textContent=LL('طرق غلبه: ','How to beat him: ')+C.boss.m.map(m=>LL(MECH_TIP[m][0],MECH_TIP[m][1])).join(' · ')}
@@ -3304,6 +3313,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:104,ar:['زرار "ارجع" بعد بوص الأسبوع والبرج و3 ضد 3 بيرجعك للقائمة','الفنش بيطلع على طول من غير تهنيج','البوصات مبقتش بترجّع دمها بسرعة، وبوص الأسبوع ليه وقت دقيقتين','رانكد 3 ضد 3 بقاله صفحة ترتيب زي 1 ضد 1: رانكك ولوحة أفضل اللاعيبة','اللعبة بقت أصعب: 3 ضد 3 والقصة والبرج والرانكد','صفحة رانكد 1 ضد 1 بقت بنفس شكل بانر 3 ضد 3'],en:['The back button after Weekly Boss, Tower and 3v3 takes you to the menu','Finishers start instantly with no freeze','Bosses no longer heal back fast, and the Weekly Boss has a 2-minute clock','Ranked 3v3 has its own ranking page like 1v1: your rank and a leaderboard','The game is harder: 3v3, story, tower and ranked','The Ranked 1v1 page uses the same banner look as 3v3']},
  {v:103,ar:['لوحة المتصدرين بقت جوه اللعبة دايمًا: اللاعيبة الحقيقيين والبوتات مع بعض وإنت معاهم','البوتات في الرانكد بقت أقوى بكتير','أصوات حقيقية متسجلة للضرب والسحر والقاضية والزراير والفوز والخسارة','الكلام بقى أوضح وأكبر شوية','قبل الماتش وفي التحميل بتظهر صورة البطل اللي كل لاعب اختاره زي ليج','أصوات حقيقية متسجلة: سيوف وضرب وسحر ونار ورعد وصرخات قتال حقيقية، وكل بطل ليه صوت فنش خاص بيه، والسكنات ليها صوتها','لما تحظر بطل بيقول جملة','لقطة أنمي بصورة البطل واسم الفنش وقت القاضية','البرج بقى ليه جوايز: كل دور بوص (5، 10، 15...) بيديك عملات أول مرة تعديه، وكل 10 أدوار ماس','لو قفلت اللعبة في نص ماتش رانكد بتتحسب خسارة','إعلان x2 بقى بيضاعف العملات','Mira: عينها بقت باينة، وضربة الرمح بقت طعنة حقيقية، والفنش بتاعها بقى أوضح','أدوار الأبطال بقت زي ليج: Fighter و Assassin و Mage و ADC و Tank، وMira بقت Fighter علشان بتضرب من قريب','شاشة الأبطال بقت نضيفة: صورة واسم ودور بس، ولما تدوس على البطل بتظهرلك مهاراته وتطوراته وسكناته','المينيو اترتب: الرانكد 1 ضد 1 والرانكد 3 ضد 3 جنب بعض فوق، والعملة القديمة اتشالت وبقى الماس بس، وشاشة الفوز والخسارة بقت أبسط','أجسام أحسن: دراعات ورجلين بعضلات، كتاف، جزم حقيقية، وضل ونور على الجسم','وشوش أنمي أوضح: عيون وحواجب، وكل بطل ليه تسريحة شعر مختلفة ووشم في وشه على حسب شخصيته، والساحرة بقى ليها شعر طويل','كل بطل بقى ليه صوته الخاص وجمله الخاصة في الاختيار والبان والفنش، وكل سكين ليه جمله','فيكس بيضرب بالمنجل فعلًا، وأوريون بقى ساحر بيرمي الكواكب على الخصم من بعيد'],en:['The leaderboard is always in the game: real players and bots together, with you in it','Ranked bots are much stronger','Real recorded sounds for hits, magic, finishers, buttons, wins and losses','Text is clearer and a bit bigger','Before the match and on the loading screen you see the hero art each player picked, like LoL','Real recorded sounds: swords, punches, magic, fire, thunder and real battle shouts; every hero has its own finisher sound and skins add their own','Banned heroes say a line','Anime cut-in with the hero art and finisher name on every finisher','The Tower has prizes: every boss floor (5, 10, 15...) gives coins the first time, and every 10 floors gives diamonds','Closing the game in the middle of a ranked match counts as a loss','The x2 ad now doubles your coins','Mira: her eyes show, her spear really thrusts, and her finisher is easier to follow','Hero roles like LoL: Fighter, Assassin, Mage, ADC and Tank; Mira is a Fighter since she fights up close','Clean hero screen: just picture, name and role; tap a hero to see skills, evolutions and skins','Menu reordered: Ranked 1v1 and Ranked 3v3 side by side on top, the old currency is gone (diamonds only), and the win/lose screen is simpler','Better bodies: muscled arms and legs, shoulders, real shoes, shading on the body','Clearer anime faces: eyes and brows, every hero has a unique hairstyle and a face mark that fits them, and the Mage has long hair','Every hero has its own voice and lines for pick, ban and finisher, and every skin has its own lines','Vex really swings his scythe and Orion stays back and hurls planets at the enemy']},
  {v:102,ar:['الترقيات بقت غالية زي الآيتمز الحقيقية','أشكال التحوّل رجعت تبان: كل ترقية بتشتريها بتقرّبك من الشكل الجاي','سكينات للأبطال بالماس: الجحيم والسماوي، كل سكين ليه صوته وهالة حوالين البطل وقاضية بلونه','سكينات الباتل باس (شكل بس): الظل ونيون','الماس بيتشحن من الشوب'],en:['Perks now cost like real items','Evolution forms are back: every perk you buy moves you to the next form','Hero skins with diamonds: Inferno and Celestial, each with its own voice, an aura and a coloured finisher','Battle pass skins (look only): Shadow and Neon','Diamonds can be topped up in the shop']},
  {v:101,ar:['ترقيات جديدة بالعملات لكل بطل زي الآيتمز: القوة والتحمّل والرشاقة والذكاء، كل مرة أغلى من اللي قبلها','في الرانكد الخصم بيبقى عنده ترقيات قريبة من بتاعتك عشان يفضل عادل، وفي القصة والبرج والبوص بتحس إنك قويت','النقط القديمة رجعتلك عملات','الريرول في الشوب بقى للمرافقين بس','الخطوط والأزرار بقت أصغر والشكل أبسط'],en:['New coin perks for every hero, like items: Strength, Endurance, Agility and Intelligence, each level costs more','In ranked your opponent gets perks close to yours so it stays fair; in story, tower and the boss you feel the power','Old points were refunded as coins','The shop reroll now gives companions only','Smaller text and buttons for a cleaner look']},
@@ -3415,7 +3425,7 @@ function wbossFinish(win){R.phase='over';R.ult=null;const W=wbS(),E=R.E,frac=win
   while(W.got<WB_TIER.length&&W.best>=WB_TIER[W.got][0]){coins+=WB_TIER[W.got][1];W.got++}S.coins=(S.coins||0)+coins;bpGain(win?120:40);const reward=Math.round((win?200:60)*dayMult(S.day)*intMult(S.lv));S.pts+=reward+R.earned;lastGain=reward+R.earned;styMerge();useTrialFight();save();music(false);sfx(win?'win':'lose');
   $('oAd').hidden=true;$('card').className='card '+(win?'win':'lose');$('oTitle').textContent=win?LL('غلبت بوص الأسبوع!','You beat the weekly boss!'):LL('ضرر في البوص: ','Damage to the boss: ')+Math.round(frac*100)+'%';
   $('oText').textContent=LL('أحسن نتيجة الأسبوع ده: ','Best this week: ')+Math.round(W.best*100)+'% · '+LL('محاولات النهارده: ','Tries today: ')+W.tries+'/3';
-  showStats(win,[['coin',coins,'عملات'],['evo',lastGain,'نقاط تطور'],['bp',win?120:40,'نقط الباس']]);$('oBtn').textContent=LL('ارجع للتحديات','Back to Challenges');$('over').classList.add('on')}
+  showStats(win,[['coin',coins,'عملات'],['evo',lastGain,'نقاط تطور'],['bp',win?120:40,'نقط الباس']]);$('oBtn').textContent=LL('ارجع للقائمة','Back to menu');$('over').classList.add('on')}
 /* tower */
 function twS(){return S.tower||(S.tower={cur:1,best:0})}
 function towerFoe(){const T=twS(),f=T.cur,mul=.72+f*.022,ch=CHAR_IDS[(f*5)%CHAR_IDS.length];R.map=MAP_IDS[f%MAP_IDS.length];const lv={};for(const k of KEYS)lv[k]=Math.max(1,Math.round(S.lv[k]*mul));
@@ -3427,7 +3437,7 @@ function towerFinish(win){R.phase='over';R.ult=null;const T=twS(),f=T.cur;achAft
   const reward=Math.round((win?40:12)*dayMult(S.day)*intMult(S.lv));S.pts+=reward+R.earned;lastGain=reward+R.earned;styMerge();useTrialFight();save();music(false);sfx(win?'win':'lose');
   $('oAd').hidden=true;$('card').className='card '+(win?'win':'lose');$('oTitle').textContent=win?LL('عدّيت الدور ','Floor ')+f+LL('!',' cleared!'):LL('وقعت في الدور ','Fell on floor ')+f;
   $('oText').textContent=LL('أعلى دور وصلتله: ','Best floor: ')+T.best+(win?'':' · '+LL('البرج هيبدأ من الأول','the tower starts over'));showStats(win,[['coin',coins,'عملات'],['evo',lastGain,'نقاط تطور'],['bp',win?15:5,'نقط الباس']]);
-  $('oBtn').textContent=win?LL('الدور الجاي','Next floor'):LL('ارجع للتحديات','Back to Challenges');$('over').classList.add('on')}
+  $('oBtn').textContent=win?LL('الدور الجاي','Next floor'):LL('ارجع للقائمة','Back to menu');$('over').classList.add('on')}
 /* tag team 3v3 */
 let TAG_TEAM=[];
 
@@ -3445,12 +3455,12 @@ function tagFoe(i){const ids=R.tagEids||[],ch=ids[i]||CHAR_IDS[i%CHAR_IDS.length
   const hp=maxHp(S.lv)*(1+.1*skSum(S.lv))*2.6,dm=maxHp(S.lv)*.055,ai={dodge:.3,block:.3,skill:.6,combo:.6,pace:.7};return mk(false,lv,hp,dm,{name:tr(CHARS[ch].name),look:lookOf(lv,null,ch),char:ch,smart:true,ai,story:true,slide:slideIn()})}
 function tagStart(team,foes){const orig=S.char;TAG_TEAM=team.slice(0,3);SUB='tag';S.tagOrig=orig;if(S.char!==TAG_TEAM[0])switchChar(TAG_TEAM[0]);
   const pool=CHAR_IDS.slice().sort(()=>Math.random()-.5);auInit();sfx('click');show('play');R=null;startRun('story');R.tagEids=foes||pool.slice(0,3);R.E=tagFoe(0);R.tagE=[1,2];R.tagP=TAG_TEAM.slice(1);R.tagN=1;label();music(true)}
-function tagNextE(){const i=3-R.tagE.length;R.tagE.shift();R.E=tagFoe(i);R.phase='run';R.it=0;R.tasks=[];R.ult=null;R.P.hp=Math.min(R.P.max,R.P.hp+R.P.max*.2);label();toast(LL('الخصم الجاي!','Next opponent!'))}
+function tagNextE(){const i=3-R.tagE.length;R.tagE.shift();R.E=tagFoe(i);R.phase='run';R.it=0;R.tasks=[];R.ult=null;R.P.hp=Math.min(R.P.max,R.P.hp+R.P.max*.08);label();toast(LL('الخصم الجاي!','Next opponent!'))}
 function tagNextP(){const id=R.tagP.shift();switchChar(id);const P=mk(true,S.lv,maxHp(S.lv),dmg(S.lv),{look:lookOf(S.lv),char:S.char,comp:S.comp||null});P.hand=R.hand;R.P=P;R.tagN++;R.phase='run';R.it=0;R.tasks=[];R.ult=null;setupSkills();kickIconSet();label();toast(LL('دخل ','In: ')+tr(CHARS[id].name))}
 function tagFinish(win){R.phase='over';R.ult=null;achAfterFight(win);const coins=win?70:15;S.coins=(S.coins||0)+coins;bpGain(win?50:12);const reward=Math.round((win?90:20)*dayMult(S.day)*intMult(S.lv));S.pts+=reward+R.earned;lastGain=reward+R.earned;
   if(S.tagOrig&&S.char!==S.tagOrig)switchChar(S.tagOrig);styMerge();useTrialFight();save();music(false);sfx(win?'win':'lose');$('oAd').hidden=true;$('card').className='card '+(win?'win':'lose');
   $('oTitle').textContent=win?LL('فريقك كسب!','Your team won!'):LL('فريقك خسر','Your team lost');$('oText').textContent=LL('3 ضد 3 · الأبطال بيدخلوا ورا بعض','3v3 · heroes enter one after another');
-  const tb=rankOf(S.tagRp||0),dT=win?Math.round(22+Math.random()*8):-Math.round(10+Math.random()*5);S.tagRp=Math.max(0,(S.tagRp||0)+dT);const ta=rankOf(S.tagRp);save();$('oText').textContent=LL('تصنيف 3 ضد 3: ','3v3 rating: ')+tr(ta.full)+(ta.need?' · '+ta.into+' / 100':'')+(ta.idx>tb.idx?LL(' · طلعت رتبة!',' · ranked up!'):ta.idx<tb.idx?LL(' · نزلت رتبة',' · ranked down'):'');showStats(win,[['trp',dT,LL('نقط 3 ضد 3','3v3 points')],['coin',coins,'عملات'],['evo',lastGain,'نقاط تطور'],['bp',win?50:12,'نقط الباس']]);$('oBtn').textContent=LL('ارجع للتحديات','Back to Challenges');$('over').classList.add('on')}
+  const tb=rankOf(S.tagRp||0),dT=win?Math.round(22+Math.random()*8):-Math.round(10+Math.random()*5);S.tagRp=Math.max(0,(S.tagRp||0)+dT);const ta=rankOf(S.tagRp);save();$('oText').textContent=LL('تصنيف 3 ضد 3: ','3v3 rating: ')+tr(ta.full)+(ta.need?' · '+ta.into+' / 100':'')+(ta.idx>tb.idx?LL(' · طلعت رتبة!',' · ranked up!'):ta.idx<tb.idx?LL(' · نزلت رتبة',' · ranked down'):'');showStats(win,[['trp',dT,LL('نقط 3 ضد 3','3v3 points')],['coin',coins,'عملات'],['evo',lastGain,'نقاط تطور'],['bp',win?50:12,'نقط الباس']]);$('oBtn').textContent=LL('ارجع للقائمة','Back to menu');$('over').classList.add('on')}
 function tagPick(){if(document.getElementById('avPick'))return;const own=CHAR_IDS.filter(owns);let sel=own.slice(0,3);const o=document.createElement('div');o.id='avPick';
   const draw=()=>{o.innerHTML=`<div class="avc"><div class="avh"><b>${LL('اختار فريقك (لحد 3)','Pick your team (up to 3)')}</b><button class="ico" id="avX">✕</button></div><div class="avg">${own.map(id=>`<button class="avi${sel.includes(id)?' on':''}" data-tp="${id}"><img src="${avSrc(id)}" alt=""><b>${tr(CHARS[id].name)}</b>${sel.includes(id)?`<small>#${sel.indexOf(id)+1}</small>`:''}</button>`).join('')}</div><button class="go" id="tpGo"${sel.length?'':' disabled'}>${LL('ابدأ','Start')} (${sel.length}/3)</button></div>`;
     o.querySelector('#avX').onclick=()=>o.remove();o.querySelector('#tpGo').onclick=()=>{if(!sel.length)return;o.remove();tagSearch(sel)}};
@@ -4094,9 +4104,9 @@ startRun=(f=>function(mode){const m=mode||'train';
 function pveBase(){const r=ROLES[roleOf(S.char||'fighter')];return{d:R.P.dmg/r.dmg,h:R.P.max/r.hp}}
 function pveTune(){try{if(MODE!=='story'||!R||!R.P||!R.E||SUB==='wboss'||SUB==='tag')return;const b=pveBase(),boss=!!(R.E.sboss||R.E.boss);
   const p=SUB==='tower'?Math.min(1,(twS().cur-1)/60):Math.min(1,(stS().cur-1)/99);
-  R.E.hp=R.E.max=Math.round(b.d*(18+17*p)*(boss?1.6:1));R.E.dmg=b.h/((22-10*p)*(boss?.85:1))}catch(e){}}
+  R.E.hp=R.E.max=Math.round(b.d*(24+20*p)*(boss?1.6:1));R.E.dmg=b.h/((18-9*p)*(boss?.85:1))}catch(e){}}
 tagFoe=(f=>function(i){const e=f.apply(this,arguments);try{if(S._realLv&&R&&R.P&&e){const b=pveBase(),rk=.92+.16*Math.min(1,rankOf(S.tagRp||0).idx/RK_TOP),r=ROLES[roleOf(e.char)];
-  e.hp=e.max=Math.round(b.d*24*rk*r.hp);e.dmg=b.h/(24/rk)*r.dmg}}catch(x){}return e})(tagFoe);
+  e.hp=e.max=Math.round(b.d*32*rk*r.hp);e.dmg=b.h/(19/rk)*r.dmg;const fr=Math.min(1,rankOf(S.tagRp||0).idx/RK_TOP),sk=Math.min(1,.55+.45*fr);e.ai={dodge:.3+.5*sk,block:.3+.4*sk,skill:.6+.35*sk,combo:.5+.5*sk,pace:.7-.5*sk};e.sk=sk}}catch(x){}return e})(tagFoe);
 tagNextP=(f=>function(){const r=f.apply(this,arguments);try{if(S._realLv&&R&&R.P)roleApply(R.P,S.char,false)}catch(e){}return r})(tagNextP);
 show=(f=>function(m){if(m!=='play')lvRestore();return f(m)})(show);
 /* role badges on the hero cards + a note that upgrades are for training */
@@ -4402,7 +4412,7 @@ arenaBoard=async function(el){const box=el&&el.nodeType?el:$('aBoard');if(!box)r
     (PGS.avail&&!PGS.auth?`<div class="lbhint">${LL('سجّل دخول بجوجل عشان اسمك يظهر لكل الناس','Sign in with Google so everyone sees your name')} <button class="go alt" id="lbIn">${LL('دخول','Sign in')}</button></div>`:'');
   const bi=$('lbIn');if(bi)bi.onclick=()=>pgsSignIn().then(()=>arenaBoard(box))};
 /* ---------- stronger ranked bots ---------- */
-makeOpp=(f=>function(){const o=f.apply(this,arguments);try{if(o){const fr=Math.min(1,rankOf(S.rp||0).idx/RK_TOP),sk=Math.max(0,Math.min(1,.5+.55*fr+(Math.random()*.1-.05)));
+makeOpp=(f=>function(){const o=f.apply(this,arguments);try{if(o){const fr=Math.min(1,rankOf(S.rp||0).idx/RK_TOP),sk=Math.max(0,Math.min(1,.62+.4*fr+(Math.random()*.1-.05)));
   o.ai={dodge:.3+.5*sk,block:.3+.4*sk,skill:.6+.35*sk,combo:.5+.5*sk,pace:.7-.5*sk};o.sk=sk}}catch(e){}return o})(makeOpp);
 perkMirror=function(pk){const o={};for(const k of KEYS)o[k]=Math.max(0,Math.min(PERK_MAX,(pk[k]||0)+Math.round(Math.random()*1.6-.3)));return o};
 /* ---------- recorded hit sounds (Kenney Impact Sounds, CC0) ---------- */
@@ -4548,6 +4558,34 @@ function heroSheet(cc){document.getElementById('hSheet')?.remove();const id=cc.d
   d.onclick=e=>{if(e.target===d||e.target.closest('.hsx')){d.remove();return}
     if(e.target.closest('.hsgo')){d.remove();pass(go);return}if(e.target.closest('.hsev')){d.remove();pass(evo);return}if(e.target.closest('.hssk')){d.remove();pass(sk);return}}}
 document.addEventListener('click',e=>{if(HS_PASS)return;const cc=e.target.closest&&e.target.closest('#cGrid .cc');if(!cc)return;e.stopPropagation();e.preventDefault();heroSheet(cc)},true);
+
+/* ---------- weekly boss clock + no cut-in lag ---------- */
+const WB_TIME=120;const PRE={img:{},au:{}};
+function preArt(id){try{const u=heroArt(id);if(PRE.img[u])return;const i=new Image();i.decoding='async';i.src=u;PRE.img[u]=i;if(i.decode)i.decode().catch(()=>{})}catch(e){}}
+function preVo(name){try{if(PRE.au[name])return;let u='https://khalednmg100-dotcom.github.io/beat-yesterday-live/sfx/vo/'+name+'.mp3';if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const a=new Audio();a.preload='auto';a.src=u;a.load();PRE.au[name]=a}catch(e){}}
+voFile=function(name,vol){try{if(S.mute)return;preVo(name);const a=PRE.au[name];a.volume=vol||1;a.currentTime=0;a.play().catch(()=>{})}catch(e){}};
+startRun=(f=>function(mode){const r=f.apply(this,arguments);try{const fs=[R&&R.P,R&&R.E].filter(Boolean);for(const x of fs){if(!x.char)continue;preArt(x.char);const sk=x===R.P&&typeof skinOf==='function'?skinOf(x.char):null;preVo(x.char+(sk?'_'+sk:'')+'_ult')}
+  if(SUB!=='wboss'||mode!=='story'){const tm=$('timer');if(tm&&tm.dataset.wb){tm.hidden=true;delete tm.dataset.wb}}else{const tm=$('timer');if(tm)tm.dataset.wb=1}}catch(e){}return r})(startRun);
+wbossFinish=(f=>function(){const tm=$('timer');if(tm){tm.hidden=true;delete tm.dataset.wb}return f.apply(this,arguments)})(wbossFinish);
+
+/* ---------- Ranked 3v3 page ---------- */
+function tagBots(){const wk=Math.floor(Date.now()/(7*864e5));let x=(wk*173+47)%2147483647||1;const rr=()=>(x=(x*16807)%2147483647)/2147483647;let top=RK_TOP*100+120;const out=[];
+  for(let i=0;i<60;i++){top*=(1-.013-rr()*.02);out.push({name:NAMES[Math.floor(rr()*NAMES.length)]+(rr()<.4?'_'+Math.floor(rr()*99):''),score:Math.round(top)})}return out}
+function tagArena(){document.getElementById('tagAr')?.remove();const r=rankOf(S.tagRp||0),d=document.createElement('div');d.id='tagAr';
+  const all=tagBots().concat([{name:myName(),score:S.tagRp||0,me:1}]).sort((a,b)=>b.score-a.score);all.forEach((e,i)=>e.rank=i+1);const me=all.find(e=>e.me);
+  const into=r.need?r.into:100,pct=r.need?Math.round(r.into):100;
+  d.innerHTML=`<div class="ta-top"><button class="ta-back" aria-label="back">‹</button><b>${LL('رانكد 3 ضد 3','Ranked 3v3')}</b><span>${LL('فوز ','W ')+(S.tagW||0)+' · '+LL('خسارة ','L ')+(S.tagL||0)}</span></div>
+    <div class="ta-body"><div class="ta-left">${rankBanner(r,'pfbig')}<b class="ta-rk" style="color:${r.col}">${tr(r.full)}</b><div class="ta-bar"><i style="width:${pct}%"></i></div><small>${r.need?into+' / 100 '+LL('للرانك الجاي','to next rank'):LL('أعلى رانك','Top rank')}</small></div>
+    <div class="board ta-board"><h4>${LL('أفضل لاعيبة 3 ضد 3','Top 3v3 players')}</h4>${all.slice(0,25).map(e=>lbRow(e,'rank',e.me)).join('')}${me&&me.rank>25?`<div class="lbme">${lbRow(me,'rank',1)}</div>`:''}</div></div>
+    <button class="go ta-go">${LL('ابحث عن ماتش 3 ضد 3','Find a 3v3 match')}</button>`;
+  document.body.insertBefore(d,document.getElementById('liveEnd'));
+  d.querySelector('.ta-back').onclick=()=>{sfx('click');d.remove()};d.querySelector('.ta-go').onclick=()=>{d.remove();try{tagPick()}catch(e){}}}
+tagFinish=(f=>function(win){if(win)S.tagW=(S.tagW||0)+1;else S.tagL=(S.tagL||0)+1;return f.apply(this,arguments)})(tagFinish);
+setTimeout(()=>{const b=$('mTag');if(b)b.onclick=()=>{auInit();sfx('click');tagArena()}},0);
+
+/* ---------- 1v1 rank panel like the 3v3 page ---------- */
+renderArena=(f=>function(){const r0=f.apply(this,arguments);try{const box=document.querySelector('#arena .rankbox');if(box){const r=rankOf(S.rp||0),pct=r.need?Math.round(r.into):100;
+  box.classList.add('ta-left');let w=box.querySelector('.ta-wrap');if(!w){w=document.createElement('div');w.className='ta-wrap';box.appendChild(w)}w.innerHTML=`${rankBanner(r,'pfbig')}<b class="ta-rk" style="color:${r.col}">${tr(r.full)}</b><div class="ta-bar"><i style="width:${pct}%"></i></div><small>${r.need?r.into+' / 100 '+LL('للرانك الجاي','to next rank'):LL('أعلى رانك','Top rank')}</small>`}}catch(e){}return r0})(renderArena);
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
@@ -5416,7 +5454,7 @@ $('vibBtn').onclick=()=>{S.noVib=!S.noVib;save();sfx('click');if(!S.noVib)buzz(4
 $('tipBtn').onclick=()=>{S.tipsOff=!S.tipsOff;save();sfx('click');renderSettings()};
 $('snd').onclick=()=>{auInit();setMute(!S.mute);sfx('click')};
 $('oAd').onclick=()=>adsDouble();
-$('oBtn').onclick=()=>{sfx('click');if(R&&R.mode==='story'&&SUB==='tower'&&R.towerNext){towerPlay();return}if(R&&R.mode==='story'&&SUB!=='story'){show('modes');renderModes();return}if(R&&R.mode==='story'){show('story');renderStory();return}if(R&&R.tour){show('tour');renderTour();return}show(R&&R.mode==='pvp'?'arena':'home')};
+$('oBtn').onclick=()=>{sfx('click');if(R&&R.mode==='story'&&SUB==='tower'&&R.towerNext){towerPlay();return}if(R&&R.mode==='story'&&SUB!=='story'){show('menu');return}if(R&&R.mode==='story'){show('story');renderStory();return}if(R&&R.tour){show('tour');renderTour();return}show(R&&R.mode==='pvp'?'arena':'home')};
 $('quit').onclick=()=>{if(R&&R.phase!=='over')finish(false)};
 /* inside the Android app: the back button leaves a fight instead of closing the game */
 function nativeInit(){try{const C=window.Capacitor;if(!C||!capPlug(C,'App')||!(C.isNativePlatform&&C.isNativePlatform()))return;const App=capPlug(C,'App');
