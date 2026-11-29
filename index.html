@@ -556,6 +556,10 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
 #pfBody .pfcard{align-self:start!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;background-size:cover!important;background-position:center 30%!important;padding-top:70px!important}
 #pfBody .rbn.pfbig{height:84px!important}#pfBody .pfbnr{padding:4px 10px!important}
 #tagAr .ta-left .rbn,#arena .rankbox.ta-left .rbn{height:min(150px,30vh)!important}
+#gcPop{position:fixed;inset:0;z-index:9700;display:grid;place-items:center;background:#0b0920cc}#gcPop .gcb{display:flex;flex-direction:column;gap:10px;width:min(360px,90vw);padding:16px;border-radius:16px;background:linear-gradient(160deg,#2a2458,#17133a);border:1.5px solid #ffb23e88}
+#gcPop b{font-size:20px;color:#ffd23e}#gcPop input{padding:10px 12px;border-radius:10px;border:1.5px solid #ffffff33;background:#0b0920;color:#fff;font-size:16px;letter-spacing:1px;text-align:center;direction:ltr}#gcPop .gcbt{display:flex;gap:8px}#gcPop .gcbt button{flex:1;padding:9px}
+.mvb{position:absolute;z-index:30;width:58px;height:58px;border-radius:50%;border:2px solid #ffffff44;background:#0b0920aa;color:#fff;font-size:24px;line-height:1;touch-action:none;user-select:none;-webkit-user-select:none}
+#mvL{left:14px;bottom:118px}#mvR{left:84px;bottom:118px}.mvb:active{background:#ffb23e66;border-color:#ffd23e}
 #pAll{background:linear-gradient(#7dffa8,#2fbf6a);color:#05210f}
 .side .bar{height:13px;border-radius:7px;background:#00000066;border:1.5px solid #ffffff2e}
 .side .bar i{width:100%;transform-origin:left;will-change:transform} .side.en .bar i{transform-origin:right}
@@ -2436,7 +2440,7 @@ function statusDraw(c,f,x,lift,t){if(f.dead)return;const y=headY(f)-lift-(f.comp
   if(f.brokeT>0){c.fillStyle='#ffd23e';for(let j=0;j<3;j++){const an=t*6+j*2.09;c.font='12px Lalezar';c.textAlign='center';c.fillText('★',x+Math.cos(an)*16,y+6+Math.sin(an)*5)}}
   if(f.sc>0&&!LOWQ){c.strokeStyle='#9fe8ff';c.lineWidth=1.2;for(let j=0;j<2;j++){const yy=y+20+j*24+Math.sin(t*20+j)*3;c.beginPath();c.moveTo(x-12,yy);c.lineTo(x-4,yy-5);c.lineTo(x+3,yy+2);c.lineTo(x+12,yy-4);c.stroke()}}}
 /* every move works for both sides: xOf = where a fighter stands, otherOf = who it is fighting */
-const xOf=f=>f.p?PX:EX,otherOf=f=>f.p?R.E:R.P;
+let MOVE=false;const xOf=f=>(MOVE&&f.x!=null)?f.x:(f.p?PX:EX),otherOf=f=>f.p?R.E:R.P;
 function addEn(f,v){if(f.comp&&R&&R.phase==='fight')f.cpE=Math.min(100,(f.cpE||0)+v*.55);if(f.comp==='owl')v*=1.3;if(f.p){const was=R.energy;R.energy=Math.min(100,R.energy+v);if(was<100&&R.energy>=100)sfx('ready')}else f.energy=Math.min(100,f.energy+v)}
 let MODE='train',OPP=null;
 function foe(round){
@@ -3316,6 +3320,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:106,ar:['خانة كود هدية في الإعدادات','تجربة جديدة: التحرك بالأسهم يمين وشمال (تتفتح من الإعدادات)'],en:['Gift code button in Settings','New test: move left and right with arrows (turn it on in Settings)']},
  {v:105,ar:['البوصات مبقتش بترجّع دم خالص، واللي كانوا بيعالجوا نفسهم بقوا بيقووا مع الوقت','الرانكد في الرانكات العالية بقى أطول علشان الفنش يلحق يطلع','بانر البروفايل بقى صغير ومرتب على الموبايل'],en:['Bosses never heal any more; the ones that used to heal now get stronger over time','High-rank ranked fights last longer so finishers come into play','The profile banner is compact and tidy on phones']},
  {v:104,ar:['زرار "ارجع" بعد بوص الأسبوع والبرج و3 ضد 3 بيرجعك للقائمة','الفنش بيطلع على طول من غير تهنيج','البوصات مبقتش بترجّع دمها بسرعة، وبوص الأسبوع ليه وقت دقيقتين','رانكد 3 ضد 3 بقاله صفحة ترتيب زي 1 ضد 1: رانكك ولوحة أفضل اللاعيبة','اللعبة بقت أصعب: 3 ضد 3 والقصة والبرج والرانكد','صفحة رانكد 1 ضد 1 بقت بنفس شكل بانر 3 ضد 3'],en:['The back button after Weekly Boss, Tower and 3v3 takes you to the menu','Finishers start instantly with no freeze','Bosses no longer heal back fast, and the Weekly Boss has a 2-minute clock','Ranked 3v3 has its own ranking page like 1v1: your rank and a leaderboard','The game is harder: 3v3, story, tower and ranked','The Ranked 1v1 page uses the same banner look as 3v3']},
  {v:103,ar:['لوحة المتصدرين بقت جوه اللعبة دايمًا: اللاعيبة الحقيقيين والبوتات مع بعض وإنت معاهم','البوتات في الرانكد بقت أقوى بكتير','أصوات حقيقية متسجلة للضرب والسحر والقاضية والزراير والفوز والخسارة','الكلام بقى أوضح وأكبر شوية','قبل الماتش وفي التحميل بتظهر صورة البطل اللي كل لاعب اختاره زي ليج','أصوات حقيقية متسجلة: سيوف وضرب وسحر ونار ورعد وصرخات قتال حقيقية، وكل بطل ليه صوت فنش خاص بيه، والسكنات ليها صوتها','لما تحظر بطل بيقول جملة','لقطة أنمي بصورة البطل واسم الفنش وقت القاضية','البرج بقى ليه جوايز: كل دور بوص (5، 10، 15...) بيديك عملات أول مرة تعديه، وكل 10 أدوار ماس','لو قفلت اللعبة في نص ماتش رانكد بتتحسب خسارة','إعلان x2 بقى بيضاعف العملات','Mira: عينها بقت باينة، وضربة الرمح بقت طعنة حقيقية، والفنش بتاعها بقى أوضح','أدوار الأبطال بقت زي ليج: Fighter و Assassin و Mage و ADC و Tank، وMira بقت Fighter علشان بتضرب من قريب','شاشة الأبطال بقت نضيفة: صورة واسم ودور بس، ولما تدوس على البطل بتظهرلك مهاراته وتطوراته وسكناته','المينيو اترتب: الرانكد 1 ضد 1 والرانكد 3 ضد 3 جنب بعض فوق، والعملة القديمة اتشالت وبقى الماس بس، وشاشة الفوز والخسارة بقت أبسط','أجسام أحسن: دراعات ورجلين بعضلات، كتاف، جزم حقيقية، وضل ونور على الجسم','وشوش أنمي أوضح: عيون وحواجب، وكل بطل ليه تسريحة شعر مختلفة ووشم في وشه على حسب شخصيته، والساحرة بقى ليها شعر طويل','كل بطل بقى ليه صوته الخاص وجمله الخاصة في الاختيار والبان والفنش، وكل سكين ليه جمله','فيكس بيضرب بالمنجل فعلًا، وأوريون بقى ساحر بيرمي الكواكب على الخصم من بعيد'],en:['The leaderboard is always in the game: real players and bots together, with you in it','Ranked bots are much stronger','Real recorded sounds for hits, magic, finishers, buttons, wins and losses','Text is clearer and a bit bigger','Before the match and on the loading screen you see the hero art each player picked, like LoL','Real recorded sounds: swords, punches, magic, fire, thunder and real battle shouts; every hero has its own finisher sound and skins add their own','Banned heroes say a line','Anime cut-in with the hero art and finisher name on every finisher','The Tower has prizes: every boss floor (5, 10, 15...) gives coins the first time, and every 10 floors gives diamonds','Closing the game in the middle of a ranked match counts as a loss','The x2 ad now doubles your coins','Mira: her eyes show, her spear really thrusts, and her finisher is easier to follow','Hero roles like LoL: Fighter, Assassin, Mage, ADC and Tank; Mira is a Fighter since she fights up close','Clean hero screen: just picture, name and role; tap a hero to see skills, evolutions and skins','Menu reordered: Ranked 1v1 and Ranked 3v3 side by side on top, the old currency is gone (diamonds only), and the win/lose screen is simpler','Better bodies: muscled arms and legs, shoulders, real shoes, shading on the body','Clearer anime faces: eyes and brows, every hero has a unique hairstyle and a face mark that fits them, and the Mage has long hair','Every hero has its own voice and lines for pick, ban and finisher, and every skin has its own lines','Vex really swings his scythe and Orion stays back and hurls planets at the enemy']},
@@ -4595,6 +4600,50 @@ renderArena=(f=>function(){const r0=f.apply(this,arguments);try{const box=docume
 function rkLen(){return 1+.9*Math.min(1,rankOf(S.rp||0).idx/RK_TOP)}
 startRun=(f=>function(mode){const r=f.apply(this,arguments);try{if(mode==='pvp'&&!TOUR_FIGHT&&R&&R.P&&R.E&&!(R.tour)){const m=rkLen();for(const x of[R.P,R.E]){x.max=Math.round(x.max*m);x.hp=x.max}R.rkLen=m}}catch(e){}return r})(startRun);
 addEn=(f=>function(fi,v){if(R&&R.mode==='pvp'&&!R.tour)v*=1.15;return f.call(this,fi,v)})(addEn);
+
+/* ---------- gift codes ---------- */
+function gcHash(t){let x=5381;for(const ch of String(t).toUpperCase().trim())x=(Math.imul(x,33)^ch.charCodeAt(0))>>>0;return x}
+const GIFT={3169957200:"elite"};
+function giftOpen(){document.getElementById('gcPop')?.remove();const d=document.createElement('div');d.id='gcPop';
+  d.innerHTML=`<div class="gcb"><b>${LL('كود هدية','Gift code')}</b><input id="gcIn" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="${LL('اكتب الكود','Enter the code')}"><div class="gcbt"><button class="alt" id="gcX">${LL('إلغاء','Cancel')}</button><button class="go" id="gcGo">${LL('استخدم','Redeem')}</button></div></div>`;
+  document.body.insertBefore(d,document.getElementById('liveEnd'));const inp=$('gcIn');setTimeout(()=>inp.focus(),50);
+  $('gcX').onclick=()=>d.remove();d.onclick=e=>{if(e.target===d)d.remove()};
+  $('gcGo').onclick=()=>{const k=gcHash(inp.value),r=GIFT[k];S.gifts=S.gifts||[];if(!r){sfx('lose');toast(LL('الكود ده مش صح','That code is not valid'));return}
+    if(S.gifts.includes(k)){sfx('lose');toast(LL('استخدمت الكود ده قبل كده','You already used this code'));return}
+    S.gifts.push(k);if(r==='elite'){try{grantElite(false)}catch(e){}toast(LL('مبروك! الباتل باس المميز اتفتحلك','Congrats! The elite Battle Pass is unlocked'))}save();sfx('win');d.remove()}}
+setTimeout(()=>{try{const sets=document.querySelector('#settings .sets');if(sets&&!$('giftBtn')){const b=document.createElement('button');b.className='set wide';b.id='giftBtn';b.textContent=LL('🎁 كود هدية','🎁 Gift code');b.onclick=()=>{sfx('click');giftOpen()};sets.appendChild(b)}}catch(e){}},0);
+
+/* ---------- movement phase 1 ---------- */
+const MV={dir:0,lt:{},spd:150,gap:72,reach:REACH+66};
+function mvWanted(){try{return localStorage.getItem('by-move')==='1'}catch(e){return false}}
+function mvRanged(A,k){return((k==='light'||k==='heavy')&&['archer','mage','orion'].includes(A.char))||(k==='kick'&&!!KSTAY[A.char])||(A.char==='fallen'&&k!=='special')}
+function mvClamp(){const P=R.P,E=R.E,lo=34,hi=W-34;P.x=Math.max(lo,Math.min(hi,P.x));E.x=Math.max(lo,Math.min(hi,E.x));
+  if(E.x-P.x<MV.gap){const m=(P.x+E.x)/2;P.x=m-MV.gap/2;E.x=m+MV.gap/2;if(P.x<lo){P.x=lo;E.x=lo+MV.gap}if(E.x>hi){E.x=hi;P.x=hi-MV.gap}}}
+function mvUI(){const on=MOVE&&R&&R.phase!=='over';for(const id of['mvL','mvR']){const b=$(id);if(b)b.hidden=!on}}
+startRun=(f=>function(mode){const r=f.apply(this,arguments);try{MOVE=mvWanted()&&!!(R&&R.E&&(R.E.pvp||R.E.smart));if(R&&R.P){R.P.x=null;if(R.E)R.E.x=null}MV.dir=0;mvUI()}catch(e){}return r})(startRun);
+step=(f=>function(dt){const on=MOVE&&R&&R.P&&R.E&&R.phase==='fight'&&!(R.hs>0);if(on){const P=R.P,E=R.E;if(P.x==null)P.x=PX;if(E.x==null)E.x=EX;
+    const sd=R.slow>0?dt*(R.slowK||.35):dt,free=P.st==='idle'||P.st==='block';P.walk=0;
+    if(MV.dir&&free&&!R.ult){P.x+=MV.dir*MV.spd*(P.st==='block'?.5:1)*sd;P.walk=MV.dir}
+    for(const x of[P,E]){if(x.dash>0){const m=Math.min(x.dash,sd);x.x+=x.dashV*m;x.dash-=m}if(x.st==='dodge')x.x+=(x.p?-1:1)*230*sd;x.dashCd=(x.dashCd||0)-dt}
+    mvClamp()}
+  const r=f.apply(this,arguments);
+  if(on&&R.P&&R.E){const d=Math.abs(R.E.x-R.P.x);for(const x of[R.P,R.E])if(x.off>0)x.off=Math.min(x.off,Math.max(0,d-58))}return r})(step);
+resolve=(f=>function(A,D){try{if(MOVE&&R&&R.phase==='fight'&&A&&D&&A.x!=null&&D.x!=null){const k=A.kind;
+  if((k==='light'||k==='heavy'||k==='kick')&&!mvRanged(A,k)&&Math.abs(A.x-D.x)>MV.reach){say(xOf(A)+(A.p?60:-60),LL('بعيد!','Too far!'),'#cfc8ff');sfx('swing');A.combo=0;return 'miss'}}}catch(e){}return f.apply(this,arguments)})(resolve);
+aiPvp=(f=>function(E,P,dt){try{if(MOVE&&E.x!=null&&P.x!=null&&R.phase==='fight'){const d=Math.abs(E.x-P.x),rg=['archer','mage','orion'].includes(E.char);E.walk=0;
+  if(E.st==='idle'&&!R.ult){
+    if(!rg&&d>MV.reach-14){E.x-=MV.spd*.95*dt;E.walk=-1;E.next=Math.max(E.next||0,.04);if(d>MV.reach+90&&(E.dashCd||0)<=0&&Math.random()<dt*1.2){E.dash=.16;E.dashV=-560;E.dashCd=1.4}}
+    else if(rg&&d<240&&E.x<W-40&&Math.random()<.9){E.x+=MV.spd*.8*dt;E.walk=1}}}}catch(e){}return f.apply(this,arguments)})(aiPvp);
+pose=(g=>function(f,t,dt,running){return g.call(this,f,t,dt,running||(MOVE&&!!f.walk&&(f.st==='idle'||f.st==='block')))})(pose);
+function mvPress(dir){if(!MOVE||!R)return;const now=performance.now(),P=R.P;if(now-(MV.lt[dir]||0)<260&&R.phase==='fight'){
+    if(dir<0)act('dodge');else if((P.dashCd||0)<=0&&(P.st==='idle'||P.st==='block')){P.dash=.16;P.dashV=560;P.dashCd=.9;sfx('dodge')}}MV.lt[dir]=now;MV.dir=dir}
+function mvRelease(dir){if(MV.dir===dir)MV.dir=0}
+setTimeout(()=>{try{const pl=$('play');if(pl&&!$('mvL')){for(const[id,dir,txt]of[['mvL',-1,'◀'],['mvR',1,'▶']]){const b=document.createElement('button');b.id=id;b.className='mvb';b.textContent=txt;b.hidden=true;
+      b.addEventListener('pointerdown',e=>{e.preventDefault();mvPress(dir)});for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>mvRelease(dir));pl.appendChild(b)}}
+    addEventListener('keydown',e=>{if(e.repeat)return;if(e.key==='ArrowLeft')mvPress(-1);if(e.key==='ArrowRight')mvPress(1)});addEventListener('keyup',e=>{if(e.key==='ArrowLeft')mvRelease(-1);if(e.key==='ArrowRight')mvRelease(1)});
+    const sets=document.querySelector('#settings .sets');if(sets&&!$('mvBtn')){const b=document.createElement('button');b.className='set wide';b.id='mvBtn';const lab=()=>{b.textContent=LL('التحرك بالأسهم (تجريبي): ','Arrow movement (test): ')+(mvWanted()?LL('شغّال','ON'):LL('مقفول','OFF'))};lab();
+      b.onclick=()=>{try{localStorage.setItem('by-move',mvWanted()?'0':'1')}catch(e){}sfx('click');lab()};sets.appendChild(b)}}catch(e){}},0);
+setInterval(mvUI,500);
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
