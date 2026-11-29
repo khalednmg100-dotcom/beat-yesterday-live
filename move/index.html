@@ -3,7 +3,7 @@
 <head>
 <script>(function(){var shown=0;function rep(msg){try{if(shown>2||!document.body)return;if(/Unexpected identifier|already been declared|Script error/i.test(msg))return;shown++;var d=document.getElementById('errBar');if(!d){d=document.createElement('div');d.id='errBar';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;background:#b0102c;color:#fff;font:600 11px/1.35 system-ui,sans-serif;padding:6px 10px;border-radius:9px;white-space:pre-wrap;max-height:40vh;overflow:auto';d.onclick=function(){d.remove()};document.body.appendChild(d)}d.textContent+=(d.textContent?'\n':'')+'v'+(window.__live||window.BUILD_V||'?')+' · '+msg}catch(e){}}window.addEventListener('error',function(e){rep((e.message||'error')+' @'+(e.lineno||0)+':'+(e.colno||0)+(e.error&&e.error.stack?'\n'+String(e.error.stack).split('\n').slice(1,3).join('\n'):''))});window.addEventListener('unhandledrejection',function(e){rep('promise: '+(e.reason&&(e.reason.message||e.reason)))})})();</script>
 <script>(function(){function cut(){var m=document.getElementById('liveEnd');if(!m)return;while(m.nextSibling)m.parentNode.removeChild(m.nextSibling);}if(window.__live)document.addEventListener('DOMContentLoaded',cut)})();</script>
-<script>window.BUILD_V=99;window.LIVE_BASE='https://khalednmg100-dotcom.github.io/beat-yesterday-live/';(function(){try{if(window.__live||location.port)return;var o=JSON.parse(localStorage.getItem('by-live')||'null');if(o&&o.v>window.BUILD_V&&o.html&&o.html.length>50000){var E='<'+'/script>',h=o.html.replace(/<head>/i,'<head><script>window.__live='+o.v+E);if(o.lang)h=h.replace('<script src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/lang-en.js">'+E,'<script>'+o.lang.split(E).join('<\/script>')+E);document.open();document.write(h);document.close()}}catch(e){}})();</script>
+<script>window.BUILD_V=99;window.LIVE_BASE='https://khalednmg100-dotcom.github.io/beat-yesterday-live/';(function(){try{if(window.__live||location.port)return;var o=JSON.parse(localStorage.getItem('by-live')||'null');if(o&&o.v>window.BUILD_V&&o.html&&o.html.length>50000){var E='<'+'/script>',h=o.html.replace(/<head>/i,'<head><script>window.__live='+o.v+E);if(o.lang)h=h.replace('<script src="lang-en.js">'+E,'<script>'+o.lang.split(E).join('<\/script>')+E);document.open();document.write(h);document.close()}}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>TEST · اغلب نفسك</title>
@@ -35,7 +35,7 @@ body{background:var(--night);color:var(--bone);font-family:var(--body);font-size
 .screen.on{display:flex}
 
 /* home */
-#home{padding:14px 16px 16px;gap:12px;overflow-y:auto;background:linear-gradient(180deg,#15122ed9,#15122ef0 60%),url(https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/hero.webp) center 4%/cover}
+#home{padding:14px 16px 16px;gap:12px;overflow-y:auto;background:linear-gradient(180deg,#15122ed9,#15122ef0 60%),url(img/hero.webp) center 4%/cover}
 .brand{display:flex;justify-content:space-between;align-items:center}
 .brand b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--ember);letter-spacing:.5px;text-shadow:0 2px 0 #7a4a0c}
 .ico{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--dusk);color:var(--bone);display:grid;place-items:center;cursor:pointer}
@@ -753,7 +753,7 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
 .mpass{position:relative}.mpass img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 6px #ff5a6e88)}
 .mpass .dot{position:absolute;top:6px;inset-inline-end:6px;width:12px;height:12px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 0 2px #15122e,0 0 10px #ff5a6e;animation:rkpulse 1.4s infinite}
 #pass{padding:12px calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));gap:10px;
-  background:linear-gradient(180deg,#15122ec8,#15122ef4 70%),url(https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ranked.webp) center 20%/cover}
+  background:linear-gradient(180deg,#15122ec8,#15122ef4 70%),url(img/ranked.webp) center 20%/cover}
 .phead{display:flex;align-items:center;gap:14px;background:#1b1740e0;border:1px solid var(--line);border-radius:16px;padding:10px 14px}
 .plv{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#3a2a6e,#15122e);box-shadow:0 0 0 3px #ffd23e,0 0 18px #ffd23e66;flex:none}
 .plv b{font-family:var(--display);font-weight:400;font-size:28px;color:#ffe680;line-height:1}.plv span{font-size:10px;color:var(--mute);margin-top:-14px}
@@ -853,7 +853,7 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
 @media (orientation:landscape){.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* main menu */
 #menu{padding:16px calc(16px + env(safe-area-inset-right)) 16px calc(16px + env(safe-area-inset-left));gap:12px;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#15122eb0,#15122ef0 75%),url(https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/hero.webp) center 4%/cover}
+  background:linear-gradient(180deg,#15122eb0,#15122ef0 75%),url(img/hero.webp) center 4%/cover}
 .mtop{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-family:var(--display);font-weight:400;font-size:clamp(40px,9vmin,64px);color:var(--ember);text-shadow:0 3px 0 #7a4a0c,0 0 30px #ffb23e55;line-height:1}
 .mtop .logo{font-size:24px}
@@ -861,7 +861,7 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
 .mbtns{display:grid;grid-template-columns:1fr;gap:12px;width:100%;max-width:640px}
 .mb{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:1.5px solid #ffb23e88;background:linear-gradient(160deg,#2a2458e8,#1b1740f0);color:var(--bone);cursor:pointer;text-align:right;
   box-shadow:0 5px 0 #0b0920,0 10px 30px #0008;font-family:var(--body)}
-.mb.pvp{border-color:#ffd23e99;background:linear-gradient(160deg,#2a2458d8,#1b1740ee),url(https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ranked.webp) center 30%/cover}
+.mb.pvp{border-color:#ffd23e99;background:linear-gradient(160deg,#2a2458d8,#1b1740ee),url(img/ranked.webp) center 30%/cover}
 .mb img{width:72px;height:72px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #ffffff22,0 0 18px #ffb23e44}
 .mb .mt{display:flex;flex-direction:column;gap:2px}
 .mb b{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1}
@@ -869,7 +869,7 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
 .mb em{font-style:normal;font-weight:700}
 .mb:active{transform:translateY(3px);box-shadow:0 2px 0 #0b0920}
 /* arena */
-#arena{padding:12px calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));gap:10px;background:linear-gradient(180deg,#15122ea8,#15122ef2 55%),url(https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ranked.webp) center 20%/cover}
+#arena{padding:12px calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left));gap:10px;background:linear-gradient(180deg,#15122ea8,#15122ef2 55%),url(img/ranked.webp) center 20%/cover}
 .atop{display:flex;align-items:center;gap:10px}.atop b{font-family:var(--display);font-weight:400;font-size:26px;color:var(--ember);flex:1}
 #aRec{font-size:12px;color:var(--mute)}
 .agrid{display:grid;grid-template-columns:1fr;gap:10px;flex:1;min-height:0}
@@ -940,18 +940,18 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
   <section id="intro" class="screen"><canvas id="icv"></canvas><button id="iSkip">تخطي ›</button></section>
 
   <section id="menu" class="screen">
-    <div class="mtop"><button class="ico gear mi" id="mSet" aria-label="الإعدادات"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/settings.webp" alt=""></button><button class="ico book mi" id="mCodex" aria-label="الموسوعة"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/codex.webp" alt=""></button><button class="ico mi qbtn" id="mQuest" aria-label="quests"><img class="qic" src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/quests.webp" alt=""><i class="dot" id="mQuestDot" hidden></i></button><button class="ico trophy mi" id="mAch" aria-label="الإنجازات"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/ach.webp" alt=""><i class="dot" id="mAchDot" hidden></i></button><span></span><button class="mshop" id="mShop"><i class="coin3d"></i><b>الشوب</b><b id="mCoins" hidden>0</b></button><span class="mlv" id="mLv"></span><span id="mCoinSlot"></span><button class="mprof" id="mProf"><img id="mpAv" src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/av/rookie.webp" alt=""><b id="mpName"></b><em class="elb">ELITE</em></button></div>
+    <div class="mtop"><button class="ico gear mi" id="mSet" aria-label="الإعدادات"><img src="img/ui/settings.webp" alt=""></button><button class="ico book mi" id="mCodex" aria-label="الموسوعة"><img src="img/ui/codex.webp" alt=""></button><button class="ico mi qbtn" id="mQuest" aria-label="quests"><img class="qic" src="img/ui/quests.webp" alt=""><i class="dot" id="mQuestDot" hidden></i></button><button class="ico trophy mi" id="mAch" aria-label="الإنجازات"><img src="img/ui/ach.webp" alt=""><i class="dot" id="mAchDot" hidden></i></button><span></span><button class="mshop" id="mShop"><i class="coin3d"></i><b>الشوب</b><b id="mCoins" hidden>0</b></button><span class="mlv" id="mLv"></span><span id="mCoinSlot"></span><button class="mprof" id="mProf"><img id="mpAv" src="img/av/rookie.webp" alt=""><b id="mpName"></b><em class="elb">ELITE</em></button></div>
     <b class="logo">اغلب نفسك</b>
     <p class="minfo" id="mInfo"></p>
     <div class="mrow">
     <button class="mchar" id="mChars"><canvas id="mcFig"></canvas><span class="mt"><span>الشخصية</span><b id="mcName">المقاتل</b></span><em>غيّر الشخصية</em></button>
-    <button class="mchar mpass" id="mPass"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/pass.webp" alt=""><span class="mt"><span>الباتل باس</span><b id="mPassLv">مستوى 1</b></span><i class="dot" id="mPassDot" hidden></i></button></div>
+    <button class="mchar mpass" id="mPass"><img src="img/pass.webp" alt=""><span class="mt"><span>الباتل باس</span><b id="mPassLv">مستوى 1</b></span><i class="dot" id="mPassDot" hidden></i></button></div>
     <div class="mbtns">
-      <button class="mb" id="mTrain"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/str4.webp" alt=""><span class="mt"><b>طوّر مستواك</b><span>درّب نفسك واغلب نسخة امبارح</span></span></button>
-      <button class="mb pvp" id="mPvp"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/ult.webp" alt=""><span class="mt"><b>نافس آخرين</b><span>رانكك: <em id="mRank">برونز III</em></span></span></button>
-      <button class="mb storym" id="mStory"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/story.webp" alt=""><span class="mt"><b>القصة</b><span id="mStoryInfo">100 مرحلة وبوص كل 10</span></span></button>
-      <button class="mb wbm" id="mWboss"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/boss_iron.webp" alt=""><span class="mt"><b>بوص الأسبوع</b><span id="mWbInfo"></span></span></button><button class="mb towm" id="mTower"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/tower.webp" alt=""><span class="mt"><b>البرج</b><span id="mTwInfo"></span></span></button><button class="mb tagm" id="mTag"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/tag.webp" alt=""><span class="mt"><b>فرق 3 ضد 3</b><span id="mTagInfo"></span></span></button><button class="mb modem" id="mModes" hidden><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/challenges.webp" alt=""><span class="mt"><b>التحديات</b><span id="mModesInfo"></span></span></button>
-      <button class="mb tourm" id="mTour"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/tour.webp" alt=""><span class="mt"><b>البطولة</b><span id="mTourInfo">مجموعات وأدوار إقصائية · اكسب الكاس</span></span></button>
+      <button class="mb" id="mTrain"><img src="img/ic/str4.webp" alt=""><span class="mt"><b>طوّر مستواك</b><span>درّب نفسك واغلب نسخة امبارح</span></span></button>
+      <button class="mb pvp" id="mPvp"><img src="img/ic/ult.webp" alt=""><span class="mt"><b>نافس آخرين</b><span>رانكك: <em id="mRank">برونز III</em></span></span></button>
+      <button class="mb storym" id="mStory"><img src="img/story.webp" alt=""><span class="mt"><b>القصة</b><span id="mStoryInfo">100 مرحلة وبوص كل 10</span></span></button>
+      <button class="mb wbm" id="mWboss"><img src="img/ui/boss_iron.webp" alt=""><span class="mt"><b>بوص الأسبوع</b><span id="mWbInfo"></span></span></button><button class="mb towm" id="mTower"><img src="img/ui/tower.webp" alt=""><span class="mt"><b>البرج</b><span id="mTwInfo"></span></span></button><button class="mb tagm" id="mTag"><img src="img/ui/tag.webp" alt=""><span class="mt"><b>فرق 3 ضد 3</b><span id="mTagInfo"></span></span></button><button class="mb modem" id="mModes" hidden><img src="img/ui/challenges.webp" alt=""><span class="mt"><b>التحديات</b><span id="mModesInfo"></span></span></button>
+      <button class="mb tourm" id="mTour"><img src="img/ui/tour.webp" alt=""><span class="mt"><b>البطولة</b><span id="mTourInfo">مجموعات وأدوار إقصائية · اكسب الكاس</span></span></button>
     </div>
   </section>
 
@@ -1015,7 +1015,7 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
   <section id="shop" class="screen">
     <div class="atop"><button class="ico" id="sBack" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><b>الشوب</b><span class="coins" hidden><i class="coin"></i><b id="sCoins">0</b></span></div>
     <div class="sgrid">
-      <div class="sxrow"><div class="sxc roll"><div class="sxi"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/comp/phoenix.webp" alt=""><i>?</i></div><div class="sxt"><b id="rbT">ريرول شخصية</b><small id="rbS"></small></div><button class="sxinfo" id="rbInfo" aria-label="info">i</button><button class="sxb" id="sRoll"><i class="coin"></i>600</button></div><div class="sxc name"><div class="sxi"><span class="idc"><em></em><em></em><em></em></span></div><div class="sxt"><b id="ncT">كارت تغيير اسم</b><small id="ncS"></small></div><button class="sxb" id="sName"><i class="coin"></i>10K</button></div></div>
+      <div class="sxrow"><div class="sxc roll"><div class="sxi"><img src="img/comp/phoenix.webp" alt=""><i>?</i></div><div class="sxt"><b id="rbT">ريرول شخصية</b><small id="rbS"></small></div><button class="sxinfo" id="rbInfo" aria-label="info">i</button><button class="sxb" id="sRoll"><i class="coin"></i>600</button></div><div class="sxc name"><div class="sxi"><span class="idc"><em></em><em></em><em></em></span></div><div class="sxt"><b id="ncT">كارت تغيير اسم</b><small id="ncS"></small></div><button class="sxb" id="sName"><i class="coin"></i>10K</button></div></div>
       <div class="scol"><div id="sGrid" class="schars"></div><h4 class="sh">المرافقين <span>واحد بيطير فوقك ويساعدك، وبيندمج مع ضربتك القاضية</span></h4><div id="sComps" class="schars"></div></div>
     </div>
   </section>
@@ -1081,21 +1081,21 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
     <div id="hitc"></div>
     <div id="fps" hidden></div>
     <div class="lpad" dir="ltr">
-      <button class="pb" id="bBlock" aria-label="صد"><img class="ic" src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/block.webp" alt=""></button>
-      <button class="pb" id="bDodge" aria-label="تفادي"><img class="ic" src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/dodge.webp" alt=""></button>
+      <button class="pb" id="bBlock" aria-label="صد"><img class="ic" src="img/ic/block.webp" alt=""></button>
+      <button class="pb" id="bDodge" aria-label="تفادي"><img class="ic" src="img/ic/dodge.webp" alt=""></button>
     </div>
     <div class="cpad" dir="ltr">
       <button class="pb ring cp cu" id="bCu" hidden><img class="ic" alt=""><span class="cpt">قاضية</span></button>
       <button class="pb ring cp" id="bCs" hidden><img class="ic" alt=""><span class="cpt">مهارة</span></button>
     </div>
     <div class="rpad" dir="ltr">
-      <button class="pb" id="bAtk" aria-label="ضربة"><img class="ic" src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/atk.webp" alt=""></button>
-      <button class="pb ring" id="bKick" aria-label="ركلة"><img class="ic" src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/kick.webp" alt=""></button>
+      <button class="pb" id="bAtk" aria-label="ضربة"><img class="ic" src="img/ic/atk.webp" alt=""></button>
+      <button class="pb ring" id="bKick" aria-label="ركلة"><img class="ic" src="img/ic/kick.webp" alt=""></button>
       <button class="pb ring sk" id="bS_str" data-k="str"></button>
       <button class="pb ring sk" id="bS_spd" data-k="spd"></button>
       <button class="pb ring sk" id="bS_int" data-k="int"></button>
       <button class="pb ring sk" id="bS_end" data-k="end"></button>
-      <button class="pb ring" id="bSp" aria-label="الضربة القاضية"><img class="ic" src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/ult.webp" alt=""></button>
+      <button class="pb ring" id="bSp" aria-label="الضربة القاضية"><img class="ic" src="img/ic/ult.webp" alt=""></button>
     </div>
     <div id="over"><div class="card" id="card">
       <div class="oban" id="oBan"></div><h2 id="oTitle"></h2><p id="oText"></p><div class="gain" id="oGain"></div><div class="ostats" id="oStats"></div>
@@ -1104,7 +1104,7 @@ body.ulting #play::after{content:'';position:absolute;inset:0;pointer-events:non
   </section>
 </div>
 
-<script src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/lang-en.js"></script>
+<script src="lang-en.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -1612,81 +1612,81 @@ const DENDI_LOOKS=mkLooks({'skin': '#e2b896', 'hair': '#1a1418', 'hs': 'spiky', 
  {'top': '#1c1a22', 'pants': '#1a1620', 'boot': '#141016', 'bracer': '#d9b45a', 'acc': '#ffffff', 'musc': 2, 'ex': 'wraps band belt pads lines aura wisps core cape', 'glowEye': 1, 'cape': '#1c1a22', 'capeIn': '#ffffff'}
 ]);
 const CHARS={
-  fighter:{art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/char-fighter.webp',fuse:'قبضة',name:'المقاتل',desc:'قوة وبرق وسحر ودروع',col:'#ffb23e',looks:LOOKS,forms:FORMS,sk:SK,
+  fighter:{art:'img/char-fighter.webp',fuse:'قبضة',name:'المقاتل',desc:'قوة وبرق وسحر ودروع',col:'#ffb23e',looks:LOOKS,forms:FORMS,sk:SK,
     cast:{str:'powerUp',spd:'zapCharge',int:'magicCast',end:'shield'},unlock:null},
-  ninja:{fuse:'شفرات',art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/char-ninja.webp',name:'النينجا',desc:'سريع وخفي: كاتانا وشوريكن ونسخ ظل',col:'#ff4d6d',looks:NINJA_LOOKS,
+  ninja:{fuse:'شفرات',art:'img/char-ninja.webp',name:'النينجا',desc:'سريع وخفي: كاتانا وشوريكن ونسخ ظل',col:'#ff4d6d',looks:NINJA_LOOKS,
     forms:['تلميذ نينجا','نينجا','قاتل الظل','سيد الشفرات','شبح الليل','ظل القمر','نينجا البرق','سيد الظلال','الظل الأبدي','ملك الظلال','سيد الليل','الشبح الخالد','ملك الأقنعة','ظل النجوم','الشفرة الكونية','النينجا الأبدي'],
     sk:{str:{col:'#ff4d6d',w:.14,cd:[6,6,5.5,5],names:['ضربة الكاتانا','ضربتين','الشفرة الثلاثية','ألف شفرة']},
         spd:{col:'#e8eef8',w:.12,cd:[5,5,5,4.5],names:['شوريكن','وابل شوريكن','عاصفة نجوم','مطر الشفرات']},
         int:{col:'#b48cff',w:.18,cd:[6,6.5,7,7],names:['نسخة ظل','نسختين','جيش الظلال','ظلال لا نهائية']},
         end:{col:'#a8a4c8',w:.1,cd:[9,9,9.5,10],names:['قنبلة دخان','اختفاء','دخان شافي','الظل الكامل']}},
     cast:{str:'swing2',spd:'swing',int:'smoke',end:'smoke'},price:3000},
-  mage:{fuse:'شعاع',art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/char-mage.webp',name:'الساحر',desc:'نار وجليد من بعيد',col:'#ff8a2a',looks:MAGE_LOOKS,
+  mage:{fuse:'شعاع',art:'img/char-mage.webp',name:'الساحر',desc:'نار وجليد من بعيد',col:'#ff8a2a',looks:MAGE_LOOKS,
     forms:['تلميذ سحر','ساحر','ساحر النار','ساحر الجليد','سيد العناصر','حكيم الأبراج','الساحر الأبيض','ساحر اللهب الأسود','ساحر النجوم','سيد الزمن','الساحر الأعظم','روح السحر','سيد الأكوان','حارس النجوم','عين الكون','الساحر الخالد'],
     sk:{str:{col:'#ff8a2a',w:.22,cd:[6,6,6.5,6.5],names:['كرة نار','كرة نار كبيرة','نار مزدوجة','نيازك النار']},
         spd:{col:'#bff0ff',w:.18,cd:[5.5,5.5,6,6],names:['رمح جليد','رماح الجليد','عاصفة جليد','الشتاء الأبدي']},
         int:{col:'#ff5a2a',w:.2,cd:[6,6.5,7,7],names:['عمود نار','نار بتولّع','بركان','جحيم مزدوج']},
         end:{col:'#bff0ff',w:.14,cd:[10,10,9.5,9],names:['موجة جليد','موجة متجمدة','عاصفة الصقيع','الشتاء المطلق']}},
     cast:{str:'magicCast',spd:'freeze',int:'magicCast',end:'freeze'},price:5000},
-  golem:{fuse:'قصف',art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/char-golem.webp',name:'الروبوت',desc:'تقيل ومدرّع: صواريخ وليزر',col:'#7ef0ff',looks:GOLEM_LOOKS,
+  golem:{fuse:'قصف',art:'img/char-golem.webp',name:'الروبوت',desc:'تقيل ومدرّع: صواريخ وليزر',col:'#7ef0ff',looks:GOLEM_LOOKS,
     forms:['روبوت تجريبي','روبوت حارس','مقاتل حديدي','المدرّع','تيتان','ميكا البرق','حارس المدار','تيتان الشمس','آلة النجوم','قلب المجرة','الحارس الأبدي','نواة الكون','آلة الأبعاد','العملاق النجمي','قلب الشمس','الآلة الخالدة'],
     sk:{str:{col:'#ffb23e',w:.26,cd:[7,7,6.5,6.5],names:['لكمة صاروخ','لكمة نفاثة','قبضة الدمار','قبضتين صاروخ']},
         spd:{col:'#ff5a6e',w:.16,cd:[6,6,5.5,5.5],names:['ليزر العين','ليزر مركّز','شعاع حارق','ليزر الفناء']},
         int:{col:'#ffd23e',w:.2,cd:[6,6.5,7,7],names:['صاروخين','وابل صواريخ','قصف','مطر صواريخ']},
         end:{col:'#7dffa8',w:.16,cd:[11,11,10.5,10],names:['تصليح ذاتي','نانو بوتس','إعادة بناء','قلب لا يموت']}},
     cast:{str:'powerUp',spd:'zapCharge',int:'powerUp',end:'heal'},price:8000},
-  archer:{art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/char-archer.webp',fuse:'سهام',name:'الرامي',desc:'ضرب من بعيد: سهام وسم وقفزات',col:'#7dffa8',looks:ARCHER_LOOKS,
+  archer:{art:'img/char-archer.webp',fuse:'سهام',name:'الرامي',desc:'ضرب من بعيد: سهام وسم وقفزات',col:'#7dffa8',looks:ARCHER_LOOKS,
     forms:['صياد مبتدئ','رامي','قنّاص الغابة','صقر السهام','حارس الغابة','رامي اللهب','رامي النور','صياد الظلال','سهم النجوم','صياد المجرة','رامي البرق','عين الصقر الكونية','سيد الأقواس','رامي الأبعاد','سهم الأبدية','الرامي الخالد'],
     sk:{str:{g:'arrow',col:'#ffd23e',w:.2,cd:[6,6,6,5.5],names:['سهم خارق','سهم الصقر','سهم العاصفة','سهم النجم']},
         spd:{g:'arrows',col:'#7dffa8',w:.16,cd:[5.5,5.5,5.5,5],names:['مطر الأسهم','مطر كثيف','عاصفة السما','ألف سهم نازل']},
         int:{g:'poison',col:'#9be36a',w:.16,cd:[6,6.5,7,7],names:['سهم مسموم','سم قوي','سم بيضعف','السم القاتل']},
         end:{g:'flip',col:'#bfffd8',w:.12,cd:[9,9,9,8.5],names:['فخ','فخ الأشواك','فخ الغابة','فخ الصياد الملكي']}},
     cast:{str:'swing',spd:'swing',int:'swing',end:'swing'},price:4000},
-  vampire:{art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/char-vampire.webp',fuse:'دم',name:'مصاص الدماء',desc:'بيسحب دم الخصم ويعالج نفسه',col:'#ff2e55',looks:VAMP_LOOKS,
+  vampire:{art:'img/char-vampire.webp',fuse:'دم',name:'مصاص الدماء',desc:'بيسحب دم الخصم ويعالج نفسه',col:'#ff2e55',looks:VAMP_LOOKS,
     forms:['مصاص دماء صغير','ابن الليل','صياد الدم','كونت الظلام','لورد الدم','سيد الخفافيش','أمير الليل','ملك الظلام','دم النجوم','لورد المجرة','سيد القمر الأحمر','الليل الأبدي','ملك الدم','سيد الأبعاد المظلمة','قلب الظلام','مصاص الدماء الخالد'],
     sk:{str:{g:'fang',col:'#ff2e55',w:.14,cd:[6,6,5.5,5.5],names:['عضة','عضة عميقة','عضة الوحش','عضة الموت']},
         spd:{g:'bats',col:'#b48cff',w:.14,cd:[5.5,5.5,5.5,5],names:['خفافيش','سرب خفافيش','عاصفة خفافيش','ليل الخفافيش']},
         int:{g:'drop',col:'#d7263d',w:.18,cd:[6,6.5,7,7],names:['لعنة الدم','دم بيضعف','قيد الدم','طقوس الدم']},
         end:{g:'mist',col:'#ff2e55',w:.14,cd:[10,10,9.5,9],names:['مص الدم','عطش الدم','نهر الدم','وليمة الليل']}},
     cast:{str:'swing2',spd:'bats',int:'magicCast',end:'magicCast'},price:6500},
-  fallen:{fuse:'سقوط',name:'الملاك الساقط',desc:'ملاك بيتحول لشيطان وهو بيضرب',col:'#ffd23e',looks:FALLEN_LOOKS,bp:1,art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/char-fallen2.webp',
+  fallen:{fuse:'سقوط',name:'الملاك الساقط',desc:'ملاك بيتحول لشيطان وهو بيضرب',col:'#ffd23e',looks:FALLEN_LOOKS,bp:1,art:'img/ui/char-fallen2.webp',
     forms:['ملاك صغير','حارس النور','ملاك محارب','ملاك الحكم','رئيس الملائكة','سيف السماء','الملاك المكسور','بين النور والظلام','الملاك الساقط','سيد الهاوية','نصف إله','نجم الفجر','حاكم السماء والجحيم','الملاك الأسود','توازن الأكوان','الساقط الأبدي'],
     sk:{str:{g:'fang',col:'#ffd23e',w:.16,cd:[6,6,5.5,5.5],names:['مطر السيوف','سيوف السماء','عاصفة السيوف','ألف سيف'],dn:['سيوف الجحيم','مطر الحمم','عاصفة الهاوية','ألف نصل أسود']},
         spd:{g:'arrows',col:'#fff6d0',w:.14,cd:[5.5,5.5,5.5,5],names:['سيوف متقاطعة','تقاطع النور','شفرات الجناحين','سيوف الملائكة'],dn:['تقاطع الجحيم','شفرات سودا','نصال الهاوية','سيوف الشيطان']},
         int:{g:'drop',col:'#ffe680',w:.18,cd:[6.5,6.5,7,7],names:['سيف الحكم','سيف السماء العملاق','غضب السماء','يوم الحساب'],dn:['سيف الجحيم','نصل الهاوية','بركان أسود','بوابة الجحيم']},
         end:{g:'flip',col:'#ff3b1f',w:.12,cd:[12,12,11,10],names:['هالة السيوف','حلقة النور','درع الشفرات','سيوف الحراسة'],dn:['هالة الجحيم','حلقة النار','شفرات الهاوية','سيوف الهلاك']}},
     cast:{str:'magicCast',spd:'magicCast',int:'magicCast',end:'magicCast'},price:0},
-  kitsu:{fuse:'ذيول',name:'كيتسو',desc:'روح الثعلب: ذيول نار صفرا وضربات بالذيول',descEn:'Fox spirit: yellow fire tails and tail strikes',col:'#ffc21a',looks:KITSU_LOOKS,art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/char-kitsu.webp',
+  kitsu:{fuse:'ذيول',name:'كيتسو',desc:'روح الثعلب: ذيول نار صفرا وضربات بالذيول',descEn:'Fox spirit: yellow fire tails and tail strikes',col:'#ffc21a',looks:KITSU_LOOKS,art:'img/char-kitsu.webp',
     forms:['حامل الختم','شرارة زرقا','ذيل واحد','ثلاث ذيول','نار الثعلب','خمس ذيول','الروح المستيقظة','سبع ذيول','رفيق الثعلب','تسع ذيول','الثعلب السماوي','نار الأرواح','حارس الختم','الثعلب الأبيض','ملك الأرواح','الثعلب الأبدي'],
     sk:{str:{g:'drop',col:'#ffc21a',w:.16,cd:[6,6,5.5,5.5],names:['قنبلة النار الصفرا','قنبلة كبيرة','انفجار الثعلب','شمس زرقا']},
         spd:{g:'fang',col:'#ffd860',w:.14,cd:[6,6,5.5,5.5],names:['نسخ النار','نسخ أكتر','جيش النار','ألف نسخة']},
         int:{g:'arrows',col:'#ffcf40',w:.16,cd:[7,7,6.5,6.5],names:['ضربة الذيل','رفع للسما','ذيل الجبل','سقوط الذيول']},
         end:{g:'flip',col:'#fff3a0',w:.12,cd:[10,10,9.5,9],names:['زئير','زئير الروح','زئير الذيول','زئير الملك']}},
     cast:{str:'magicCast',spd:'swing2',int:'kickWind',end:'morph'},price:9000},
-  ryu:{fuse:'ركلة',name:'ريو',desc:'قائد الشارع الهادي: إيده في جيبه وركلاته بترفعك للسما',descEn:'The calm street boss: hands in pockets, kicks that send you flying',col:'#ffd23e',looks:RYU_LOOKS,art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/char-ryu.webp',
+  ryu:{fuse:'ركلة',name:'ريو',desc:'قائد الشارع الهادي: إيده في جيبه وركلاته بترفعك للسما',descEn:'The calm street boss: hands in pockets, kicks that send you flying',col:'#ffd23e',looks:RYU_LOOKS,art:'img/char-ryu.webp',
     forms:['ولد الشارع','المتمرد','زعيم الحارة','الركلة السريعة','قائد الشارع','الإعصار','الهادي','الوحش الصامت','قائد المدينة','الركلة الذهبية','ملك الشوارع','العاصفة البنفسجية','اللي محدش يغلبه','الإمبراطور','الأسطورة الهادية','القائد الأبدي'],
     sk:{str:{g:'fang',col:'#ffd23e',w:.14,cd:[6,6,5.5,5.5],names:['ركلة دوّارة','ركلة الإعصار','ركلة السما','الركلة العظمى']},
         spd:{g:'arrows',col:'#ffffff',w:.12,cd:[6,6,5.5,5.5],names:['وابل ركلات','عاصفة ركلات','ألف ركلة','الركلات اللانهائية']},
         int:{g:'drop',col:'#ffe680',w:.16,cd:[7,7,6.5,6.5],names:['ركلة الفاس','رفع وتنزيل','سقوط النيزك','ركلة القمر']},
         end:{g:'flip',col:'#b48cff',w:.1,cd:[12,12,11,10],names:['الوضع الصامت','هدوء العاصفة','عيون القائد','القائد اللي محدش يغلبه']}},
     cast:{str:'kickWind',spd:'kickWind',int:'kickWind',end:'morph'},price:9000},
-  kaito:{fuse:'ريح',name:'كايتو',desc:'سيّاف الريح: اندفاعات وأعاصير وكومبو في الهوا',descEn:'Wind swordsman: dashes, cyclones and air combos',col:'#3fe0c8',looks:KAITO_LOOKS,art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/char-kaito.webp',ui:1,
+  kaito:{fuse:'ريح',name:'كايتو',desc:'سيّاف الريح: اندفاعات وأعاصير وكومبو في الهوا',descEn:'Wind swordsman: dashes, cyclones and air combos',col:'#3fe0c8',looks:KAITO_LOOKS,art:'img/ui/char-kaito.webp',ui:1,
     forms:['تلميذ الريح', 'سيّاف', 'نسمة حادة', 'سيف العاصفة', 'راقص الريح', 'الإعصار الأخضر', 'سيد النسيم', 'نصل السما', 'حارس العاصفة', 'روح الريح', 'ملك الأعاصير', 'السيف الطاير', 'عاصفة الزمرد', 'الريح الأبدية', 'سيد السما', 'كايتو الأسطورة'],
     sk:{str:{g:'fang',col:'#3fe0c8',w:.14,cd:[6, 6, 5.5, 5.5],names:['اندفاعة الريح', 'اندفاعة مزدوجة', 'نصل العاصفة', 'ريح القطع']},spd:{g:'mist',col:'#7affe6',w:.14,cd:[6, 6, 5.5, 5.5],names:['رفعة الإعصار', 'إعصار كبير', 'عاصفة دوّارة', 'إعصار السما']},int:{g:'arrows',col:'#3fe0c8',w:.14,cd:[7, 7, 6.5, 6.5],names:['كومبو السما', 'كومبو الهوا', 'رقصة السيف', 'عاصفة الضربات']},end:{g:'flip',col:'#d8fff6',w:.14,cd:[11, 11, 10, 9],names:['درع الريح', 'حاجز العاصفة', 'جدار الإعصار', 'قلعة الريح']}},
     cast:{str:'swing2',spd:'kickWind',int:'kickWind',end:'kickWind'},price:12000},
-  mira:{fuse:'رعد',name:'ميرا',desc:'فارسة البرق: رمح بيطير ويرجع وومضات بتنقلها ورا الخصم',descEn:'Lightning knight: a spear that flies and returns, flash steps behind the enemy',col:'#ffd23e',looks:MIRA_LOOKS,art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/char-mira.webp',ui:1,
+  mira:{fuse:'رعد',name:'ميرا',desc:'فارسة البرق: رمح بيطير ويرجع وومضات بتنقلها ورا الخصم',descEn:'Lightning knight: a spear that flies and returns, flash steps behind the enemy',col:'#ffd23e',looks:MIRA_LOOKS,art:'img/ui/char-mira.webp',ui:1,
     forms:['حاملة الرمح', 'شرارة', 'فارسة البرق', 'رمح الرعد', 'الصاعقة الدهبي', 'حارسة السما', 'ملكة العاصفة', 'نجمة البرق', 'فارسة الفجر', 'رمح السما', 'إلهة الرعد', 'الضوء الأزرق', 'قاضية السما', 'العاصفة الملكية', 'نور الرعد', 'ميرا الأسطورة'],
     sk:{str:{g:'fang',col:'#ffd23e',w:.14,cd:[6, 6, 5.5, 5.5],names:['طعنة الرعد', 'طعنة مزدوجة', 'رمح الصاعقة', 'طعنة السما']},spd:{g:'arrows',col:'#6aa8ff',w:.14,cd:[6, 6, 5.5, 5.5],names:['خطوة البرق', 'خطوتين', 'ثلاث ومضات', 'رقصة البرق']},int:{g:'drop',col:'#ffd23e',w:.14,cd:[7, 7, 6.5, 6.5],names:['رمح العاصفة', 'رمح راجع', 'رمح الرعد', 'رمح الجنة']},end:{g:'flip',col:'#fff3a0',w:.14,cd:[11, 11, 10, 9],names:['حقل الكهربا', 'شبكة البرق', 'حقل العاصفة', 'قفص الرعد']}},
     cast:{str:'zap',spd:'zap',int:'swing2',end:'zap'},price:12000},
-  vex:{fuse:'حصاد',name:'فيكس',desc:'حاصد الأرواح: منجل وسلاسل بتشد الخصم وبتسحب دمه',descEn:'Soul reaper: a chain scythe that pulls the enemy in and drains him',col:'#b04dff',looks:VEX_LOOKS,art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/char-vex.webp',ui:1,
+  vex:{fuse:'حصاد',name:'فيكس',desc:'حاصد الأرواح: منجل وسلاسل بتشد الخصم وبتسحب دمه',descEn:'Soul reaper: a chain scythe that pulls the enemy in and drains him',col:'#b04dff',looks:VEX_LOOKS,art:'img/ui/char-vex.webp',ui:1,
     forms:['ظل', 'حاصد صغير', 'صاحب السلسلة', 'منجل الليل', 'الظل البنفسجي', 'حاصد الأرواح', 'سيد القبور', 'الكابوس', 'ملك الظلام', 'المنجل الأسود', 'روح الليل', 'سلاسل الهاوية', 'حاصد النجوم', 'الموت الهادي', 'سيد الأرواح', 'فيكس الأسطورة'],
     sk:{str:{g:'fang',col:'#b04dff',w:.14,cd:[6, 6, 5.5, 5.5],names:['خطاف الروح', 'خطاف مزدوج', 'سلسلة الهاوية', 'صيد الأرواح']},spd:{g:'arrows',col:'#e9d6ff',w:.14,cd:[6, 6, 5.5, 5.5],names:['دوران المنجل', 'منجل الريح', 'إعصار المناجل', 'رقصة الموت']},int:{g:'drop',col:'#9b4dff',w:.14,cd:[7, 7, 6.5, 6.5],names:['ظل الحاصد', 'قبضة الظل', 'يد القبر', 'حضن الموت']},end:{g:'mist',col:'#c070ff',w:.14,cd:[10, 10, 9.5, 9],names:['علامة القبر', 'لعنة القبر', 'نزيف الروح', 'وليمة الأرواح']}},
     cast:{str:'blade',spd:'swing2',int:'smoke',end:'arcane'},price:12000},
-  orion:{fuse:'مدار',name:'أوريون',desc:'سيد الجاذبية: يرفع ويسحق ونيازك وثقب أسود',descEn:'Gravity master: lifts, crushes, meteors and a black hole',col:'#9a7dff',looks:ORION_LOOKS,art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/char-orion.webp',ui:1,
+  orion:{fuse:'مدار',name:'أوريون',desc:'سيد الجاذبية: يرفع ويسحق ونيازك وثقب أسود',descEn:'Gravity master: lifts, crushes, meteors and a black hole',col:'#9a7dff',looks:ORION_LOOKS,art:'img/ui/char-orion.webp',ui:1,
     forms:['نجم صغير', 'قارئ النجوم', 'حارس المدار', 'سيد الجاذبية', 'الكوكب الأزرق', 'المذنّب', 'سيد الأقمار', 'قلب المجرة', 'النجم الأسود', 'ملك النجوم', 'حاكم الفضاء', 'روح الكون', 'المجرة الدهبية', 'حافة الأفق', 'سيد الأكوان', 'أوريون الأسطورة'],
     sk:{str:{g:'drop',col:'#9a7dff',w:.14,cd:[6, 6, 5.5, 5.5],names:['سحق الجاذبية', 'رفع وسحق', 'جاذبية تقيلة', 'انهيار الكوكب']},spd:{g:'fang',col:'#ffd23e',w:.14,cd:[6, 6, 5.5, 5.5],names:['قبضة النيزك', 'نيزكين', 'مطر النيازك', 'عاصفة النجوم']},int:{g:'mist',col:'#9a7dff',w:.14,cd:[7.5, 7.5, 7, 7],names:['الثقب الأسود', 'ثقب أكبر', 'دوامة الفضاء', 'ابتلاع النجوم']},end:{g:'flip',col:'#e8e0ff',w:.14,cd:[12, 12, 11, 10],names:['انعدام الجاذبية', 'طفو', 'حرية المدار', 'سيد الفراغ']}},
     cast:{str:'arcane',spd:'magicCast',int:'arcane',end:'morph'},price:12000},
-  dendi:{fuse:'قبضة',name:'دندي',desc:'ملاكم الحلبة: لكمات سريعة، يشد الخصم لعنده، يمتص الضرب ويرجّعه شعاع',descEn:'Ring brawler: rapid punches, pulls enemies in, absorbs damage and fires it back as a beam',col:'#ff4d3a',looks:DENDI_LOOKS,art:'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/char-dendi.webp',ui:1,
+  dendi:{fuse:'قبضة',name:'دندي',desc:'ملاكم الحلبة: لكمات سريعة، يشد الخصم لعنده، يمتص الضرب ويرجّعه شعاع',descEn:'Ring brawler: rapid punches, pulls enemies in, absorbs damage and fires it back as a beam',col:'#ff4d3a',looks:DENDI_LOOKS,art:'img/ui/char-dendi.webp',ui:1,
     forms:['ولد الحلبة', 'ملاكم', 'قبضة الشارع', 'المصارع', 'بطل الحلبة', 'القبضة النارية', 'الوحش', 'ملك الحلبة', 'الجبل', 'القبضة الحديد', 'الإعصار الأحمر', 'محطّم الأرض', 'الأسطورة الحمرا', 'الزعيم', 'ملك القبضات', 'دندي الأسطورة'],
     sk:{str:{g:'fang',col:'#ff4d3a',w:.14,cd:[6, 6, 5.5, 5.5],names:['قبضات سريعة', 'مطر اللكمات', 'قبضات الإعصار', 'ألف لكمة']},spd:{g:'arrows',col:'#ffb23e',w:.14,cd:[7, 7, 6.5, 6.5],names:['شدّة الفولاذ', 'شد وضرب', 'كومبو الشارع', 'محدش بيهرب']},int:{g:'drop',col:'#ffd23e',w:.14,cd:[9, 9, 8.5, 8],names:['جدار الصبر', 'امتصاص', 'ردّ الضربة', 'شعاع الغضب']},end:{g:'flip',col:'#ff6a3a',w:.14,cd:[13, 13, 12, 11],names:['وضع الغضب', 'غضب الحلبة', 'النار الحمرا', 'غضب لا يوقف']}},
     cast:{str:'hit',spd:'blade',int:'shield',end:'morph'},price:12000}
@@ -1749,7 +1749,7 @@ function lookOf(lv,kind,ch){
   return L;
 }
 /* skill icons: painted pictures. the fighter has one per power level, the other characters one per skill (the pips show the level) */
-function iconSrc(ch,k,t){if(!t)return 'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/lock.webp';if(!ch||ch==='fighter')return 'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/'+k+t+'.webp';if(CHARS[ch].gen)return genIcon(ch,k);if(CHARS[ch].ui)return 'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/'+ch+'_'+k+'.webp';return 'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/'+ch+'_'+k+'.webp'}
+function iconSrc(ch,k,t){if(!t)return 'img/ic/lock.webp';if(!ch||ch==='fighter')return 'img/ic/'+k+t+'.webp';if(CHARS[ch].gen)return genIcon(ch,k);if(CHARS[ch].ui)return 'img/ui/'+ch+'_'+k+'.webp';return 'img/ic/'+ch+'_'+k+'.webp'}
 
 /* abilities of the new characters. A = caster, D = target, ax/dx = where they stand */
 const CLONE_POSE={a1:.8,k1:-.5,a2:-.7,k2:-.1,r1:1.55,e1:.05,r2:-.6,e2:.8,lean:.42,crouch:.3};
@@ -2359,7 +2359,7 @@ function fInit(f){f.sta=staMax(f.lv);f.pos=0;f.mk={};f.tired=0;f.brokeT=0;f.ctr=
 /* damage a fighter takes is raised when it is tired, guard-broken or superconducted */
 const taken=D=>(D.tired>0?1.5:1)*(D.brokeT>0?1.5:1)*(D.sc>0?1.3:1);
 function posAdd(D,n){if(!R||D.dead||D.hp<=0||evading(D)||D.shieldT>0||(R.ult&&R.ult.a===D))return;D.pos+=n*(D.sc>0?1.5:1);D.posT=0;if(D.pos>=posMax(D))guardBreak(D)}
-const KICK_IC={};function kickIcon(ch){const ks=KICK[ch]||'leap';if(['blast','sword','bats','charge','fox','gale','bolt','reap','grav','upper'].includes(ks))return 'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/kick_'+ks+'.webp';if(!['blast','sword','bats','charge','fox','gale','bolt','reap','grav','upper'].includes(ks))return 'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/kick.webp';if(KICK_IC[ks])return KICK_IC[ks];
+const KICK_IC={};function kickIcon(ch){const ks=KICK[ch]||'leap';if(['blast','sword','bats','charge','fox','gale','bolt','reap','grav','upper'].includes(ks))return 'img/ui/kick_'+ks+'.webp';if(!['blast','sword','bats','charge','fox','gale','bolt','reap','grav','upper'].includes(ks))return 'img/ic/kick.webp';if(KICK_IC[ks])return KICK_IC[ks];
   const S2=128,e=document.createElement('canvas');e.width=e.height=S2;const c=e.getContext('2d'),C=S2/2,col={blast:'#c77dff',sword:'#ffd23e',bats:'#ff2e55',charge:'#7ef0ff',fox:'#ffc21a'}[ks];
   const g=c.createRadialGradient(C,C,4,C,C,C);g.addColorStop(0,'#2a2150');g.addColorStop(1,'#0b0920');c.fillStyle=g;c.beginPath();c.arc(C,C,C-2,0,7);c.fill();c.strokeStyle=col;c.lineWidth=5;c.beginPath();c.arc(C,C,C-5,0,7);c.stroke();
   c.shadowColor=col;c.shadowBlur=18;c.fillStyle=col;c.strokeStyle=col;c.lineCap='round';c.lineJoin='round';
@@ -2369,7 +2369,7 @@ const KICK_IC={};function kickIcon(ch){const ks=KICK[ch]||'leap';if(['blast','sw
   else if(ks==='charge'){c.lineWidth=9;for(let i=0;i<3;i++){const x=34+i*22;c.beginPath();c.moveTo(x,38);c.lineTo(x+20,64);c.lineTo(x,90);c.stroke()}}
   else{c.beginPath();c.moveTo(34,40);c.lineTo(50,64);c.lineTo(78,64);c.lineTo(94,40);c.lineTo(92,78);c.quadraticCurveTo(64,108,36,78);c.closePath();c.fill();c.fillStyle='#0b0920';c.shadowBlur=0;c.beginPath();c.arc(52,74,5,0,7);c.arc(76,74,5,0,7);c.fill()}
   return KICK_IC[ks]=e.toDataURL()}
-function kickIconSet(){const b=$('bKick');if(!b||!R||!R.P)return;const im=b.querySelector('.ic');if(im&&!im._fb){im._fb=1;im.addEventListener('error',()=>{if(!/kick\.webp$/.test(im.src))im.src='https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/kick.webp'})}const src=kickIcon(R.P.char);if(im&&im.getAttribute('src')!==src)im.src=src}
+function kickIconSet(){const b=$('bKick');if(!b||!R||!R.P)return;const im=b.querySelector('.ic');if(im&&!im._fb){im._fb=1;im.addEventListener('error',()=>{if(!/kick\.webp$/.test(im.src))im.src='img/ic/kick.webp'})}const src=kickIcon(R.P.char);if(im&&im.getAttribute('src')!==src)im.src=src}
 const HEXT={};function hexTile(col){if(HEXT[col])return HEXT[col];const R2=64,e=document.createElement('canvas');e.width=e.height=R2*2;const c=e.getContext('2d');c.beginPath();c.arc(R2,R2,R2,0,7);c.clip();c.strokeStyle=col;c.lineWidth=1.2;const hs=10;
   for(let yy=-R2,row=0;yy<R2;yy+=hs*1.5,row++)for(let xx=-R2;xx<R2+hs;xx+=hs*1.732){const ox=xx+(row&1?hs*.866:0);c.beginPath();for(let i=0;i<6;i++){const an=i*1.047+.524;c.lineTo(R2+ox+Math.cos(an)*hs*.92,R2+yy+Math.sin(an)*hs*.92)}c.closePath();c.stroke()}return HEXT[col]=e}
 function gpow(A){return A&&A.gpowT>0?(A.gpowX||1.35):1}
@@ -2565,7 +2565,7 @@ const ULT_BG={grandslam:'#1a0604',gale:'#021412',judge:'#060a20',harvest:'#0a041
 /* fighter: a giant fist of energy (hits hardest) · ninja: a thousand blades · mage: the beam · robot: an orbital strike from the sky */
 const ULTS={fighter:{style:'fist',name:'قبضة الكون!',x:5},ninja:{style:'blades',name:'ألف شفرة!',x:4},mage:{style:'beam',name:'شعاع الدمار!',x:4},golem:{style:'orbital',name:'القصف المداري!',x:4.2},archer:{style:'rain',name:'سهم العنقاء!',x:4.3},fallen:{style:'fallen',name:'سقوط السماء!',x:4.6},kitsu:{style:'fox',name:'زئير التسع ذيول!',x:4.6},ryu:{style:'skykick',name:'ركلة السما!',x:4.6},kaito:{style:'gale',name:'ريح السماء!',x:4.6},mira:{style:'judge',name:'حكم السماء!',x:4.6},vex:{style:'harvest',name:'الحصاد الأخير!',x:4.5},orion:{style:'horizon',name:'أفق الحدث!',x:4.6},dendi:{style:'grandslam',name:'الضربة الكبرى!',x:4.7},vampire:{style:'blood',name:'عاصفة الدم!',x:4}};
 const ultOf=A=>ULTS[A.char]||ULTS.fighter;
-const ULT_IC={fighter:1,ninja:1,mage:1,golem:1,archer:1,vampire:1,fallen:1,kitsu:1,ryu:1};function ultIcon(id){return CHARS[id]&&CHARS[id].ui?'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/ult_'+id+'.webp':ULT_IC[id]?'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/ult_'+id+'.webp':'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/ult.webp'}
+const ULT_IC={fighter:1,ninja:1,mage:1,golem:1,archer:1,vampire:1,fallen:1,kitsu:1,ryu:1};function ultIcon(id){return CHARS[id]&&CHARS[id].ui?'img/ui/ult_'+id+'.webp':ULT_IC[id]?'img/ic/ult_'+id+'.webp':'img/ic/ult.webp'}
 function ultCol(A){const L=A.look;return L.tier>=6?hex(L.acc):A.char&&A.char!=='fighter'?CHARS[A.char].col:'#ffd23e'}
 function ultStart(A){const tr=A.look.tier,ax=xOf(A),U=R.ult={a:A,ph:'charge',style:ultOf(A).style,t:0,tr,col:ULT_COL[A.char]||ultCol(A),fuse:A.comp||null,motes:[],rocks:[]};
   if(tr>=4&&U.style==='fist')for(let i=0;i<6+Math.min(tr,12);i++)U.rocks.push({x:ax-100+Math.random()*200,y:FLOOR-2,vy:-(18+Math.random()*40),vx:0,s:3+Math.random()*5,r:Math.random()*6,vr:Math.random()*2-1});
@@ -2915,7 +2915,7 @@ function showStats(win,earn){const b=$('oBan');b.textContent=win?'VICTORY':'DEFE
   const rows=[['⚔️','الضرر الكلي',s.dmg||0],['💥','أكبر ضربة',s.big||0],['🔗','أطول كومبو',s.cmb||0],['⏱️','الوقت',Math.floor(T/60)+':'+String(T%60).padStart(2,'0'),1],
     ['💨','تفادي',s.dodge||0,0,pd],['🛡️','صد',s.block||0,0,pr],['🔨','كسر الجارد',s.brk||0],['✨','دمج العناصر',s.react||0],['🌀','مهارات',s.sk||0],['⚡','قاضية',(s.ult||0)+(s.cs||0)]];
   $('oStats').innerHTML=rows.map(r=>`<div class="st"><i>${r[0]}</i><span>${tr(r[1])}</span><b data-v="${r[3]?'':r[2]}">${r[3]?r[2]:'0'}</b>${r[4]||''}</div>`).join('');
-  const IC={evo:'<i class="evo3d"></i>',coin:'<i class="coin3d"></i>',bp:'<img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/pass.webp" alt="">',rp:'<img src="'+rankPic(rankOf(S.rp))+'" alt="">',trp:'<img src="'+rankPic(rankOf(S.tagRp||0))+'" alt="">'};
+  const IC={evo:'<i class="evo3d"></i>',coin:'<i class="coin3d"></i>',bp:'<img src="img/pass.webp" alt="">',rp:'<img src="'+rankPic(rankOf(S.rp))+'" alt="">',trp:'<img src="'+rankPic(rankOf(S.tagRp||0))+'" alt="">'};
   $('oGain').innerHTML='<div class="earn">'+earn.map(e=>`<span class="ech">${IC[e[0]]}<b>${e[1]>0?'+':''}${fmt(e[1])}</b><small>${tr(e[2])}</small></span>`).join('')+'</div>';
   const els=[...$('oStats').querySelectorAll('b[data-v]')].filter(x=>x.dataset.v!=='');const t0=performance.now();
   (function tick(){const u=Math.min(1,(performance.now()-t0)/900),e=1-Math.pow(1-u,3);for(const x of els)x.textContent=fmt(+x.dataset.v*e);if(u<1)requestAnimationFrame(tick)})()}
@@ -2926,7 +2926,7 @@ const PVP_SKILL=.6;
    so fights last the same at every level instead of 3 seconds or forever */
 const pvpHp=(atk,def)=>dmg(atk)*rate(atk)*28*(.65+1.4*def.end/total(def)); // competition fights last longer and skills hit softer, so both sides get to play
 const RANKS=[['برونز','#d08a4e'],['فضة','#c9d1e0'],['ذهب','#ffd23e'],['بلاتين','#7ef0ff'],['ألماس','#b48cff'],['ماستر','#ff5a6e'],['جراند ماستر','#ff8a2a'],['تشامبيون','#ffe14a']],DIVS=['IV','III','II','I'],RK_TOP=32;let RK_IMG=8;
-const rankPic=r=>'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/rank2/'+Math.min(RK_IMG,r.idx>=RK_TOP?8:Math.floor(r.idx/4))+'.webp';
+const rankPic=r=>'img/rank2/'+Math.min(RK_IMG,r.idx>=RK_TOP?8:Math.floor(r.idx/4))+'.webp';
 const rkTier=r=>{if(r.idx>=RK_TOP)return 6;const t=Math.floor(r.idx/4);return t<6?t:t+2};
 /* frame a card in the metal of a rank; your own cards get the cosmic season frame once you earn it in the battle pass */
 function rkFrame(el,r,mine,corner){if(!el)return;for(let i=0;i<10;i++)el.classList.remove('rk'+i);el.classList.add('rkf','rk'+(mine&&S.bpFrame?7:rkTier(r)));el.classList.toggle('rkc',!!corner);el.style.setProperty('--rkimg',`url(${rankPic(r)})`)}
@@ -3071,7 +3071,7 @@ function tourEnd(){const T=S.tour,K=T.ko,W=K.w;S.cups=S.cups||{g:0,s:0};let pl,c
   S.coins=(S.coins||0)+coins;T.res={pl,coins,shown:0};bpGain(pl==='champ'?150:pl==='lchamp'?80:30);save()}
 function tourStageName(){const T=S.tour;if(!T)return '';return T.stage==='group'?LL('دور المجموعات · الجولة '+Math.min(3,T.rd+1)+' من 3','Group stage · round '+Math.min(3,T.rd+1)+' of 3'):T.stage==='ko1'?LL('نص النهائي','Semi-finals'):T.stage==='ko2'?LL('النهائي','Finals'):LL('البطولة خلصت','Tournament over')}
 function tourStatus(){const T=S.tour;if(!T)return '';if(T.stage==='done'&&T.res)return tourPlace(T.res.pl);const x=tNext();return tourStageName()+(x?' · '+LL('الماتش الجاي ضد ','Next: vs ')+tName(x.opp):'')}
-const CUP_G='https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/cup_gold.webp',CUP_S='https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/cup_silver.webp';
+const CUP_G='img/ui/cup_gold.webp',CUP_S='img/ui/cup_silver.webp';
 function tourPlace(pl){return{champ:LL('بطل البطولة! 🏆','Tournament champion! 🏆'),final:LL('وصيف البطولة','Runner-up'),semi:LL('خرجت من نص النهائي','Out in the semi-finals'),lchamp:LL('بطل التحدي! 🥈','Challenge champion! 🥈'),lfinal:LL('وصيف التحدي','Challenge runner-up'),lsemi:LL('خرجت من التحدي','Out of the Challenge bracket')}[pl]}
 function tourCeleb(){const T=S.tour,r=T&&T.res;if(!r||r.shown)return;r.shown=1;save();const big=r.pl==='champ'||r.pl==='lchamp',o=document.createElement('div');o.id='rkUp';let cf='';const cols=['#ffd23e','#ff5a6e','#7ef0ff','#7dffa8','#c77dff','#ffffff'];
   if(big)for(let i=0;i<46;i++)cf+=`<i style="left:${Math.random()*100}%;background:${cols[i%6]};animation-delay:${(Math.random()*.9).toFixed(2)}s;animation-duration:${(1.8+Math.random()*1.4).toFixed(2)}s;transform:rotate(${Math.random()*360}deg)"></i>`;
@@ -3120,7 +3120,7 @@ function renderProf(){const r=rankOf(S.rp||0),cups=S.cups||{},L=achList(),G=achS
   const slot=(d,i)=>d?`<button class="pfs" data-slot="${i}">${medal(d,G[d[0]]||0,1)}<b>${LL(d[1],d[2])}</b><span>${LL('مستوى ','Tier ')+ROM[(G[d[0]]||1)-1]}</span></button>`:`<button class="pfs empty" data-slot="${i}"><div class="medal off big"><i>+</i></div><b>${LL('اختار إنجاز','Pick one')}</b><span>📌</span></button>`;
   $('pfBody').innerHTML=`<div class="pfcard${isElite()?' elite':''}" style="--rc:${r.col};--bn:url(${bnSrc(myBn())})"><button class="bnbtn" id="pfBn">🖼️ ${LL('البانر','Banner')}</button>${isElite()?`<div class="elban">👑 ELITE PASS</div>`:''}<button class="pfavb" id="pfAvB"><img src="${avSrc(myAv())}" alt=""><i>✏️</i></button><div class="pfm"><div class="pfn"><b>${myName()}</b><button class="ico" id="pfEdit" aria-label="edit">✏️</button></div>
       <span class="pff">${tr(CHARS[S.char||'fighter'].name)} · ${formName(S.lv)}</span><span class="pfr"><img src="${rankPic(r)}" alt="">${r.full}</span></div></div>
-    <div class="pftiles">${tile('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ach/cups.webp',cups.g||0,LL('كاس دهبي','Gold cups'))}${tile('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ach/lower.webp',cups.s||0,LL('كاس فضي','Silver cups'))}${tile('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ach/win.webp',fmt(achVal('win')),LL('انتصارات','Victories'))}${tile('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ach/day.webp',S.best||S.day||1,LL('أبعد يوم','Best day'))}${tile('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ach/lvl.webp',total(S.lv),LL('المستوى','Level'))}${tile('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/ach.webp',got+'/'+tot,LL('إنجازات','Achievements'))}</div>
+    <div class="pftiles">${tile('img/ach/cups.webp',cups.g||0,LL('كاس دهبي','Gold cups'))}${tile('img/ach/lower.webp',cups.s||0,LL('كاس فضي','Silver cups'))}${tile('img/ach/win.webp',fmt(achVal('win')),LL('انتصارات','Victories'))}${tile('img/ach/day.webp',S.best||S.day||1,LL('أبعد يوم','Best day'))}${tile('img/ach/lvl.webp',total(S.lv),LL('المستوى','Level'))}${tile('img/ui/ach.webp',got+'/'+tot,LL('إنجازات','Achievements'))}</div>
     <h4 class="pfh">${LL('الإنجازات المعروضة','Showcase')}</h4><div class="pfshow">${slot(pins[0],0)}${slot(pins[1],1)}${slot(pins[2],2)}</div>`;
   $('pfAvB').onclick=()=>{sfx('click');avPick()};$('pfBn').onclick=()=>{sfx('click');bnPick()};
   $('pfEdit').onclick=()=>{sfx('click');if(S.name&&!(S.nameCards>0))nameCardOffer();else nameAsk(1)};
@@ -3139,7 +3139,7 @@ AVS.push(['dragon','التنين الدهبي','Golden Dragon',()=>hasAv('dragon
   ['cosmic','الإمبراطور الكوني','Cosmic Emperor',()=>hasAv('cosmic'),['نخبة الباتل باس · مستوى 28','Elite Pass · level 28']],
   ['skull','فارس الجمجمة','Skull Knight',()=>stS().best>50,['خلّص 5 فصول في القصة','Clear 5 story chapters']],
   ['crystal','ملكة الكريستال','Crystal Queen',()=>((S.cups||{}).g||0)>=1,['اكسب بطولة (كاس دهبي)','Win a tournament (gold cup)']]);
-function avSrc(id){return 'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/av/'+id+'.webp'}
+function avSrc(id){return 'img/av/'+id+'.webp'}
 function avName(a){return a[2]?LL(a[1],a[2]):tr(a[1])}
 function avOk(id){const a=AVS.find(x=>x[0]===id);try{return !!(a&&a[3]())}catch(e){return false}}
 function myAv(){if(S.av&&avOk(S.av))return S.av;const c=S.char||'fighter';return avOk(c)?c:'rookie'}
@@ -3486,13 +3486,13 @@ $('mModes').onclick=()=>{auInit();sfx('click');show('modes');renderModes()};$('m
 function engMenu(){try{qS();qBadge();{const b=document.querySelector('#mModes b');if(b)b.textContent=LL('التحديات','Challenges')}const e=$('mModesInfo');if(e)e.textContent=LL('بوص الأسبوع · البرج · 3 ضد 3','Weekly boss · Tower · 3v3');if(streakReady()&&!document.getElementById('nmAsk')&&!document.getElementById('notesBox')&&S.name&&!S._stkShown){S._stkShown=1;setTimeout(()=>{if(mode==='menu'&&!document.getElementById('notesBox')&&!document.getElementById('nmAsk')){show('quests');renderQuests()}else S._stkShown=0},1500)}}catch(e){}}
 
 /* ---------- painted ui, banners, prices ---------- */
-const UI_IMG=n=>'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/'+n+'.webp';
+const UI_IMG=n=>'img/ui/'+n+'.webp';
 function titanLook(lv){const L=lookOf(lv,null,'fighter');Object.assign(L,{skin:'#2a1c2e',top:'#22162a',pants:'#1a1020',boot:'#120a18',hair:'#eef0f8',hs:'flow',arm:'skin',acc:'#ff2e3e',eye:'#ff2e3e',glowEye:1,
   cape:'#8a0f22',capeIn:'#ff2e55',bracer:'#3a2a3a',pat:null,musc:2,ol:'#ff2e3e'});L.ex=new Set(['pads','claws','cape','lava','aura','belt']);L.sc=1.35;return L}
-const BANNERS=[['ranked','https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ranked.webp',()=>true,['متاح من الأول','Available from the start'],['البطل','Champion']],['boss',UI_IMG('bn_boss'),()=>(S.wbWins||0)>0,['اغلب بوص الأسبوع','Beat a weekly boss'],['العملاق','The Titan']]];
+const BANNERS=[['ranked','img/ranked.webp',()=>true,['متاح من الأول','Available from the start'],['البطل','Champion']],['boss',UI_IMG('bn_boss'),()=>(S.wbWins||0)>0,['اغلب بوص الأسبوع','Beat a weekly boss'],['العملاق','The Titan']]];
 STORY.forEach((C,ci)=>BANNERS.push(['c_'+C.map,null,()=>stS().best>ci*10+10,['خلّص فصل '+C.n[0],'Finish chapter: '+C.n[1]],C.n,C.map]));
 const BN_CACHE={};
-function bnSrc(id){const b=BANNERS.find(x=>x[0]===id)||BANNERS[0];if(b[1])return b[1];if(BN_CACHE[id])return BN_CACHE[id];try{const cv=document.createElement('canvas');cv.style.cssText='position:fixed;left:-2000px;width:480px;height:180px';document.body.appendChild(cv);mapArt(cv,b[5],200);BN_CACHE[id]=cv.toDataURL('image/jpeg',.8);cv.remove()}catch(e){return 'https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ranked.webp'}return BN_CACHE[id]}
+function bnSrc(id){const b=BANNERS.find(x=>x[0]===id)||BANNERS[0];if(b[1])return b[1];if(BN_CACHE[id])return BN_CACHE[id];try{const cv=document.createElement('canvas');cv.style.cssText='position:fixed;left:-2000px;width:480px;height:180px';document.body.appendChild(cv);mapArt(cv,b[5],200);BN_CACHE[id]=cv.toDataURL('image/jpeg',.8);cv.remove()}catch(e){return 'img/ranked.webp'}return BN_CACHE[id]}
 function bnOk(id){const b=BANNERS.find(x=>x[0]===id);try{return !!(b&&b[2]())}catch(e){return false}}
 function myBn(){return S.bnr&&bnOk(S.bnr)?S.bnr:'ranked'}
 function bnPick(){if(document.getElementById('avPick'))return;const o=document.createElement('div');o.id='avPick';const cur=myBn();
@@ -3908,7 +3908,7 @@ function loadUI(start,after){document.getElementById('ldg')?.remove();const d=do
   const anim=setInterval(()=>{shown+=(target-shown)*.25;bar.style.width=shown.toFixed(1)+'%';pct.textContent=Math.round(shown)+'%'},60);
   try{start()}catch(e){console.error(e)}if(R)R.hold=1;set(20);
   const urls=[];try{const ch=[R.P&&R.P.char,R.E&&R.E.char].filter(Boolean);for(const c of ch){urls.push(avSrc(c));if(CHARS[c]&&CHARS[c].art)urls.push(CHARS[c].art)}
-    for(const k of KEYS){const t=skTier(S.lv[k]);if(t)urls.push(iconSrc(S.char,k,t))}urls.push(ultIcon(S.char),kickIcon(S.char));if(S.comp)urls.push('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/comp_'+S.comp+'_sk.webp','https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/comp_'+S.comp+'_ult.webp')}catch(e){}
+    for(const k of KEYS){const t=skTier(S.lv[k]);if(t)urls.push(iconSrc(S.char,k,t))}urls.push(ultIcon(S.char),kickIcon(S.char));if(S.comp)urls.push('img/ic/comp_'+S.comp+'_sk.webp','img/ic/comp_'+S.comp+'_ult.webp')}catch(e){}
   let done=0;const one=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{done++;set(20+50*done/Math.max(1,urls.length));r()};i.src=u;setTimeout(r,3500)});
   const t0=performance.now();Promise.all(urls.map(one)).then(()=>{set(78);try{const c=document.createElement('canvas').getContext('2d');for(const f of[R.P,R.E])if(f){drawFig(c,100,200,1,f.look,REST,1,1.6);if(f.comp&&PETS[f.comp])PETS[f.comp](c,1,COMPS[f.comp].col)}}catch(e){}set(92);
     setTimeout(()=>{set(100);setTimeout(()=>{clearInterval(anim);bar.style.width='100%';pct.textContent='100%';d.classList.add('out');if(R)R.hold=0;setTimeout(()=>d.remove(),350);after&&after()},350)},Math.max(600,3200-(performance.now()-t0)))})}
@@ -4171,7 +4171,7 @@ renderProf=(f=>function(){const r=f.apply(this,arguments);try{const b=$('pfBody'
 /* ---------- champion select ---------- */
 function freeRot(){const wk=Math.floor(Date.now()/(7*864e5));let x=(wk*7919+13)%233280;const out=[];let g=0;while(out.length<3&&g++<99){x=(x*9301+49297)%233280;const id=CHAR_IDS[x%CHAR_IDS.length];if(!out.includes(id))out.push(id)}return out}
 function csPool(){const fr=freeRot();return CHAR_IDS.filter(id=>owns(id)||fr.includes(id))}
-function voPlay(id){try{if(S.mute)return;const rel='https://khalednmg100-dotcom.github.io/beat-yesterday-live/sfx/vo/'+id+'.mp3';let u=rel;try{if(window.LIVE_BASE&&rel.indexOf('http')!==0){}}catch(e){}if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const a=new Audio(u);a.volume=.9;a.play().catch(()=>{})}catch(e){}}
+function voPlay(id){try{if(S.mute)return;const rel='sfx/vo/'+id+'.mp3';let u=rel;try{if(window.LIVE_BASE&&rel.indexOf('http')!==0){}}catch(e){}if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const a=new Audio(u);a.volume=.9;a.play().catch(()=>{})}catch(e){}}
 function heroArt(id){const C=CHARS[id];return C&&C.art?C.art:avSrc(id)}
 function champSelect(cfg){document.getElementById('cs')?.remove();const n=cfg.team||1,d=document.createElement('div');d.id='cs';document.body.appendChild(d);
   const st={phase:'accept',t:10,bans:[null,null],mine:[],foe:[],sel:null,done:false};let iv=null,botT=null;
@@ -4311,8 +4311,8 @@ reroll=function(){if((S.coins||0)<REROLL_COST){sfx('lose');toast(LL('الرير�
   S.comps=S.comps||[];const dup=S.comps.includes(id);if(dup)S.coins+=REROLL_BACK;else S.comps.push(id);save();compRollAnim(id,dup);try{renderShop()}catch(e){}};
 function compRollAnim(id,dup){const ov=$('roll');ov.classList.add('on');ov.classList.remove('rev');$('rollTxt').textContent='?';$('rollTxt').style.color='';$('rollSub').textContent='';$('rollOk').hidden=true;$('rollFig').hidden=true;const art=$('rollArt');art.hidden=false;
   const seq=COMP_IDS.filter(x=>COMPS[x]);let i=Math.floor(Math.random()*seq.length),delay=60;
-  const tick=()=>{art.src='https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/comp/'+seq[i++%seq.length]+'.webp';art.style.filter='brightness(0) drop-shadow(0 0 8px #ffffff66)';sfx('step');delay*=1.17;
-    if(delay<520)setTimeout(tick,delay);else{art.src='https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/comp/'+id+'.webp';art.style.filter='';$('rollTxt').textContent=COMPS[id].name;$('rollTxt').style.color=COMPS[id].col||'#ffe680';
+  const tick=()=>{art.src='img/comp/'+seq[i++%seq.length]+'.webp';art.style.filter='brightness(0) drop-shadow(0 0 8px #ffffff66)';sfx('step');delay*=1.17;
+    if(delay<520)setTimeout(tick,delay);else{art.src='img/comp/'+id+'.webp';art.style.filter='';$('rollTxt').textContent=COMPS[id].name;$('rollTxt').style.color=COMPS[id].col||'#ffe680';
       $('rollSub').textContent=dup?LL('مكرر · رجعلك ','Duplicate · refunded ')+REROLL_BACK:LL('مرافق جديد!','New companion!');sfx(dup?'up':'morph');$('rollOk').hidden=false;ov.classList.add('rev')}};tick()}
 renderShop=(f=>function(){const r=f.apply(this,arguments);try{const t=$('rbT');if(t)t.textContent=LL('ريرول مرافق','Companion reroll');const e=$('rbS');if(e)e.textContent=LL('مرافق عشوائي · لو مكرر ترجعلك 250','Random companion · duplicates refund 250')}catch(x){}return r})(renderShop);
 
@@ -4374,7 +4374,7 @@ function skinOf(id){const k=S.skinEq&&S.skinEq[id];return k&&SKIN_T[k]&&skinOwne
 let SKIN_PV=null;
 lookOf=(f=>function(lv,kind,ch){const L=f(lv,kind,ch);try{if(!kind||kind==='evo'){const id=ch||S.char||'fighter';const k=SKIN_PV&&SKIN_PV.id===id?SKIN_PV.k:(lv===S.lv||lv===S._realLv||(S.prog&&S.prog[id]&&lv===S.prog[id].lv)||kind==='evo'?skinOf(id):null);
   if(k&&SKIN_T[k]){const o=Object.assign({},L,SKIN_T[k].pal);o.skinK=k;return o}}}catch(e){}return L})(lookOf);
-function skinVo(id,k){try{if(S.mute||!k||!SKIN_T[k]||!SKIN_T[k].vo)return;let u='https://khalednmg100-dotcom.github.io/beat-yesterday-live/sfx/vo/'+id+'_'+k+'.mp3';if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const a=new Audio(u);a.volume=.9;a.play().catch(()=>{})}catch(e){}}
+function skinVo(id,k){try{if(S.mute||!k||!SKIN_T[k]||!SKIN_T[k].vo)return;let u='sfx/vo/'+id+'_'+k+'.mp3';if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const a=new Audio(u);a.volume=.9;a.play().catch(()=>{})}catch(e){}}
 voPlay=(f=>function(id){const k=skinOf(id);if(k&&SKIN_T[k].vo)return skinVo(id,k);return f(id)})(voPlay);
 startRun=(f=>function(mode){const r=f(mode);try{const k=skinOf(S.char||'fighter');if(R&&R.P){R.P.skinK=k;if(k&&SKIN_T[k].fx){skinVo(S.char,k);R.fx.push({k:'ring',x:xOf(R.P),y:FLOOR-62,t:0,d:.7,col:SKIN_T[k].ult,r:170},{k:'flash',t:0,d:.15,col:SKIN_T[k].ult})}}}catch(e){}return r})(startRun);
 ultStart=(f=>function(A){const r=f.apply(this,arguments);try{const k=A&&A.skinK;if(k&&SKIN_T[k].fx&&R.ult){R.ult.col=SKIN_T[k].ult;if(A.p)skinVo(S.char,k)}}catch(e){}return r})(ultStart);
@@ -4427,7 +4427,7 @@ perkMirror=function(pk){const o={};for(const k of KEYS)o[k]=Math.max(0,Math.min(
 /* ---------- recorded hit sounds (Kenney Impact Sounds, CC0) ---------- */
 const SMP_MAP={"hit":[3,0.9,1],"kick":[3,1,1],"hurt":[3,0.8,1],"block":[3,0.8,1],"parry":[3,0.85,1],"clang":[3,0.8,1],"shieldHit":[2,0.7,1.2],"brk":[3,0.9,1],"slam":[3,1,0.85],"boom":[3,0.9,1],"blast":[2,1,1],"meteorFall":[2,0.9,0.9],"step":[4,0.45,1],"swing":[3,0.7,1.3],"swing2":[3,0.7,1.4],"kickWind":[2,0.6,1.5],"dodge":[2,0.7,1.3],"bats":[2,0.6,1.6],"blade":[3,0.8,1],"zap":[3,0.7,1],"zapCharge":[2,0.6,1],"laser":[3,0.8,1],"arcane":[3,0.6,1.1],"magicCast":[2,0.7,1],"shield":[2,0.7,1],"fireHit":[2,0.8,1],"ultCharge":[1,0.8,1],"smoke":[2,0.6,1],"freeze":[3,0.7,0.9],"heal":[2,0.6,1.1],"click":[3,0.55,1],"up":[2,0.7,1],"ready":[2,0.6,1],"warn":[2,0.6,1],"win":[2,0.8,1],"lose":[2,0.8,1],"morph":[2,0.8,0.8]}; // name:[variants,gain,rate] (Kenney CC0 packs)
 const SMP={buf:{},loading:false};
-async function smpLoad(){if(SMP.loading||!AU||!AU.ctx)return;SMP.loading=true;for(const n in SMP_MAP){SMP.buf[n]=[];for(let i=0;i<SMP_MAP[n][0];i++){try{let u='https://khalednmg100-dotcom.github.io/beat-yesterday-live/sfx/k/'+n+'_'+i+'.ogg';if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const r=await fetch(u);if(!r.ok)continue;SMP.buf[n].push(await AU.ctx.decodeAudioData(await r.arrayBuffer()))}catch(e){}}}}
+async function smpLoad(){if(SMP.loading||!AU||!AU.ctx)return;SMP.loading=true;for(const n in SMP_MAP){SMP.buf[n]=[];for(let i=0;i<SMP_MAP[n][0];i++){try{let u='sfx/k/'+n+'_'+i+'.ogg';if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const r=await fetch(u);if(!r.ok)continue;SMP.buf[n].push(await AU.ctx.decodeAudioData(await r.arrayBuffer()))}catch(e){}}}}
 sfx=(f=>function(n){try{if(AU&&AU.ctx&&!S.mute&&SMP_MAP[n]){if(!SMP.loading)smpLoad();const B=SMP.buf[n];if(B&&B.length){const now=AU.ctx.currentTime,L=AU.lastS||(AU.lastS={});if(L[n]&&now-L[n]<.045)return;L[n]=now;
   const src=AU.ctx.createBufferSource(),g=AU.ctx.createGain();src.buffer=B[Math.floor(Math.random()*B.length)];src.playbackRate.value=SMP_MAP[n][2]*(.94+Math.random()*.12);g.gain.value=SMP_MAP[n][1]*(AU.vol||1);
   src.connect(g);g.connect(AU.out||AU.ctx.destination);src.start();return}}}catch(e){}return f(n)})(sfx);
@@ -4487,7 +4487,7 @@ ultStart=(f=>function(A){const r=f.apply(this,arguments);try{if(R&&R.ult&&R.ult.
 
 /* ---------- real recorded sounds (Mixkit) ---------- */
 const MIX_MAP={"hit":[5,0.9,1],"kick":[4,1,1],"hurt":[3,0.8,1],"swing":[4,0.7,1],"swing2":[3,0.75,1],"kickWind":[2,0.7,1],"dodge":[2,0.6,1],"blade":[5,0.85,1],"clang":[3,0.8,1],"parry":[2,0.85,1],"block":[2,0.7,1],"slash":[4,1,1],"boom":[4,0.9,1],"blast":[3,1,1],"meteorFall":[2,0.9,1],"fireHit":[3,0.85,1],"fireCharge":[2,0.8,1],"thunder":[4,0.9,1],"zap":[3,0.7,1],"zapCharge":[1,0.7,1],"arcane":[4,0.7,1],"magicCast":[3,0.75,1],"laser":[4,0.8,1],"arrow":[3,0.85,1],"arrowHit":[2,0.9,1],"wind":[3,0.8,1],"whooshBig":[4,0.9,1],"robot":[3,0.8,1],"freeze":[2,0.75,1],"heal":[2,0.7,1],"holy":[2,0.8,1],"dark":[2,0.8,1],"roar":[1,0.9,1],"shoutM":[6,1,1],"shoutF":[2,0.9,1],"painM":[3,0.8,1],"smoke":[1,0.6,1],"bats":[1,0.6,1],"ultCharge":[2,0.8,1]};Object.assign(SMP_MAP,MIX_MAP);
-smpLoad=async function(){if(SMP.loading||!AU||!AU.ctx)return;SMP.loading=true;for(const n in SMP_MAP){SMP.buf[n]=[];for(let i=0;i<SMP_MAP[n][0];i++){try{let u=(MIX_MAP[n]?'https://khalednmg100-dotcom.github.io/beat-yesterday-live/sfx/m/':'https://khalednmg100-dotcom.github.io/beat-yesterday-live/sfx/k/')+n+'_'+i+'.ogg';
+smpLoad=async function(){if(SMP.loading||!AU||!AU.ctx)return;SMP.loading=true;for(const n in SMP_MAP){SMP.buf[n]=[];for(let i=0;i<SMP_MAP[n][0];i++){try{let u=(MIX_MAP[n]?'sfx/m/':'sfx/k/')+n+'_'+i+'.ogg';
   if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const r=await fetch(u);if(!r.ok)continue;SMP.buf[n].push(await AU.ctx.decodeAudioData(await r.arrayBuffer()))}catch(e){}}}};
 Object.assign(ULT_SND,{
   fighter:{c:[['shoutM',0,1,1],['fireCharge',0,1,.6]],h:[['kick',0,.9,1],['blast',0,1,1]]},
@@ -4512,7 +4512,7 @@ sfx=(f=>function(n){try{if(R&&R.P&&SWORD_H.has(R.P.char)&&performance.now()-UH.t
   if(n==='hit'&&performance.now()-SW.t<450){smpPlay('clang',0,1.1,.45);return f('blade')}}}catch(e){}return f(n)})(sfx);
 
 /* ---------- each hero's own finisher line (Kokoro voices) ---------- */
-function voFile(name,vol){try{if(S.mute)return;let u='https://khalednmg100-dotcom.github.io/beat-yesterday-live/sfx/vo/'+name+'.mp3';if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const a=new Audio(u);a.volume=vol||1;a.play().catch(()=>{})}catch(e){}}
+function voFile(name,vol){try{if(S.mute)return;let u='sfx/vo/'+name+'.mp3';if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const a=new Audio(u);a.volume=vol||1;a.play().catch(()=>{})}catch(e){}}
 for(const id in ULT_SND)ULT_SND[id].c=ULT_SND[id].c.filter(l=>l[0]!=='shoutM'&&l[0]!=='shoutF');
 ultStart=(f=>function(A){const r=f.apply(this,arguments);try{if(R&&R.ult&&R.ult.a===A){const sk=A===R.P&&typeof skinOf==='function'?skinOf(A.char):null;voFile(A.char+(sk?'_'+sk:'')+'_ult',1)}}catch(e){}return r})(ultStart);
 
@@ -4571,7 +4571,7 @@ document.addEventListener('click',e=>{if(HS_PASS)return;const cc=e.target.closes
 /* ---------- weekly boss clock + no cut-in lag ---------- */
 const WB_TIME=120;const PRE={img:{},au:{}};
 function preArt(id){try{const u=heroArt(id);if(PRE.img[u])return;const i=new Image();i.decoding='async';i.src=u;PRE.img[u]=i;if(i.decode)i.decode().catch(()=>{})}catch(e){}}
-function preVo(name){try{if(PRE.au[name])return;let u='https://khalednmg100-dotcom.github.io/beat-yesterday-live/sfx/vo/'+name+'.mp3';if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const a=new Audio();a.preload='auto';a.src=u;a.load();PRE.au[name]=a}catch(e){}}
+function preVo(name){try{if(PRE.au[name])return;let u='sfx/vo/'+name+'.mp3';if(typeof ASSET!=='undefined'&&ASSET.map&&ASSET.map.has(u))u=ASSET.map.get(u);const a=new Audio();a.preload='auto';a.src=u;a.load();PRE.au[name]=a}catch(e){}}
 voFile=function(name,vol){try{if(S.mute)return;preVo(name);const a=PRE.au[name];a.volume=vol||1;a.currentTime=0;a.play().catch(()=>{})}catch(e){}};
 startRun=(f=>function(mode){const r=f.apply(this,arguments);try{const fs=[R&&R.P,R&&R.E].filter(Boolean);for(const x of fs){if(!x.char)continue;preArt(x.char);const sk=x===R.P&&typeof skinOf==='function'?skinOf(x.char):null;preVo(x.char+(sk?'_'+sk:'')+'_ult')}
   if(SUB!=='wboss'||mode!=='story'){const tm=$('timer');if(tm&&tm.dataset.wb){tm.hidden=true;delete tm.dataset.wb}}else{const tm=$('timer');if(tm)tm.dataset.wb=1}}catch(e){}return r})(startRun);
@@ -4707,8 +4707,8 @@ function passBadge(){if(!$('mPassLv'))return;$('mPassLv').textContent='مستو�
 /* the elite pass ends with a hero: the rarest one you don't have yet */
 const bpHero=()=>owns('fallen')?null:'fallen';
 function rwIcon(r){if(r.av){const a=AVS.find(x=>x[0]===r.av);return `<img src="${avSrc(r.av)}" alt="" class="hero rav"><b>${a?avName(a):''}</b>`}if(r.hero){const h=bpHero();return h?`<img src="${CHARS[h].art||ultIcon(h)}" alt="" class="hero"><b>${CHARS[h].name}</b>`:`<i class="coin3d"></i><b>5K</b>`}if(r.coins)return `<i class="coin3d"></i><b>${fmt(r.coins)}</b>`;if(r.rp)return `<img src="${rankPic(rankOf(S.rp))}" alt=""><b>+${r.rp} نقطة رانك</b>`;
-  if(r.pts)return `<img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/str4.webp" alt="" class="rnd"><b>نقط تطور</b>`;if(r.shield)return `<img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/block.webp" alt="" class="rnd"><b>درع الرانك</b>`;
-  if(r.comp)return S.comps&&S.comps.includes(BP_COMP15)?`<i class="coin3d"></i><b>2.5K</b>`:`<img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/comp/${BP_COMP15}.webp" alt=""><b>${COMPS[BP_COMP15].name}</b>`;return `<span class="cosf"></span><b>إطار كوني</b>`}
+  if(r.pts)return `<img src="img/ic/str4.webp" alt="" class="rnd"><b>نقط تطور</b>`;if(r.shield)return `<img src="img/ic/block.webp" alt="" class="rnd"><b>درع الرانك</b>`;
+  if(r.comp)return S.comps&&S.comps.includes(BP_COMP15)?`<i class="coin3d"></i><b>2.5K</b>`:`<img src="img/comp/${BP_COMP15}.webp" alt=""><b>${COMPS[BP_COMP15].name}</b>`;return `<span class="cosf"></span><b>إطار كوني</b>`}
 function bpGive(r){if(r.av){S.avs=S.avs||[];if(!S.avs.includes(r.av))S.avs.push(r.av);const a=AVS.find(x=>x[0]===r.av);setTimeout(avCheck,300);return LL('صورة بروفايل جديدة: ','New profile picture: ')+(a?avName(a):'')}if(r.coins){S.coins=(S.coins||0)+r.coins;return '+'+fmt(r.coins)+' عملة'}
   if(r.rp){const before=rankOf(S.rp);S.rp=(S.rp||0)+r.rp;const a=rankOf(S.rp);if(a.idx>before.idx)setTimeout(()=>toast('رانك جديد: '+a.full),700);return '+'+r.rp+' نقطة رانك'}
   if(r.pts){const v=Math.round(150*dayMult(S.day)*intMult(S.lv));S.pts=(S.pts||0)+v;return '+'+fmt(v)+' نقطة تطور'}
@@ -4733,7 +4733,7 @@ $('pAll').onclick=()=>{auInit();const b=bpState(),lv=bpLevel();let n=0,c0=S.coin
 $('mPass').onclick=()=>{auInit();sfx('click');show('pass')};
 function renderCompPick(){S.comps=S.comps||[];
   $('cComps').innerHTML=`<button class="cpk${S.comp?'':' on'}" data-cpk="none" style="--cc:#a59fc9"><span class="nn">✕</span>من غير</button>`+
-    COMP_IDS.map(id=>{const C=COMPS[id],own=S.comps.includes(id);return `<button class="cpk${S.comp===id?' on':''}${own?'':' lock'}" data-cpk="${id}" style="--cc:${C.col}"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/comp/${id}.webp" alt="">${C.name}${own?'':C.bp?`<i>🎫 ${LL('باتل باس','Battle Pass')}</i>`:`<i>${fmt(C.price)} <i class="coin"></i></i>`}</button>`}).join('')}
+    COMP_IDS.map(id=>{const C=COMPS[id],own=S.comps.includes(id);return `<button class="cpk${S.comp===id?' on':''}${own?'':' lock'}" data-cpk="${id}" style="--cc:${C.col}"><img src="img/comp/${id}.webp" alt="">${C.name}${own?'':C.bp?`<i>🎫 ${LL('باتل باس','Battle Pass')}</i>`:`<i>${fmt(C.price)} <i class="coin"></i></i>`}</button>`}).join('')}
 function renderChars(){renderCompPick();$('cGrid').innerHTML=CHAR_IDS.map(id=>{const C=CHARS[id],ok=charUnlocked(id),sel=S.char===id,pg=progOf(id),L=pg.lv;
     return `<div class="cc${sel?' sel':''}${ok?'':' lock'}${C.art?' art':''}" data-pick="${id}" style="--cc:${C.col}${C.art?`;--art:url(${C.art})`:''}"><canvas id="cf_${id}"></canvas><b>${C.name}</b><span class="cf">${formName(L,id)} · مستوى ${total(L)} · اليوم ${pg.day}</span>
       <div class="cs">${KEYS.map(k=>`<img src="${iconSrc(id,k,Math.max(1,skTier(L[k])))}" alt="" title="${C.sk[k].names[Math.max(0,skTier(L[k])-1)]}">`).join('')}</div>
@@ -4865,7 +4865,7 @@ const COMPS={
 const COMP_IDS=Object.keys(COMPS);
 const fuseName=A=>(CHARS[A.char||'fighter'].fuse||'ضربة')+' '+COMPS[A.comp].suf+'!';
 const COMP_IMG={},COMP_FACE={phoenix:-1,volt:-1,spirit:1,drake:1,owl:1,guard:-1,fox:-1,imp:1,azfox:-1}; // which way each painted pet looks (1 = right)
-function compImg(id){let i=COMP_IMG[id];if(!i){i=COMP_IMG[id]=new Image();i.src='https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/comp/'+id+'.webp'}if(!(i.complete&&i.naturalWidth))return null;if(!i._mip){const m=document.createElement('canvas');m.width=m.height=192;const g=m.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+function compImg(id){let i=COMP_IMG[id];if(!i){i=COMP_IMG[id]=new Image();i.src='img/comp/'+id+'.webp'}if(!(i.complete&&i.naturalWidth))return null;if(!i._mip){const m=document.createElement('canvas');m.width=m.height=192;const g=m.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
   const h=document.createElement('canvas');h.width=h.height=384;const hg=h.getContext('2d');hg.imageSmoothingQuality='high';hg.drawImage(i,0,0,384,384);g.drawImage(h,0,0,192,192);i._mip=m}return i._mip}
 function drawComp(c,id,x,y,t,sg,s){const C=COMPS[id],im=PETS[id]?1:compImg(id);if(im){const z=(s||1)*58,pu=1+.1*Math.sin(t*4);c.save();c.translate(x,y);
     const a0=c.globalAlpha;c.globalAlpha=a0*.75;c.drawImage(glow(C.col),-z*pu,-z*pu,z*2*pu,z*2*pu);c.globalAlpha=a0*.5;c.drawImage(glow('#ffffff'),-z*.35,-z*.35,z*.7,z*.7);
@@ -4951,7 +4951,7 @@ function compUlt(f){const id=f.comp;if(!id||!R||R.phase!=='fight'||f.dead||f.hp<
   else{for(let i=0;i<9;i++)R.tasks.push({t:i*.08,fn:()=>{const D2=otherOf(f),x=xOf(D2)+(i%3-1)*16;R.fx.push({k:'bolt2',x0:x+(i%2?-40:40),y0:-10,x1:x,y1:FLOOR-60,t:0,d:.18,col,big:1});skillHit(f,.9,{col,kb:6,snd:i%3?'':'zap',light:i<8?1:0})}})}
   return true}
 function setupComp(){const P=R&&R.P,id=P&&P.comp,show=!!id;for(const b of[$('bCs'),$('bCu')])b.hidden=!show;if(!show)return;const col=COMPS[id].col;
-  $('bCs').style.setProperty('--col',col);$('bCu').style.setProperty('--col',col);$('bCs').querySelector('.ic').src='https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/comp_'+id+'_sk.webp';$('bCu').querySelector('.ic').src='https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/comp_'+id+'_ult.webp'
+  $('bCs').style.setProperty('--col',col);$('bCu').style.setProperty('--col',col);$('bCs').querySelector('.ic').src='img/ic/comp_'+id+'_sk.webp';$('bCu').querySelector('.ic').src='img/ic/comp_'+id+'_ult.webp'
   $('bCs').setAttribute('aria-label',COMP_SK[id].n);$('bCu').setAttribute('aria-label',COMP_SK[id].u)}
 function guardBlock(D,dx){D.guardUp=0;D.compT=0;D.gpowT=4;R.fx.push({k:'name',txt:LL('الحارس شحنك! +35%','Guardian charge! +35%'),col:'#7ef0ff',t:0,d:.9});say(dx,'الحارس صد!','#7ef0ff');sfx('shieldHit');R.fx.push({k:'ring',x:dx,y:FLOOR-62,t:0,d:.35,col:'#7ef0ff',r:80})}
 /* the fused finisher: the companion adds its own effect on top of the character's finisher */
@@ -4965,7 +4965,7 @@ function ultFuse(A,U){const id=A.comp,D=otherOf(A),ax=xOf(A),dx=xOf(D),col=COMPS
     else{R.fx.push({k:'pillar',x:dx,t:0,d:.6,col});for(let j=0;j<4;j++)R.tasks.push({t:.3+.3*j,fn:()=>dotHit(A,.5,col)})}}
   else{for(let j=0;j<4;j++)R.tasks.push({t:.12+.12*j,fn:()=>{bolt(dx);dotHit(A,.6,col)}})}}
 function renderComps(){S.comps=S.comps||[];$('sComps').innerHTML=COMP_IDS.map(id=>{const C=COMPS[id],own=S.comps.includes(id),eq=S.comp===id;
-    return `<div class="sc cp${eq?' own':''}" style="--cc:${C.col}"><img class="cpv" src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/comp/${id}.webp" alt=""><b>${C.name}</b>
+    return `<div class="sc cp${eq?' own':''}" style="--cc:${C.col}"><img class="cpv" src="img/comp/${id}.webp" alt=""><b>${C.name}</b>
       ${own?`<button class="${eq?'alt':'go'} sm" data-ceq="${id}">${eq?'معاك دلوقتي ✓':'خده معاك'}</button>`:(C.bp?`<button class="go sm bpl" data-cbuy="${id}">🎫 ${LL('من الباتل باس','Battle Pass reward')}</button>`:`<button class="go sm" data-cbuy="${id}">اشتري · ${fmt(C.price)} <i class="coin"></i></button>`)}</div>`}).join('');
 }
 function compBuy(id){const C=COMPS[id];S.comps=S.comps||[];if(S.comps.includes(id))return;if(C.bp){sfx('click');toast(LL('المرافق ده بتكسبه من الباتل باس','This companion is a Battle Pass reward'));show('pass');renderPass();return}if((S.coins||0)<C.price){sfx('lose');toast('محتاج '+fmt(C.price-(S.coins||0))+' عملة كمان · اجمعها من المنافسات');return}
@@ -5062,7 +5062,7 @@ function introStart(){const ch=S.char||'fighter',cur=Math.min(tierOf(S.lv),15),s
   for(let i=1;i<=6;i++)seq.push(Math.round(cur+(15-cur)*i/6));
   INTRO.L={now:lookOf(S.lv,null,ch),top:lookOf(lvForTier(15),null,ch),seq:seq.map(n=>lookOf(lvForTier(n),null,ch)),
     cast:[['fighter',7],['ninja',7],['mage',5],['golem',5],['archer',6],['vampire',6]].map(([id,n])=>({look:lookOf(lvForTier(n),null,id),name:CHARS[id].name,col:CHARS[id].col}))};
-  if(!INTRO.hero){INTRO.hero=new Image();INTRO.hero.src='https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/hero.webp'}
+  if(!INTRO.hero){INTRO.hero=new Image();INTRO.hero.src='img/hero.webp'}
   INTRO.t=0;INTRO.last=0;INTRO.cue={};show('intro');auInit();music(true)}
 function introEnd(){if(mode!=='intro')return;auInit();sfx('click');show('menu')}
 function drawIntro(ts){const cv=$('icv'),d=fit(cv),w=SZ.icv[0],h=SZ.icv[1];if(!w||!h)return;
@@ -5503,9 +5503,9 @@ const CX_DG={dendi:['يتدحرج · التفادي المثالي = لكمة م
 const CX_UL={dendi:['يمسك الخصم ويطير بيه ويخبطه في الأرض بسلو موشن ويفضل يضربه','Grabs the enemy, leaps, slams him into the ground in slow motion, then pounds him'],kaito:['إعصار وبعدين 8 ضربات X من كل ناحية وضربة أخيرة عملاقة','A cyclone, 8 X slashes from every side, then a giant final cut'],mira:['تطير ومطر رماح وبعدين رمح برق عملاق من السما','She rises, rains spears, then a giant lightning spear falls'],vex:['حاصد ظل عملاق بيطلع ورا الخصم ويقطعه بالمنجل','A giant shadow reaper rises behind the enemy and swings'],orion:['ثقب أسود عملاق بيبلع الخصم وبعدين انفجار نجمي','A giant black hole swallows the enemy, then a star burst'],fighter:['قبضة طاقة عملاقة بتهز الأرض','A giant energy fist that shakes the ground'],ninja:['ألف ضربة كاتانا في ثانية','A thousand katana cuts in one second'],mage:['شعاع دمار سحري','An arcane beam of destruction'],golem:['ضربة من القمر الصناعي','An orbital strike from space'],archer:['سهم العنقاء وعاصفة أسهم','A phoenix arrow leading an arrow storm'],vampire:['عاصفة دم بتعالجك','A blood storm that heals you'],kitsu:['روح الثعلب العملاقة بترفع الخصم وتنزّله','The giant fox spirit throws him up and slams him down'],ryu:['يرفعه للسما ويركله 6 مرات وينزّله','Kicks him into the sky, 6 air kicks, then slams him'],fallen:['السما بتتشق نور ونار ورمح أسود بينزل · وبعدها بيتحوّل','The sky splits into light and hellfire, a black spear falls, then he falls too']};
 function renderCodex(){document.querySelectorAll('.cxt').forEach(b=>b.classList.toggle('on',b.dataset.t===CX_T));const row=(img,t,d,tag)=>`<div class="cxr"><img src="${img}" alt=""><div><b>${t}${tag?` <em>${tag}</em>`:''}</b><span>${d}</span></div></div>`;
   if(CX_T==='h')$('cxList').innerHTML=CHAR_IDS.map(id=>{const C=CHARS[id],own=charUnlocked(id);return `<article class="cxc" style="--cc:${C.col}"><header><img src="${C.art||ultIcon(id)}" alt=""><div><h3>${tr(C.name)}</h3><p>${dsc(C)}</p><small>${own?LL('عندك','Owned'):C.bp?LL('شخصية الموسم · الباتل باس','Season hero · Battle pass'):LL('في الشوب','In the shop')} · ${LL('16 تحوّل','16 forms')}</small></div></header>`+
-    KEYS.map(k=>row(iconSrc(id,k,4),tr(C.sk[k].names[0])+' → '+tr(C.sk[k].names[3]),LL(...CX_SK[id][k]),tr(STAT[k].n))).join('')+row('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/dodge.webp',LL('التفادي','Dodge'),LL(...CX_DG[id]))+row(ultIcon(id),tr(ULTS[id].name),LL(...CX_UL[id]),LL('القاضية','Finisher'))+'</article>'}).join('');
-  else $('cxList').innerHTML=COMP_IDS.map(id=>{const C=COMPS[id],K=COMP_SK[id],own=(S.comps||[]).includes(id);return `<article class="cxc" style="--cc:${C.col}"><header><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/comp/${id}.webp" alt=""><div><h3>${tr(C.name)}</h3><p>${dsc(C)}</p><small>${own?LL('عندك','Owned'):LL('في الشوب','In the shop')}</small></div></header>`+
-    row('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/comp_'+id+'_sk.webp',tr(K.n),LL('مهارة المرافق · بترجع كل ','Companion skill · every ')+K.cd+LL(' ثانية',' s'))+row('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/comp_'+id+'_ult.webp',tr(K.u),LL('قاضية المرافق · بتتشحن من الضرب والتفادي','Companion finisher · charges as you fight'))+row('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ic/ult.webp',LL('دمج مع قاضيتك','Fuses with your finisher'),tr(C.fuse))+'</article>'}).join('')}
+    KEYS.map(k=>row(iconSrc(id,k,4),tr(C.sk[k].names[0])+' → '+tr(C.sk[k].names[3]),LL(...CX_SK[id][k]),tr(STAT[k].n))).join('')+row('img/ic/dodge.webp',LL('التفادي','Dodge'),LL(...CX_DG[id]))+row(ultIcon(id),tr(ULTS[id].name),LL(...CX_UL[id]),LL('القاضية','Finisher'))+'</article>'}).join('');
+  else $('cxList').innerHTML=COMP_IDS.map(id=>{const C=COMPS[id],K=COMP_SK[id],own=(S.comps||[]).includes(id);return `<article class="cxc" style="--cc:${C.col}"><header><img src="img/comp/${id}.webp" alt=""><div><h3>${tr(C.name)}</h3><p>${dsc(C)}</p><small>${own?LL('عندك','Owned'):LL('في الشوب','In the shop')}</small></div></header>`+
+    row('img/ic/comp_'+id+'_sk.webp',tr(K.n),LL('مهارة المرافق · بترجع كل ','Companion skill · every ')+K.cd+LL(' ثانية',' s'))+row('img/ic/comp_'+id+'_ult.webp',tr(K.u),LL('قاضية المرافق · بتتشحن من الضرب والتفادي','Companion finisher · charges as you fight'))+row('img/ic/ult.webp',LL('دمج مع قاضيتك','Fuses with your finisher'),tr(C.fuse))+'</article>'}).join('')}
 $('sndBtn').onclick=()=>{auInit();setMute(!S.mute);sfx('click');renderSettings()};
 $('musBtn').onclick=()=>{auInit();S.noMusic=!S.noMusic;save();if(S.noMusic)music(false);sfx('click');renderSettings()};
 $('vibBtn').onclick=()=>{S.noVib=!S.noVib;save();sfx('click');if(!S.noVib)buzz(40);renderSettings()};
