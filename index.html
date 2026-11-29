@@ -2201,9 +2201,9 @@ function drawFig(c,x,y,sg,L,ps,t,size){
        the string is pulled back to the shoulder and an arrow sits on it */
     const ax=hnd[0]-sx,ay=hnd[1]-(sy+2),reach=Math.hypot(ax,ay),k=Math.max(0,Math.min(1,(reach-17)/4))*(ax>3?1:0),rot=Math.atan2(ay,ax)*k;
     c.save();c.translate(hnd[0],hnd[1]);c.rotate(rot);c.lineCap='round';c.lineJoin='round';
-    const R0=26,A0=1.05,tx=-R0+Math.cos(A0)*R0,ty=Math.sin(A0)*R0,pull=tx-k*(reach-6);
+    const R0=26,A0=1.05,tx=-R0+Math.cos(A0)*R0,ty=Math.sin(A0)*R0,pull=tx-k*ARDRAW*(reach-6);
     c.strokeStyle='#f3eddc';c.lineWidth=.9;c.beginPath();c.moveTo(tx,-ty);c.lineTo(pull,0);c.lineTo(tx,ty);c.stroke();
-    if(k>.3){c.strokeStyle=L.ol;c.lineWidth=2.6;c.beginPath();c.moveTo(pull,0);c.lineTo(9,0);c.stroke();c.strokeStyle='#d9c08a';c.lineWidth=1.3;c.stroke();
+    if(k>.3&&ARDRAW){c.strokeStyle=L.ol;c.lineWidth=2.6;c.beginPath();c.moveTo(pull,0);c.lineTo(9,0);c.stroke();c.strokeStyle='#d9c08a';c.lineWidth=1.3;c.stroke();
       c.fillStyle=L.acc;c.strokeStyle=L.ol;c.lineWidth=1;c.beginPath();c.moveTo(14,0);c.lineTo(8,-3.4);c.lineTo(8,3.4);c.closePath();c.fill();c.stroke();
       c.fillStyle=L.acc;c.beginPath();c.moveTo(pull,0);c.lineTo(pull+5,-3);c.lineTo(pull+3,0);c.lineTo(pull+5,3);c.closePath();c.fill();
       if(L.pat&&!LOWQ)c.drawImage(glow(L.acc),4,-8,16,16)}
@@ -2517,7 +2517,7 @@ function resolve(A,D){
   if(grv){const hd=A.hand||[xOf(A),FLOOR-80],n=k==='heavy'?3:1;for(let i=0;i<n;i++)R.fx.push({k:'proj',shape:'rock',x0:hd[0]-sg*(10+i*14),y0:hd[1]-28-i*12,x1:dx,y1:FLOOR-66,t:-i*.05,d:k==='heavy'?.2:.15,arc:18,col:'#9a5dff',sz:k==='heavy'?1.1:.8});R.fx.push({k:'ring',x:dx,y:FLOOR-66,t:-.14,d:.25,col:'#b47cff',r:k==='heavy'?50:30});smpPlay('gravWhoosh',0,1,.9);R.tasks.push({t:k==='heavy'?.2:.15,fn:()=>smpPlay('gravHit',0,k==='heavy'?.85:1,1)})}
   if(gun){const hd=A.hand||[xOf(A),FLOOR-80];for(let i=0;i<(k==='heavy'?4:2);i++)R.tasks.push({t:i*.06,fn:()=>{const h=i%2?[hd[0]-sg*10,hd[1]+6]:hd;R.fx.push({k:'proj',shape:'bullet',big:k==='heavy'?1:0,x0:h[0],y0:h[1],x1:dx,y1:FLOOR-70+(Math.random()*12-6),t:0,d:.06,col:'#ffd23e'},{k:'ring',x:h[0],y:h[1],t:0,d:.1,col:'#fff6c8',r:12});A.throwT=.07;gs(k==='heavy'&&i>1?'gunHeavy':'gunshot')}})}
   if(orb){const hd=A.hand||[xOf(A),FLOOR-80];R.fx.push({k:'proj',shape:'planet',big:k==='heavy'?1:0,x0:hd[0],y0:hd[1]-10,x1:dx,y1:FLOOR-70,t:0,d:k==='heavy'?.2:.15,arc:k==='heavy'?40:22,col:'#9a7dff'},{k:'ring',x:hd[0],y:hd[1]-10,t:0,d:.22,col:'#c9a0ff',r:k==='heavy'?36:24})}
-  if(arw){const hd=A.hand||[xOf(A),FLOOR-80];R.fx.push({k:'proj',shape:'arrow',big:k==='heavy'?1:0,x0:hd[0],y0:hd[1],x1:dx,y1:FLOOR-66,t:0,d:.08,col:A.look.acc||'#7dffa8'})}
+  if(arw){const hd=A.hand||[xOf(A),FLOOR-80],n=k==='heavy'?3:1;for(let i=0;i<n;i++)R.fx.push({k:'proj',shape:'arrow',big:k==='heavy'?1:0,x0:hd[0],y0:hd[1],x1:dx,y1:FLOOR-66+(i-1)*(n>1?12:0),t:-i*.05,d:.09,col:A.look.acc||'#7dffa8'});arSnd('arrow');R.tasks.push({t:.09,fn:()=>arSnd('arrowHit')});if(n>1)R.tasks.push({t:.1,fn:()=>arSnd('arrow',1.1)})}
   if(k==='special')ultRelease(A);
   if(evading(D)){say(dx,'اختفى!','#cfc8ff');sfx('dodge');return}
   if(D.shieldT>0){const back=v*D.reflect*(D.p||R.mode==='pvp'?1:.2);say(dx,D.shieldKind==='ice'?'الجليد صد':'الدرع صد','#ffd23e');sfx(D.shieldKind==='ice'?'iceHit':'shieldHit');
@@ -3346,6 +3346,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:110,ar:['الرامي بيمسك القوس صح: بيشد الوتر لحد وشه ويسيب، وأصوات سهام حقيقية، والضربة الكبيرة 3 سهام'],en:['The Archer holds his bow properly: draws the string to his cheek and releases, with real arrow sounds; the heavy attack shoots 3 arrows']},
  {v:109,ar:['شاشة أبطال جداد، وقصة Sama و Yassin ازاي جم العالم ده بأصواتهم، وخلفية جديدة في اللوبي'],en:['A new heroes screen, the story of how Sama and Yassin came to this world with their voices, and a new lobby background']},
  {v:108,ar:['بطلين جداد: Sama سيدة الجاذبية (Mage) و Yassin بتاع المسدسين (ADC) بفنش مضحك'],en:['Two new heroes: Sama the gravity queen (Mage) and Yassin the dual-pistol gunslinger (ADC) with a fun finisher']},
  {v:107,ar:['شلنا تجربة التحرك بالأسهم مؤقتًا لحد ما تبقى جاهزة'],en:['The arrow movement test is removed for now until it is ready']},
@@ -4843,6 +4844,49 @@ function spStory(){document.getElementById('stBox')?.remove();const d=document.c
 setTimeout(()=>{try{spImg('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/lobby_'+HSPOT.id+'.webp');for(const P of HSPOT.story)spImg(spStoryImg(P.img))}catch(e){}},0);
 setInterval(()=>{try{if(mode==='menu'){spLobby();if(S.name&&S.spot!==HSPOT.id&&!spBusy())spShow()}}catch(e){}},1500);
 setTimeout(()=>{try{const sets=document.querySelector('#settings .sets');if(sets&&!$('spBtn')){const b=document.createElement('button');b.className='set wide';b.id='spBtn';b.textContent=LL('📖 قصص الأبطال','📖 Hero stories');b.onclick=()=>{sfx('click');spStory()};sets.appendChild(b)}}catch(e){}},0);
+
+/* ---------- Archer: real stance, arrow hit marks, arrow sounds ---------- */
+var ARDRAW=false;drawF=(g=>function(c,f){ARDRAW=f&&f.char==='archer'?(f.st==='wind'?1:(f.st==='idle'||f.st==='block'||f.st==='run')?.25:0):0;try{return g.apply(this,arguments)}finally{ARDRAW=false}})(drawF);
+function arSnd(n,r,g){try{if(!smpPlay(n,0,r||(.94+Math.random()*.12),g||1))sfx(n==='arrowHit'?'hit':'swing')}catch(e){}}
+target=(g=>function(f,t,running){const q=g.apply(this,arguments);try{if(f&&f.char==='archer'&&q&&!f.frozen){const st=f.st,k=f.kind,set=(a,b,c2,d)=>{q.r1=a;q.e1=b;q.r2=c2;q.e2=d};
+  if(st==='idle'||st==='block'||(running&&st!=='wind'&&st!=='recover'))set(.45,1.3,.25,.6);
+  else if(st==='wind'&&(k==='light'||k==='heavy'||k==='skill'||k==='special')){set(1.52,.02,1.57,-3.0);q.lean=-.06;q.crouch=k==='heavy'?.3:.1}
+  else if(st==='recover'&&(k==='light'||k==='heavy'||k==='skill')){set(1.5,.04,.2,.5);q.lean=.04}}}catch(e){}return q})(target);
+resolve=(f=>function(A,D){const n0=R&&R.fx?R.fx.length:0;const r=f.apply(this,arguments);try{if(A&&A.char==='archer'&&R&&R.fx){for(let i=n0;i<R.fx.length;i++){const x=R.fx[i];if(x.k==='slash'){x.k='ring';x.col=A.look.acc||'#7dffa8';x.r=26;x.d=.2;R.fx.push({k:'impact',x:x.x,y:x.y,t:0,d:.14,col:'#ffffff',rot:0})}}}}catch(e){}return r})(resolve);
+act=(f=>function(a){if(a==='atk'&&R&&R.P&&R.P.char==='archer'){const s0=sfx;sfx=function(n){if(n==='swing'){if(!smpPlay('creak',0,1.15,.7))s0(n);return}return s0.apply(this,arguments)};try{return f.apply(this,arguments)}finally{sfx=s0}}return f.apply(this,arguments)})(act);
+CASTS.archer={
+  str(A,t,D,ax,dx,col){const m=[3.6,5,6.5,8][t-1],hd=A.hand||[ax,FLOOR-80],fl=.14;R.fx.push({k:'proj',shape:'arrow',big:1,x0:hd[0],y0:hd[1],x1:dx,y1:FLOOR-66,t:0,d:fl,col});arSnd('arrow',.85);
+    R.tasks.push({t:fl,fn:()=>{R.fx.push({k:'ring',x:dx,y:FLOOR-62,t:0,d:.35,col,r:90});arSnd('arrowHit',.85);skillHit(A,m,{col,kb:40,stun:[.3,.5,.7,.9][t-1],snd:''})}})},
+  spd(A,t,D,ax,dx,col){const n=[5,7,10,14][t-1],m=[.8,.8,.8,.85][t-1],hd=A.hand||[ax,FLOOR-80],up=.2;arSnd('arrow',.9);
+    R.fx.push({k:'proj',shape:'arrow',big:1,x0:hd[0],y0:hd[1],x1:ax+(A.p?30:-30),y1:-40,t:0,d:up,col});
+    for(let i=0;i<n;i++){const dl=up+.12+i*.05,fl=.18,ox=(Math.random()*2-1)*34;R.fx.push({k:'proj',shape:'arrow',x0:dx+ox-(A.p?-20:20),y0:-30,x1:dx+ox*.4,y1:FLOOR-58,t:-dl,d:fl,col});
+      R.tasks.push({t:dl+fl,fn:()=>{burst(dx+ox*.4,FLOOR-40,[col,'#ffffff'],3,.3);if(i%2===0)arSnd('arrowHit',1+Math.random()*.2,.7);skillHit(A,m,{col,kb:4,snd:'',light:i<n-1?1:0,stun:t>=3&&i===n-1?.4:0})}})}},
+  int(A,t,D,ax,dx,col){const m=[2.6,3.2,3.8,4.4][t-1],ticks=[3,4,5,6][t-1],hd=A.hand||[ax,FLOOR-80],fl=.16;R.fx.push({k:'proj',shape:'arrow',big:1,x0:hd[0],y0:hd[1],x1:dx,y1:FLOOR-66,t:0,d:fl,col});arSnd('arrow');
+    R.tasks.push({t:fl,fn:()=>{arSnd('arrowHit');skillHit(A,m,{col,kb:12,snd:''});if(D.shieldT>0||D.hp<=0)return;if(t>=2)D.weakT=5;
+      R.fx.push({k:'smoke',x:dx,t:0,d:.7});for(let j=0;j<ticks;j++)R.tasks.push({t:.45*(j+1),fn:()=>dotHit(A,m*.14,col)})}})},
+  end(A,t,D,ax,dx,col){const m=[1.4,1.8,2.2,2.6][t-1];R.fx.push({k:'trap',x:dx,t:0,d:[1.2,1.5,1.8,2.2][t-1],col});
+    R.tasks.push({t:.08,fn:()=>{if(!smpPlay('chain',0,.8,1))sfx('kick');arSnd('arrowHit',.8,.6);skillHit(A,m,{col,kb:2,snd:''});if(D.shieldT>0||D.hp<=0||evading(D))return;const st=freezeT(D,[1,1.3,1.6,2][t-1]);D.st='stun';D.t=st;D.combo=0;D.open=false;
+      if(t>=3)for(let j=0;j<4;j++)R.tasks.push({t:.4*(j+1),fn:()=>dotHit(A,m*.15,'#ff5a6e')});if(t>=4)D.weakT=5}})}
+};
+setTimeout(()=>{try{CHARS.archer.cast={str:'creak',spd:'creak',int:'creak',end:'creak'}}catch(e){}},0);
+
+/* ---------- Archer: two-hand ready stance, aim up for sky shots, sky-arrow finisher ---------- */
+target=(g=>function(f,t,running){const q=g.apply(this,arguments);try{if(f&&f.char==='archer'&&q&&!f.frozen){const st=f.st,k=f.kind,set=(a,b,c2,d)=>{q.r1=a;q.e1=b;q.r2=c2;q.e2=d};
+  const up=(k==='skill'&&f.sk==='spd')||k==='special';
+  if(st==='idle'||st==='block'||(running&&st!=='wind'&&st!=='recover')){set(.78,.08,.62,.18);q.lean=.02}
+  else if(st==='wind'&&up){set(2.35,.02,2.4,-3.0);q.lean=-.18}
+  else if(st==='recover'&&up){set(2.3,.04,1.2,.4);q.lean=-.1}}}catch(e){}return q})(target);
+ULTS.archer.style='skyarrow';ULT_BG.skyarrow='#140802';
+H_ULT.archer=function(A,D,v){const U=R.ult;if(U)U.dur=2.9;const col='#ff8a2a',sg=sgOf(A);if(!smpPlay('creak',0,.9,1))sfx('swing');
+  R.tasks.push({t:.35,fn:()=>{const hd=A.hand||[xOf(A),FLOOR-100];R.fx.push({k:'proj',shape:'arrow',huge:1,x0:hd[0],y0:hd[1],x1:hd[0]+sg*30,y1:-80,t:0,d:.25,col},{k:'ring',x:hd[0],y:hd[1],t:0,d:.25,col,r:40});arSnd('arrow',.8,1);A.throwT=.1}});
+  R.tasks.push({t:.62,fn:()=>{R.fx.push({k:'flash',t:0,d:.12,col:'#ffd8a8'},{k:'ring',x:xOf(D),y:30,t:0,d:.6,col,r:160});if(D.shieldT<=0){D.st='stun';D.t=Math.max(D.t||0,2.4);D.combo=0}}});
+  for(let i=0;i<16;i++)R.tasks.push({t:.75+i*.055,fn:()=>{const x=xOf(D)+(Math.random()*90-45);R.fx.push({k:'proj',shape:'arrow',big:i%3===0?1:0,x0:x+(Math.random()*20-10),y0:-40,x1:x,y1:FLOOR-58,t:0,d:.16,col:i%2?col:'#ffd23e'});
+    R.tasks.push({t:.16,fn:()=>{burst(x,FLOOR-40,[col,'#ffffff'],3,.3);if(i%2===0)arSnd('arrowHit',1+Math.random()*.2,.7);hUltHit(A,D,v*.025,col)}})}});
+  R.tasks.push({t:1.75,fn:()=>{slowmo(.9,.3);const x=xOf(D);arSnd('arrow',.7,1);R.fx.push({k:'proj',shape:'arrow',huge:1,x0:x,y0:-160,x1:x,y1:FLOOR-60,t:0,d:.35,col:'#ff5a1a'},{k:'pillar',x,t:0,d:.4,col:'#ffd23e'})}});
+  R.tasks.push({t:2.1,fn:()=>{const x=xOf(D);R.fx.push({k:'flash',t:0,d:.16,col:'#fff0d0'},{k:'pillar',x,t:0,d:.7,col},{k:'ring',x,y:FLOOR-6,t:0,d:.8,col,r:400},{k:'crack',x,t:0,d:1.6,big:1});quake(5,x);
+    burst(x,FLOOR-40,[col,'#ffd23e','#ff5a1a','#ffffff'],60,1.4);R.hs=Math.max(R.hs||0,.22);R.shake=1;buzz(150);arSnd('arrowHit',.7,1);if(!smpPlay('blast',0,1,1))sfx('boom');hUltHit(A,D,v*.6,col);if(D.hp>0)launch(D,700)}})};
+ULT_SND.archer={c:[['creak',0,1,1]],h:[['blast',0,1,1],['arrowHit',.05,.8,1]]};
+hUltBack=(f=>function(c,t,U,k,ax,ex,st){if(st==='skyarrow'){c.globalAlpha=.55*k;c.fillStyle='#140802';c.fillRect(-60,-60,W+120,H+120);c.globalAlpha=.25*k;const g=c.createLinearGradient(0,0,0,FLOOR);g.addColorStop(0,'#ff8a2a');g.addColorStop(1,'rgba(255,138,42,0)');c.fillStyle=g;c.fillRect(-60,-60,W+120,FLOOR*.6);c.globalAlpha=1;return true}return f.apply(this,arguments)})(hUltBack);
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
