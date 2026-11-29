@@ -585,6 +585,18 @@ html,body{overflow:hidden;max-width:100vw;max-height:100dvh}
 #pfBody .pfcol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#pfBody .pfct{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff1a}
 #pfBody .pfct img{width:46px;height:46px;border-radius:50%}#pfBody .pfct b{font-size:11px}#pfBody .pfct .mbadge{position:absolute;top:2px;left:2px}#pfBody .pfct.lock{opacity:.45;filter:grayscale(1)}#pfBody .pfct .lk{position:absolute;top:2px;left:4px;font-style:normal;font-size:12px}
 #pfBody .pfrk small{font-size:11px;opacity:.8}#pfBody .pfrk .rbn.pfbig{height:96px!important;width:auto}#pfBody .pfrk b{font-size:16px}#pfBody .pfrk i{font-size:11px;font-style:normal;opacity:.75}
+#prof .pfcolbtn{position:fixed;top:7px;right:190px;z-index:5;padding:4px 12px;border-radius:999px;border:1.5px solid #ffb23e;background:#ffb23e22;color:#ffd23e;font-size:12px;font-weight:800;line-height:1.2}
+#colPg{position:fixed;inset:0;z-index:9100;display:flex;flex-direction:column;gap:8px;padding:10px 14px;background:radial-gradient(120% 90% at 50% 20%,#2a1c5a,#0b0920 75%);color:#fff}
+#colPg .colt{display:flex;align-items:center;gap:12px}#colPg .colt b{font-family:var(--display);font-weight:400;font-size:24px;color:#ffd23e}
+#colPg .coltabs{display:flex;gap:8px}#colPg .coltab{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px;border-radius:12px;border:1.5px solid #ffffff22;background:#ffffff0d;color:#e9e4f7;font-weight:800;font-size:14px}
+#colPg .coltab.on{border-color:#ffb23e;background:#ffb23e22;color:#ffd23e}#colPg .coltab small{font-size:11px;font-weight:400;opacity:.8}
+#colPg .colbody{flex:1;min-height:0;overflow:auto}#colPg .colg{display:grid;gap:8px}#colPg .colg.h{grid-template-columns:repeat(6,minmax(0,1fr))}#colPg .colg.b{grid-template-columns:repeat(3,minmax(0,1fr))}#colPg .colg.i{grid-template-columns:repeat(7,minmax(0,1fr))}
+#colPg .colh{position:relative;height:130px;border-radius:12px;overflow:hidden;border:1.5px solid #ffffff22;background:#1b1740;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;color:#fff}
+#colPg .colh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%}#colPg .colh b,#colPg .colh .rolebd{position:relative;z-index:1}#colPg .colh b{font-size:13px;text-shadow:0 2px 6px #000;margin-bottom:4px}
+#colPg .colh::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 50%,#0b0920e6)}#colPg .colh .rolebd{position:absolute;top:4px;right:4px;left:auto}#colPg .colh .mbadge{position:absolute;top:4px;left:4px;z-index:1}#colPg .colh em{position:absolute;top:4px;left:6px;z-index:1;font-style:normal}
+#colPg .lk{filter:grayscale(1);opacity:.5}#colPg .colb{height:96px;border-radius:12px;border:2px solid #ffffff22;background:center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:6px;color:#fff;text-align:center}
+#colPg .colb.on,#colPg .coli.on{border-color:#ffd23e;box-shadow:0 0 12px #ffd23e88}#colPg .colb b{font-size:13px}#colPg .colb small,#colPg .coli small{font-size:10px;opacity:.9}
+#colPg .coli{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;border:2px solid #ffffff1a;background:#ffffff0d;color:#fff}#colPg .coli img{width:52px;height:52px;border-radius:50%}#colPg .coli b{font-size:11px}
 #pAll{background:linear-gradient(#7dffa8,#2fbf6a);color:#05210f}
 .side .bar{height:13px;border-radius:7px;background:#00000066;border:1.5px solid #ffffff2e}
 .side .bar i{width:100%;transform-origin:left;will-change:transform} .side.en .bar i{transform-origin:right}
@@ -3354,6 +3366,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:113,ar:['صفحة كولكشن جديدة في البروفايل فيها أبطالك والبانرات والأيقونات'],en:['A new Collection page in your profile with your heroes, banners and icons']},
  {v:112,ar:['الصور بتظهر وإنت أوفلاين (حتى شعارات الرانك)','البروفايل: الرانكين جنب بعض كل واحد ببانره زي ليج، والإنجازات في مكانها، ومستوى البروفايل فوق صورتك، وقسم كولكشن فيه كل الأبطال','بوص الأسبوع بقى شكله مناسب لقدراته'],en:['Pictures show while offline (rank emblems too)','Profile: both ranks side by side with their banners like LoL, the showcase in its place, your profile level above your picture, and a Collection with every hero','The weekly boss now looks like its powers']},
  {v:111,ar:['كود هدية BY-NEW-HEROES بيديك Sama و Yassin ببلاش','الرامي بقى صوته صوت قوس حقيقي، وبيشد الوتر بإيده التانية','كل الشاشات بقت بتصغر لوحدها علشان متخرجش بره شاشة الموبايل'],en:['Gift code BY-NEW-HEROES gives you Sama and Yassin for free','The Archer sounds like a real bow and draws the string with his other hand','Every screen now shrinks to fit so nothing goes off the phone screen']},
  {v:110,ar:['الرامي بيمسك القوس صح: بيشد الوتر لحد وشه ويسيب، وأصوات سهام حقيقية، والضربة الكبيرة 3 سهام'],en:['The Archer holds his bow properly: draws the string to his cheek and releases, with real arrow sounds; the heavy attack shoots 3 arrows']},
@@ -4928,6 +4941,26 @@ renderProf=(f=>function(){const r0=f.apply(this,arguments);try{const b=document.
     const g=document.createElement('div');g.className='pfcol';g.innerHTML=CHAR_IDS.map(id=>{const o=owns(id);return `<div class="pfct${o?'':' lock'}"><img src="${avSrc(id)}" alt=""><b>${CHARS[id].name}</b>${o?mastBadge(id):'<i class="lk">🔒</i>'}</div>`}).join('');
     body.appendChild(h);body.appendChild(g)}}catch(e){}return r0})(renderProf);
 setTimeout(()=>{try{wbCur=(f=>function(){const B=f.apply(this,arguments);const ch={titan:'fighter',abyss:'mage',iron:'golem'}[B.kind];if(ch)B.ch=ch;return B})(wbCur)}catch(e){}},0);
+
+/* ---------- Collection page ---------- */
+function colOpen(tab){document.getElementById('colPg')?.remove();const d=document.createElement('div');d.id='colPg';let cur=tab||'heroes';
+  const tabs=[['heroes',LL('الأبطال','Heroes')],['banners',LL('البانرات','Banners')],['icons',LL('الأيقونات','Icons')]];
+  const draw=()=>{const own=CHAR_IDS.filter(owns),ab=BANNERS.filter(b=>bnOk(b[0])).length,ai=AVS.filter(a=>avOk(a[0])).length;const cnt={heroes:own.length+' / '+CHAR_IDS.length,banners:ab+' / '+BANNERS.length,icons:ai+' / '+AVS.length};
+    let body='';
+    if(cur==='heroes'){const ids=own.concat(CHAR_IDS.filter(id=>!owns(id)));body=`<div class="colg h">${ids.map(id=>{const o=owns(id);return `<button class="colh${o?'':' lk'}" data-hero="${id}"><img src="${heroArt(id)}" alt=""><b>${CHARS[id].name}</b><i class="rolebd" style="--rc:${ROLES[roleOf(id)].col}">${roleName(id)}</i>${o?mastBadge(id):'<em>🔒</em>'}</button>`}).join('')}</div>`}
+    else if(cur==='banners'){const c=myBn();body=`<div class="colg b">${BANNERS.map(b=>{const ok=bnOk(b[0]);return `<button class="colb${ok?'':' lk'}${b[0]===c?' on':''}" data-bn="${b[0]}" style="background-image:linear-gradient(transparent 40%,#000c),url(${bnSrc(b[0])})"><b>${LL(b[4][0],b[4][1])}</b>${ok?(b[0]===c?`<small>✓ ${LL('مستخدم','Equipped')}</small>`:''):`<small>🔒 ${LL(b[3][0],b[3][1])}</small>`}</button>`}).join('')}</div>`}
+    else{const c=myAv();body=`<div class="colg i">${AVS.map(a=>{const ok=avOk(a[0]);return `<button class="coli${ok?'':' lk'}${a[0]===c?' on':''}" data-av="${a[0]}"><img src="${avSrc(a[0])}" alt=""><b>${avName(a)}</b>${ok?'':`<small>🔒 ${LL(a[4][0],a[4][1])}</small>`}</button>`}).join('')}</div>`}
+    d.innerHTML=`<div class="colt"><button class="ico colx" aria-label="back"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><b>${LL('الكولكشن','Collection')}</b></div>
+      <div class="coltabs">${tabs.map(([k,t])=>`<button class="coltab${k===cur?' on':''}" data-tab="${k}">${t}<small>${cnt[k]}</small></button>`).join('')}</div><div class="colbody">${body}</div>`};
+  d.onclick=e=>{if(e.target.closest('.colx')){sfx('click');d.remove();try{renderProf()}catch(x){}return}const tb=e.target.closest('[data-tab]');if(tb){sfx('click');cur=tb.dataset.tab;draw();return}
+    const bn=e.target.closest('[data-bn]');if(bn){const id=bn.dataset.bn;if(!bnOk(id)){const B=BANNERS.find(x=>x[0]===id);sfx('lose');toast('🔒 '+LL(B[3][0],B[3][1]));return}S.bnr=id;save();sfx('up');draw();return}
+    const av=e.target.closest('[data-av]');if(av){const a=AVS.find(x=>x[0]===av.dataset.av);if(!avOk(a[0])){sfx('lose');toast('🔒 '+LL(a[4][0],a[4][1]));return}S.av=a[0];save();sfx('up');try{menuProf()}catch(x){}draw();return}
+    const h=e.target.closest('[data-hero]');if(h){sfx('click');const id=h.dataset.hero;d.remove();try{show('chars');renderChars&&renderChars()}catch(x){}setTimeout(()=>{const cc=document.querySelector('#cGrid .cc[data-pick="'+id+'"]');if(cc&&typeof heroSheet==='function')heroSheet(cc)},350)}};
+  draw();document.body.insertBefore(d,document.getElementById('liveEnd'));sfx('click')}
+renderProf=(f=>function(){const r0=f.apply(this,arguments);try{const body=$('pfBody');if(!body)return r0;body.querySelector('.pfcolh')?.remove();body.querySelector('.pfcol')?.remove();
+  const bn=$('pfBn');if(bn)bn.style.display='none';const pen=document.querySelector('#pfAvB i');if(pen)pen.style.display='none';const avb=$('pfAvB');if(avb)avb.onclick=()=>{sfx('click');colOpen('icons')};
+  const sp=document.querySelector('#prof .atop>span');if(sp&&!sp.querySelector('.pfcolbtn')){const b=document.createElement('button');b.className='pfcolbtn';b.textContent=LL('الكولكشن','Collection');b.onclick=()=>colOpen('heroes');sp.appendChild(b)}const cb=$('coinBar'),pb=sp&&sp.querySelector('.pfcolbtn');if(cb&&pb){const r=cb.getBoundingClientRect();if(r.width)pb.style.right=(innerWidth-r.left+8)+'px'}}catch(e){}return r0})(renderProf);
+FIT_POP.push('colPg');
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
