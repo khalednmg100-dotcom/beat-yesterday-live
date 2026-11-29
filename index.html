@@ -4793,15 +4793,15 @@ CASTS.yassin.end=function(A,t,D,ax,dx,col){A.shieldT=A.shieldMax=.5;A.shieldKind
 H_ULT.yassin=function(A,D,v){const U=R.ult;if(U)U.dur=3.2;const col='#ffd23e',sg=sgOf(A);gs('gunSpin');
   const hands=()=>{const hd=A.hand||[xOf(A),FLOOR-82];return[hd,[hd[0]-sg*10,hd[1]+6]]};
   const shoot=(tx,ty,big,d)=>{const Hh=hands();for(const h of Hh)R.fx.push({k:'proj',shape:'bullet',big:big||0,x0:h[0],y0:h[1],x1:tx,y1:ty,t:0,d:d||.07,col},{k:'ring',x:h[0],y:h[1],t:0,d:.1,col:'#fff6c8',r:12});burst(Hh[0][0],Hh[0][1],['#ffd23e','#c8a040'],3,.3);A.throwT=.07};
-  R.tasks.push({t:.05,fn:()=>{R.fx.push({k:'pillar',x:xOf(A),t:0,d:3,col:'#fff6c8'},{k:'name',txt:'SHOWTIME!',col,t:0,d:1.1});A.hovT=2.5;A.hovTo=90;sfx('kickWind');if(D.shieldT<=0){D.st='stun';D.t=Math.max(D.t||0,3);D.combo=0}}});
+  R.tasks.push({t:.05,fn:()=>{R.fx.push({k:'pillar',x:xOf(A),t:0,d:3,col:'#fff6c8'},{k:'name',txt:'SHOWTIME!',col,t:0,d:1.1});A.hovT=0;A.yjOn=1;A.yjT=0;A.yjV=0;sfx('kickWind');if(D.shieldT<=0){D.st='stun';D.t=Math.max(D.t||0,3);D.combo=0}}});
   for(let i=0;i<12;i++)R.tasks.push({t:.35+i*.075,fn:()=>{const x=xOf(D)+(i%2?-18:18)+(Math.random()*16-8);shoot(x,FLOOR-6);R.fx.push({k:'ring',x,y:FLOOR-4,t:0,d:.18,col:'#fff6c8',r:18});if(i%2===0){D.airY=Math.max(D.airY||0,1);D.airV=260}gs('gunshot');hUltHit(A,D,v*.015,col)}});
   R.tasks.push({t:1.3,fn:()=>{gs('gunSpin');R.fx.push({k:'ring',x:xOf(A),y:FLOOR-150,t:0,d:.5,col,r:70})}});
   for(let i=0;i<8;i++)R.tasks.push({t:1.45+i*.05,fn:()=>{const a=i/8*Math.PI*2,x=xOf(D)+Math.cos(a)*60,y=FLOOR-80+Math.sin(a)*40;shoot(x,y,1,.06);gs('gunshot',1.1);R.tasks.push({t:.06,fn:()=>{R.fx.push({k:'impact',x,y,t:0,d:.15,col,rot:a});hUltHit(A,D,v*.02,col)}})}});
-  R.tasks.push({t:1.9,fn:()=>{slowmo(.55,.25);gs('gunClick');R.fx.push({k:'flash',t:0,d:.1,col:'#fff6c8'})}});
-  R.tasks.push({t:2.1,fn:()=>{const Hh=hands();for(const h of Hh)R.fx.push({k:'proj',shape:'bullet',big:3,x0:h[0],y0:h[1],x1:xOf(D),y1:FLOOR-72,t:0,d:.22,col});gs('gunHeavy',.9,1);gs('gunHeavy',.8,1)}});
-  R.tasks.push({t:2.33,fn:()=>{const x=xOf(D);A.hovTo=0;R.fx.push({k:'flash',t:0,d:.16,col:'#ffffff'},{k:'slash',x,y:FLOOR-80,t:0,d:.3,sg:1,col,big:true},{k:'slash',x,y:FLOOR-80,t:0,d:.3,sg:-1,col:'#fff6c8',big:true},{k:'ring',x,y:FLOOR-60,t:0,d:.8,col,r:400},{k:'pillar',x,t:0,d:.5,col},{k:'txt',x,y:FLOOR-170,txt:'BANG!',col:'#ff5a6e',t:0,d:1.1});
-    quake(5,x);burst(x,FLOOR-70,['#ffd23e','#fff6c8','#ff5a6e','#ffffff','#ffb23e'],70,1.5);R.hs=Math.max(R.hs||0,.24);R.shake=1;buzz(160);sfx('boom');hUltHit(A,D,v*.66,col);if(D.hp>0)launch(D,760)}});
-  R.tasks.push({t:2.9,fn:()=>{A.hovT=0}})};
+  R.tasks.push({t:1.75,fn:()=>{A.snipeT=1.3;A.snipeD=D;gs('gunReload');R.fx.push({k:'name',txt:'HEADSHOT',col:'#ff3b3b',t:0,d:1.1})}});R.tasks.push({t:1.95,fn:()=>{slowmo(.7,.22);gs('gunClick')}});
+  R.tasks.push({t:2.24,fn:()=>{const m=A._muz||A.hand||[xOf(A),FLOOR-120],hd=snHead(D);R.fx.push({k:'proj',shape:'bullet',big:3,x0:m[0],y0:m[1],x1:hd[0],y1:hd[1],t:0,d:.06,col:'#fff6c8'},{k:'ring',x:m[0],y:m[1],t:0,d:.2,col:'#fff6c8',r:34},{k:'flash',t:0,d:.06,col:'#fff6c8'});A.snipeK=.25;gs('gunHeavy',.8,1);gs('gunHeavy',.7,1)}});
+  R.tasks.push({t:2.33,fn:()=>{const x=xOf(D),hd=snHead(D);R.fx.push({k:'flash',t:0,d:.16,col:'#ffffff'},{k:'impact',x:hd[0],y:hd[1],t:0,d:.3,col:'#ff3b3b',big:1,rot:0},{k:'ring',x:hd[0],y:hd[1],t:0,d:.5,col:'#ff3b3b',r:120},{k:'ring',x,y:FLOOR-60,t:0,d:.8,col,r:400},{k:'txt',x,y:FLOOR-175,txt:'HEADSHOT!',col:'#ff3b3b',t:0,d:1.2});
+    quake(5,x);burst(x,FLOOR-70,['#ffd23e','#fff6c8','#ff5a6e','#ffffff','#ffb23e'],70,1.5);R.hs=Math.max(R.hs||0,.24);R.shake=1;buzz(160);sfx('boom');hUltHit(A,D,v*.78,col);A.snipeT=Math.min(A.snipeT||0,.3);if(D.hp>0)launch(D,760)}});
+  R.tasks.push({t:2.75,fn:()=>{if(A.yjOn)A.yjOn=2}})};
 ULT_SND.yassin={c:[['gunSpin',0,1,1]],h:[['gunHeavy',0,1,1],['boom',.05,1.1,.7]]};
 
 /* muzzle flash only while a shot is being fired */
@@ -5126,6 +5126,11 @@ mvNow=(F=>function(f,t){const g=F.apply(this,arguments);try{const m=f._ms||(f._m
   const sp=(k,v,tg,w)=>{const a=w*w*(tg-m[k])-2*w*m[v];m[v]+=a*dt;m[k]+=m[v]*dt};
   for(let i=0;i<2;i++){const h=dt/2;const d0=dt;dt=h;sp('x','vx',tx,13);sp('y','vy',ty,13);sp('r','vr',tr,15);dt=d0}
   return {x:m.x,y:m.y,r:m.r,spin:0}}catch(e){return g}})(mvNow);
+
+/* ---------- a real jump (take-off, float, gravity fall, landing) ---------- */
+step=(F=>function(dt){const r=F.apply(this,arguments);try{if(R)for(const f of[R.P,R.E]){if(!f||!f.yjOn)continue;f.yjT+=dt;
+  if(f.yjOn===1){const u=f.yjT;f.hovY=u<.42?118*(1-Math.pow(1-u/.42,3)):118+Math.sin((u-.42)*3)*4;f.yjY=f.hovY;if(u>3.2)f.yjOn=2}
+  else{f.yjV=(f.yjV||0)+1500*dt;f.yjY=(f.yjY||f.hovY||0)-f.yjV*dt;if(f.yjY<=0){f.yjY=0;f.yjOn=0;f.yjV=0;f.hovY=0;R.fx.push({k:'ring',x:xOf(f),y:FLOOR-4,t:0,d:.35,col:'#c8b08a',r:50});sfx('step')}else f.hovY=f.yjY}}}catch(e){}return r})(step);
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
