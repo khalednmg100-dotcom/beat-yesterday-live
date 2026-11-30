@@ -3402,6 +3402,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:121,ar:['الحلبة: كل بطل ليه مدى حقيقي، الضربة مبتحسبش غير لو الخصم قدامك وفي المدى، والبوتات مبقتش بتضرب في الهوا'],en:['Arena: every hero has a real reach, hits only count when the enemy is in front and in range, and bots no longer swing at air']},
  {v:120,ar:['Yassin: الدحرجة بقت بيرمي فيها قنبلة بتنفجر في الخصم، والطلقة اللي بعدها كريت أكيد'],en:['Yassin: his Roll now throws a grenade that blows up on the enemy, and his next shot is a sure crit']},
  {v:119,ar:['الحلبة بقت أخف وأسموز بكتير: الاهتزاز قل والتقطيع راح','دمك بقى باين على طول فوق على الشمال، ووإنت بتعمل الفينش بتشوف دمك ودم الخصم','الفينش مبقاش يتعمل مرتين ورا بعض، وبيتملي بالوقت (حوالي 45 ثانية) مش بالضرب','البطل بيلف على طول يمين وشمال مع حركتك، ولما تضرب بيلف ناحية الخصم'],en:['The Arena is much lighter and smoother: less shaking, no stutter','Your health is always shown at the top left, and during a finisher you see yours and the target’s','No more two finishers in a row; it fills with time (about 45 s), not from hits','The hero turns left / right with you at once, and faces the enemy when you hit']},
  {v:118,ar:['الحلبة: الأبطال بقوا دايمًا برسمتهم الحقيقية بتاعة الجيم وهما ماشيين في أي اتجاه','الضربات التقيلة والفينشات بتكسّر الأرض بجد، وإيفكتات القدرات بتفضل مكانها','الفينش في الحلبة مبيشتغلش غير لو فيه حد قدامك'],en:['Arena: heroes always keep their real game drawing while walking in any direction','Heavy hits and finishers really crack the ground, and skill effects stay where they were cast','The Arena finisher only starts when an enemy is in front of you']},
@@ -5561,7 +5562,7 @@ function scStep(sc,dt){sc.el+=dt;scRun(sc,()=>{const Q=R,Ap=sc.Ap,Tp=sc.Tp;if(Q.
     try{pose(Ap,AR.t,dt,false)}catch(e){}});
   const done=sc.el>.4&&!sc.R.ult&&!sc.R.tasks.length&&sc.Ap&&sc.Ap.st==='idle'&&!sc.R.fx.some(f=>f.d>0&&f.t<f.d&&f.k!=='name');
   if(done||sc.el>8||!arAlive(sc.A)||AR.over){sc.A.sc=null;return false}return true}
-function scDmg(mul,o){const sc=AR_SC;if(!sc||!arAlive(sc.A))return;const A=sc.A,T=sc.T&&arAlive(sc.T)?sc.T:arNear(A,520);if(!T)return;mul=Math.max(.05,Math.min(4.5,mul));
+function scDmg(mul,o){const sc=AR_SC;if(!sc||!arAlive(sc.A))return;const A=sc.A,T=sc.T&&arAlive(sc.T)?sc.T:arNear(A,520);if(!T)return;if(!(AR.pcin&&AR.pcin.sb===sc)&&!arInRange(A,T,'skill'))return;mul=Math.max(.05,Math.min(4.5,mul));
   arHit(A,T,mul,{col:o&&o.col,stun:o&&o.stun?Math.min(1,o.stun):0,kb:22,big:mul>1.5});for(const e of arFoes(A))if(e!==T&&Math.hypot(e.x-T.x,e.y-T.y)<80)arHit(A,e,mul*.6,{col:o&&o.col})}
 skillHit=(F=>function(A,m,o){if(AR_SC&&R===AR_SC.R){if(A===AR_SC.Ap)scDmg((m||1)*.8,o||{});return}return F.apply(this,arguments)})(skillHit);
 hUltHit=(F=>function(A,D,c,col){if(AR_SC&&R===AR_SC.R){if(A===AR_SC.Ap)scDmg((c||0)/Math.max(1,AR_SC.Ap.dmg)*1.2,{col});return}return F.apply(this,arguments)})(hUltHit);
@@ -5595,7 +5596,7 @@ function sbGeo(A){const sb=A.sb;if(!sb)return;const F=sb.F,busy=F&&F.st!=='idle'
   sb.dist=T?Math.max(110,Math.min(460,Math.abs(T.x-A.x)+20)):200;sb.px=A.x;sb.ex=A.x+sb.dist;sb.fl=A.y;sb.big=!!sb.R.ult}
 function sbStep(A,dt){const sb=A.sb;if(!sb)return;sbGeo(A);const keep=S.mim;S.mim=null;
   scRun(sb,()=>{const F=sb.F,D=sb.D;D.hp=1e9;F.hp=1e9;F.sta=Math.max(F.sta||0,1e5);D.next=1e9;D.st=D.st==='idle'||D.st==='stun'?D.st:'idle';let d2=dt;if(R.slow>0){d2=dt*(R.slowK||.35);R.slow-=dt}try{step(d2)}catch(e){}
-    const lost=1e9-D.hp;D.hp=1e9;if(lost>0&&sb.T&&arAlive(sb.T)){const T=sb.T,dd=Math.hypot(T.x-A.x,(T.y-A.y)*1.2),reach=A.rng>100?A.rng+120:175;if(dd<reach||(AR.pcin&&AR.pcin.sb===sb))arHit(A,T,Math.max(.2,Math.min(4,lost/Math.max(1,F.dmg)*.8)),{col:(CHARS[A.char]||{}).col,kb:18})}
+    const lost=1e9-D.hp;D.hp=1e9;if(lost>0&&sb.T&&arAlive(sb.T)){const T=sb.T,dd=Math.hypot(T.x-A.x,(T.y-A.y)*1.2),reach=0;if(arInRange(A,T,'basic')||(AR.pcin&&AR.pcin.sb===sb))arHit(A,T,Math.max(.2,Math.min(4,lost/Math.max(1,F.dmg)*.8)),{col:(CHARS[A.char]||{}).col,kb:18})}
     if(R.shake>0){AR.shake=Math.max(AR.shake,Math.min(.7,R.shake*.6))}
     try{pose(F,AR.t,dt,A.moving&&F.st==='idle')}catch(e){}});S.mim=keep;AR.cine=null}
 function sbTf(g,sb,cx,cy,z,dp){const zz=z*dp,m=sb.dir<0;if(m)g.setTransform(-zz,0,0,zz,(2*sb.A.x-cx)*zz,-cy*zz);else g.setTransform(zz,0,0,zz,-cx*zz,-cy*zz)}
@@ -5643,7 +5644,7 @@ function arPick(A,max){const foes=arFoes(A);if(!foes.length)return null;const j=
 sbGeo=function(A){const sb=A.sb;if(!sb)return;if(AR.pcin&&AR.pcin.sb===sb){const L=arStd();sb.px=L.PX;sb.ex=L.EX;sb.fl=L.FLOOR;sb.big=true;sb.T=AR.pcin.T;return}
   const F=sb.F,busy=F&&F.st!=='idle'&&F.st!=='block';const T=arPick(A,700);if(!busy||!sb.T||!arAlive(sb.T))sb.T=T;const TT=sb.T;
   if(!busy){if(TT&&Math.hypot(TT.x-A.x,TT.y-A.y)<420){const dx=TT.x-A.x;if(Math.abs(dx)>28)sb.dir=dx>0?1:-1}else if(A.moving&&Math.abs((A.mv||[0])[0])>.35)sb.dir=A.mv[0]>0?1:-1;A.sg=sb.dir}
-  sb.dist=TT?Math.max(110,Math.min(520,Math.hypot(TT.x-A.x,TT.y-A.y)/ARS+10)):200;sb.px=A.x;sb.ex=A.x+sb.dist;sb.fl=A.y;sb.big=!!sb.R.ult};
+  sb.dist=TT?Math.max(120,Math.min(520,Math.abs(TT.x-A.x)/ARS+8)):200;sb.px=A.x;sb.ex=A.x+sb.dist;sb.fl=A.y;sb.big=!!sb.R.ult};
 sbTf=function(g,sb,cx,cy,z,dp){const zz=z*dp,A=sb.A,m=sb.dir<0;g.setTransform(zz,0,0,zz,-cx*zz,-cy*zz);g.translate(A.x,A.y);g.scale(m?-ARS:ARS,ARS);g.translate(-A.x,-A.y)};
 arSbFx=function(g,cx,cy,z,dp){for(const A of AR.ents){const sb=A.sb;if(!sb||!arAlive(A)||(AR.pcin&&AR.pcin.sb===sb))continue;scRun(sb,()=>{sbTf(g,sb,cx,cy,z,dp);const T=sb.T;if(T&&arAlive(T)){const dx=Math.abs(T.x-A.x)||1,dy=T.y-A.y;if(Math.abs(dy)>15){const a=Math.max(-1,Math.min(1,Math.atan2(dy/ARS,dx/ARS)));g.translate(A.x,A.y-60);g.rotate(a);g.translate(-A.x,-(A.y-60))}}
     const all=R.fx;R.fx=all.filter(f=>f.k!=='flash'&&!(sb.dir<0&&(f.k==='txt'||f.k==='name'||f.k==='ultxt')));try{if(R.ult)ultFront(g,AR.t)}catch(e){}try{arFxDraw0(g,AR.t)}catch(e){}R.fx=all;g.globalAlpha=1})}};
@@ -5786,6 +5787,19 @@ CASTS.yassin.end=(F0=>function(A,t,D,ax,dx,col){F0.apply(this,arguments);A.nextC
   R.tasks.push({t:.58,fn:()=>{const D2=otherOf(A),x=drawnX(D2);R.fx.push({k:'flash',t:0,d:.08,col:'#fff3c4'},{k:'ring',x,y:FLOOR-40,t:0,d:.45,col:'#ff8a2a',r:120},{k:'ring',x,y:FLOOR-8,t:0,d:.5,col:'#ffd23e',r:150},{k:'impact',x,y:FLOOR-50,t:0,d:.25,col:'#ff8a2a',big:1,rot:0},{k:'txt',x,y:FLOOR-150,t:0,d:.8,txt:'BOOM!',col:'#ff8a2a'});
     try{burst(x,FLOOR-40,['#ff8a2a','#ffd23e','#fff3c4','#5a4a3a'],26,1)}catch(e){}R.shake=Math.max(R.shake||0,.35);sfx('boom');gs('gunHeavy',.7,.8);skillHit(A,m,{col:'#ff8a2a',kb:46,snd:'boom'})}});
   R.tasks.push({t:.7,fn:()=>{R.fx.push({k:'txt',x:xOf(A),y:FLOOR-165,t:0,d:.9,txt:LL('الطلقة الجاية كريت!','Next shot CRIT!'),col:'#ffd23e'})}})})(CASTS.yassin.end);
+
+/* ---------- Arena: real reach per hero ---------- */
+function arRng(A,kind){const far=A.rng>100;return kind==='skill'?{x:far?460:230,y:far?75:60}:{x:far?380:150,y:far?55:42}}
+function arInRange(A,T,kind){if(!A||!T)return false;const R0=arRng(A,kind),dx=T.x-A.x,dir=A.sb?A.sb.dir:(A.sg||1);if(Math.abs(T.y-A.y)>R0.y)return false;if(Math.abs(dx)>R0.x)return false;if(Math.abs(dx)>30&&Math.sign(dx)!==dir)return false;return true}
+arUse=(F0=>function(A,k){try{if(A&&A.sb&&(k==='a'||k==='k')&&!A.alg){const T=arPick(A,300);if(T&&arAlive(T)){const R0=arRng(A,'basic'),dy=T.y-A.y;if(Math.abs(T.x-A.x)<R0.x+40&&Math.abs(dy)>R0.y*.6&&Math.abs(dy)<120){A.alg={y0:A.y,y1:T.y,t:0}}}}}catch(e){}return F0.apply(this,arguments)})(arUse);
+arAI=function(A,dt){const a=A.ai;a.t-=dt;const T=arNear(A,2000);if(!T){A.mv=[0,0];return}const F=A.sb&&A.sb.F,R0=arRng(A,'basic'),dx=T.x-A.x,dy=T.y-A.y,adx=Math.abs(dx);
+  if(A.hp<A.max*.25&&a.flee==null)a.flee=Math.random()<.5?2:0;if(a.flee>0)a.flee-=dt;let mx=0,my=0;const want=R0.x*.7;
+  if(a.flee>0){mx=-Math.sign(dx);my=-Math.sign(dy)*.6}else{if(adx>want+15)mx=Math.sign(dx);else if(adx<want*.45)mx=-Math.sign(dx)*.7;if(Math.abs(dy)>R0.y*.5)my=Math.sign(dy);else my=Math.sin(AR.t*1.3+a.str)*.15}
+  const m=Math.hypot(mx,my)||1;A.mv=m>.05?[mx/m,my/m]:[0,0];
+  if(a.t<=0&&F){a.t=.12+Math.random()*.14;const TF=T.sb&&T.sb.F;if(TF&&TF.st==='wind'&&adx<220&&Math.abs(dy)<70&&Math.random()<.18){arUse(A,'g');return}
+    const inB=arInRange(A,T,'basic'),inS=arInRange(A,T,'skill');if((A.en||0)>=100&&inS&&Math.random()<.5){arUse(A,'u');return}
+    if(inS)for(const k of['s','d','i','n']){const sl={s:'str',d:'spd',i:'int',n:'end'}[k];if(F.cd[sl]<=0&&Math.random()<.22){arUse(A,k);return}}
+    if(inB)arUse(A,F.kickCd<=0&&Math.random()<.2?'k':'a')}};
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
