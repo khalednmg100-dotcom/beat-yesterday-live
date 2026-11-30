@@ -3402,6 +3402,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:120,ar:['Yassin: الدحرجة بقت بيرمي فيها قنبلة بتنفجر في الخصم، والطلقة اللي بعدها كريت أكيد'],en:['Yassin: his Roll now throws a grenade that blows up on the enemy, and his next shot is a sure crit']},
  {v:119,ar:['الحلبة بقت أخف وأسموز بكتير: الاهتزاز قل والتقطيع راح','دمك بقى باين على طول فوق على الشمال، ووإنت بتعمل الفينش بتشوف دمك ودم الخصم','الفينش مبقاش يتعمل مرتين ورا بعض، وبيتملي بالوقت (حوالي 45 ثانية) مش بالضرب','البطل بيلف على طول يمين وشمال مع حركتك، ولما تضرب بيلف ناحية الخصم'],en:['The Arena is much lighter and smoother: less shaking, no stutter','Your health is always shown at the top left, and during a finisher you see yours and the target’s','No more two finishers in a row; it fills with time (about 45 s), not from hits','The hero turns left / right with you at once, and faces the enemy when you hit']},
  {v:118,ar:['الحلبة: الأبطال بقوا دايمًا برسمتهم الحقيقية بتاعة الجيم وهما ماشيين في أي اتجاه','الضربات التقيلة والفينشات بتكسّر الأرض بجد، وإيفكتات القدرات بتفضل مكانها','الفينش في الحلبة مبيشتغلش غير لو فيه حد قدامك'],en:['Arena: heroes always keep their real game drawing while walking in any direction','Heavy hits and finishers really crack the ground, and skill effects stay where they were cast','The Arena finisher only starts when an enemy is in front of you']},
  {v:117,ar:['مود جديد: الحلبة! اتحرك يمين وشمال وفوق وتحت براحتك واضرب براحتك، إنت و3 أبطال الكل ضد الكل، أول واحد يوصل 10 قتلات يكسب، وكل بطل بقدراته الحقيقية والفينش بتاعه في ملعب أخضر، وليها رانك لوحدها','لوحة المتصدرين بقت حقيقية وواحدة عند الكل: مفيش لاعبين وهميين، واللي بيجيب نقط فعلًا باسمه بيطلع الأول قدام الناس كلها'],en:['New mode: Arena! Move anywhere and attack freely, you and 3 heroes free-for-all, first to 10 kills wins, every hero with their real skills and finisher on a green field, with its own rank','The leaderboard is real and the same for everyone: no fake players, whoever really scores the most is #1 for all']},
@@ -5778,6 +5779,13 @@ arUse=(F0=>function(A,k){try{if(A&&A.sb&&k!=='b'&&k!=='bu'&&k!=='g'){const T=arP
 sbStep=(F0=>function(A,dt){if(A.sb&&A.sb.lockT>0)A.sb.lockT-=dt;return F0.apply(this,arguments)})(sbStep);
 arHit=(F0=>function(A,D,mul,o){const ea=A&&A.en,ed=D&&D.en;const r=F0.apply(this,arguments);try{if(A)A.en=ea||0;if(D)D.en=ed||0}catch(e){}return r})(arHit);
 arStep=(F0=>function(dt){const r=F0.apply(this,arguments);try{if(!AR.pcin&&!AR.over)for(const e of AR.ents)if(arAlive(e)&&!(e.sb&&e.sb.R.ult))e.en=Math.min(100,(e.en||0)+dt*100/AR_ULT_T)}catch(e){}return r})(arStep);
+
+/* ---------- Yassin: roll + grenade + crit ---------- */
+CASTS.yassin.end=(F0=>function(A,t,D,ax,dx,col){F0.apply(this,arguments);A.nextCrit=1;const m=[1.5,1.8,2.1,2.5][t-1],sg=sgOf(A);
+  R.tasks.push({t:.14,fn:()=>{if(A.hp<=0)return;const h=A.hand||[xOf(A),FLOOR-82],D2=otherOf(A),x1=drawnX(D2);A.throwT=.12;R.fx.push({k:'orb',x0:h[0],y0:h[1],x1,y1:FLOOR-30,t:0,d:.42,col:'#5a6a3a'});sfx('swing')}});
+  R.tasks.push({t:.58,fn:()=>{const D2=otherOf(A),x=drawnX(D2);R.fx.push({k:'flash',t:0,d:.08,col:'#fff3c4'},{k:'ring',x,y:FLOOR-40,t:0,d:.45,col:'#ff8a2a',r:120},{k:'ring',x,y:FLOOR-8,t:0,d:.5,col:'#ffd23e',r:150},{k:'impact',x,y:FLOOR-50,t:0,d:.25,col:'#ff8a2a',big:1,rot:0},{k:'txt',x,y:FLOOR-150,t:0,d:.8,txt:'BOOM!',col:'#ff8a2a'});
+    try{burst(x,FLOOR-40,['#ff8a2a','#ffd23e','#fff3c4','#5a4a3a'],26,1)}catch(e){}R.shake=Math.max(R.shake||0,.35);sfx('boom');gs('gunHeavy',.7,.8);skillHit(A,m,{col:'#ff8a2a',kb:46,snd:'boom'})}});
+  R.tasks.push({t:.7,fn:()=>{R.fx.push({k:'txt',x:xOf(A),y:FLOOR-165,t:0,d:.9,txt:LL('الطلقة الجاية كريت!','Next shot CRIT!'),col:'#ffd23e'})}})})(CASTS.yassin.end);
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
