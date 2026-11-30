@@ -631,6 +631,8 @@ html,body{overflow:hidden;max-width:100vw;max-height:100dvh}
 #arBtns .arb.big{--rc:#ffc76b;box-shadow:0 5px 0 #8a560f,0 0 22px #ffb23e66}#arBtns .arb.ark{--rc:#7ec8ff}#arBtns .arb.arg{--rc:#7dffa8}#arBtns .arb.arbl{--rc:#d6f1fa}#arBtns .arb.ultb{--rc:#ffd23e}
 #arBtns .arb.cd .ic{filter:grayscale(1) brightness(.5)!important}#arBtns .arb:active{transform:scale(.92)}
 #arBtns .arb em{position:absolute;inset:0;display:grid;place-items:center;font:900 20px system-ui;font-style:normal;color:#fff;text-shadow:0 0 4px #000,0 0 2px #000;z-index:2;pointer-events:none}
+.arhp{position:absolute;top:8px;left:10px;width:190px;padding:4px 8px;border-radius:10px;background:#0b0920cc;border:1px solid #7dffa866;color:#fff;z-index:3;pointer-events:none}.arhp.t{left:auto;right:52px;border-color:#ff5a6e66}
+.arhp b{display:block;font:800 12px system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.arhb{height:10px;border-radius:6px;background:#ffffff1f;overflow:hidden;margin:2px 0}.arhb i{display:block;height:100%;width:100%;border-radius:6px;transition:width .15s}.arhp small{font:700 10px system-ui;opacity:.8}
 #pAll{background:linear-gradient(#7dffa8,#2fbf6a);color:#05210f}
 .side .bar{height:13px;border-radius:7px;background:#00000066;border:1.5px solid #ffffff2e}
 .side .bar i{width:100%;transform-origin:left;will-change:transform} .side.en .bar i{transform-origin:right}
@@ -3400,6 +3402,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:119,ar:['الحلبة بقت أخف وأسموز بكتير: الاهتزاز قل والتقطيع راح','دمك بقى باين على طول فوق على الشمال، ووإنت بتعمل الفينش بتشوف دمك ودم الخصم','الفينش مبقاش يتعمل مرتين ورا بعض، وبيتملي بالوقت (حوالي 45 ثانية) مش بالضرب','البطل بيلف على طول يمين وشمال مع حركتك، ولما تضرب بيلف ناحية الخصم'],en:['The Arena is much lighter and smoother: less shaking, no stutter','Your health is always shown at the top left, and during a finisher you see yours and the target’s','No more two finishers in a row; it fills with time (about 45 s), not from hits','The hero turns left / right with you at once, and faces the enemy when you hit']},
  {v:118,ar:['الحلبة: الأبطال بقوا دايمًا برسمتهم الحقيقية بتاعة الجيم وهما ماشيين في أي اتجاه','الضربات التقيلة والفينشات بتكسّر الأرض بجد، وإيفكتات القدرات بتفضل مكانها','الفينش في الحلبة مبيشتغلش غير لو فيه حد قدامك'],en:['Arena: heroes always keep their real game drawing while walking in any direction','Heavy hits and finishers really crack the ground, and skill effects stay where they were cast','The Arena finisher only starts when an enemy is in front of you']},
  {v:117,ar:['مود جديد: الحلبة! اتحرك يمين وشمال وفوق وتحت براحتك واضرب براحتك، إنت و3 أبطال الكل ضد الكل، أول واحد يوصل 10 قتلات يكسب، وكل بطل بقدراته الحقيقية والفينش بتاعه في ملعب أخضر، وليها رانك لوحدها','لوحة المتصدرين بقت حقيقية وواحدة عند الكل: مفيش لاعبين وهميين، واللي بيجيب نقط فعلًا باسمه بيطلع الأول قدام الناس كلها'],en:['New mode: Arena! Move anywhere and attack freely, you and 3 heroes free-for-all, first to 10 kills wins, every hero with their real skills and finisher on a green field, with its own rank','The leaderboard is real and the same for everyone: no fake players, whoever really scores the most is #1 for all']},
  {v:116,ar:['فينش Yassin: بيدخّل المسدسين ويطلع السنايبر من على ضهره، وبعد الطلقة يرجّعه على ضهره ويطلع المسدسين تاني'],en:['Yassin finisher: he puts the pistols away and pulls the sniper off his back, then puts it back and draws the pistols again after the shot']},
@@ -5417,10 +5420,7 @@ arDraw=function(dt){const c=document.getElementById('arCv');if(!c)return;AR.zc=(
   const FX0=AR.cine?(AR.cine.A.x+(AR.cine.T?AR.cine.T.x:AR.cine.A.x))/2:P.x,FY0=AR.cine?(AR.cine.A.y+(AR.cine.T?AR.cine.T.y:AR.cine.A.y))/2:P.y;AR.fx0=(AR.fx0==null?FX0:AR.fx0+(FX0-AR.fx0)*Math.min(1,dt*7));AR.fy0=(AR.fy0==null?FY0:AR.fy0+(FY0-AR.fy0)*Math.min(1,dt*7));
   let cx=Math.max(-90,Math.min(AR.W-vw+90,AR.fx0-vw/2)),cy=Math.max(-110,Math.min(AR.H-vh+90,AR.fy0-60-vh/2));const sh=AR.shake*14;cx+=(Math.random()-.5)*sh;cy+=(Math.random()-.5)*sh;
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#2e6b30';g.fillRect(0,0,c.width,c.height);g.setTransform(z*dp,0,0,z*dp,-cx*z*dp,-cy*z*dp);
-  g.fillStyle='#3a7d36';g.fillRect(-300,-300,AR.W+600,AR.H+600);g.fillStyle=g.createPattern(AR.gpat,'repeat');g.fillRect(0,0,AR.W,AR.H);
-  g.fillStyle='#ffffff10';for(let x=0;x<AR.W;x+=200)g.fillRect(x,0,100,AR.H);
-  g.strokeStyle='#ffffffaa';g.lineWidth=4;g.strokeRect(6,6,AR.W-12,AR.H-12);g.beginPath();g.moveTo(AR.W/2,6);g.lineTo(AR.W/2,AR.H-6);g.stroke();g.beginPath();g.arc(AR.W/2,AR.H/2,110,0,7);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(AR.W/2,AR.H/2,6,0,7);g.fill();
-  for(const t of AR.trees)if(t[1]<AR.H/2)arTree(g,t[0],t[1]);
+  arBg(g);
   try{arCrackDraw(g)}catch(e){}
   if(AR.traps)for(const tr of AR.traps){g.strokeStyle=tr.col;g.lineWidth=2;g.globalAlpha=.8;g.beginPath();g.ellipse(tr.x,tr.y,26,9,0,0,7);g.stroke();for(let i=0;i<6;i++){const a=i*1.05;g.beginPath();g.moveTo(tr.x+Math.cos(a)*14,tr.y+Math.sin(a)*5);g.lineTo(tr.x+Math.cos(a)*24,tr.y+Math.sin(a)*8-6);g.stroke()}g.globalAlpha=1}
   for(const f of AR.fx){const u=f.t/f.d;if(f.k==='mark'){g.strokeStyle=f.col;g.globalAlpha=.75;g.lineWidth=3;g.setLineDash([10,8]);g.beginPath();g.ellipse(f.x,f.y,f.r,f.r*.45,0,0,7);g.stroke();g.setLineDash([]);g.globalAlpha=.3*u;g.fillStyle=f.col;g.beginPath();g.ellipse(f.x,f.y,f.r*u,f.r*.45*u,0,0,7);g.fill();g.globalAlpha=1}
@@ -5437,7 +5437,7 @@ arDraw=function(dt){const c=document.getElementById('arCv');if(!c)return;AR.zc=(
     const bw=64,by=A.y-160,k=Math.max(0,A.hp/A.max);g.fillStyle='#000a';g.fillRect(A.x-bw/2-1,by-1,bw+2,9);g.fillStyle=A.p?'#7dffa8':'#ff5a6e';g.fillRect(A.x-bw/2,by,bw*k,7);g.fillStyle='#ffd23e';g.fillRect(A.x-bw/2,by+8,bw*Math.min(1,(A.en||0)/100),2);if(A.shield>0){g.fillStyle='#bfe9ff';g.fillRect(A.x-bw/2,by,Math.min(bw,bw*A.shield/A.max),3)}
     g.font='bold 12px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#0008';g.strokeText(A.name+(A.kills?' · '+A.kills:''),A.x,by-5);g.fillStyle=A.p?'#eaffef':'#fff';g.fillText(A.name+(A.kills?' · '+A.kills:''),A.x,by-5)}
   try{arSbFx(g,cx,cy,z,dp)}catch(e){}g.setTransform(z*dp,0,0,z*dp,-cx*z*dp,-cy*z*dp);
-  for(const t of AR.trees)if(t[1]>=AR.H/2)arTree(g,t[0],t[1]);
+  
   for(const pr of AR.pr)arShape(g,pr);
   for(const f of AR.fx){const u=f.t/f.d;if(f.k==='ring'){g.strokeStyle=f.col;g.globalAlpha=1-u;g.lineWidth=5*(1-u)+1;g.beginPath();g.ellipse(f.x,f.y,f.r*(.3+.7*u),f.r*.45*(.3+.7*u),0,0,7);g.stroke();g.globalAlpha=1}
     else if(f.k==='pt'){g.fillStyle=f.col;g.globalAlpha=1-u;g.fillRect(f.x-2,f.y-2,4,4);g.globalAlpha=1}
@@ -5756,6 +5756,28 @@ arDraw=(F0=>function(dt){const r=F0.apply(this,arguments);try{arBtnCd()}catch(e)
 
 /* ---------- Arena: bots carry player names ---------- */
 arOpen=(F0=>function(){const r=F0.apply(this,arguments);try{const used=new Set([myName()]);for(const e of AR.ents){if(e.p)continue;let n='';for(let i=0;i<20&&(!n||used.has(n));i++)n=NAMES[Math.floor(Math.random()*NAMES.length)]+(Math.random()<.3?'_'+Math.floor(Math.random()*99):'');used.add(n);e.name=n;if(e.sb&&e.sb.F)e.sb.F.name=n}}catch(e){}return r})(arOpen);
+
+/* ---------- Arena: smooth + light ---------- */
+function arBg(g){if(!AR.bgc){arGrass();const M=300,c=document.createElement('canvas');c.width=AR.W+2*M;c.height=AR.H+2*M;const b=c.getContext('2d');b.translate(M,M);
+    b.fillStyle='#3a7d36';b.fillRect(-M,-M,AR.W+2*M,AR.H+2*M);b.fillStyle=b.createPattern(AR.gpat,'repeat');b.fillRect(0,0,AR.W,AR.H);b.fillStyle='#ffffff10';for(let x=0;x<AR.W;x+=200)b.fillRect(x,0,100,AR.H);
+    b.strokeStyle='#ffffffaa';b.lineWidth=4;b.strokeRect(6,6,AR.W-12,AR.H-12);b.beginPath();b.moveTo(AR.W/2,6);b.lineTo(AR.W/2,AR.H-6);b.stroke();b.beginPath();b.arc(AR.W/2,AR.H/2,110,0,7);b.stroke();b.fillStyle='#fff';b.beginPath();b.arc(AR.W/2,AR.H/2,6,0,7);b.fill();
+    for(const t of AR.trees)arTree(b,t[0],t[1]);AR.bgc=c;AR.bgM=M}g.drawImage(AR.bgc,-AR.bgM,-AR.bgM)}
+arOpen=(F0=>function(){AR.bgc=null;const r=F0.apply(this,arguments);try{AR._lq=LOWQ;LOWQ=true;const d=document.getElementById('arPg');if(d&&!d.querySelector('#arHp'))d.insertAdjacentHTML('beforeend',`<div id="arHp" class="arhp"><b></b><div class="arhb"><i></i></div><small></small></div><div id="arHpT" class="arhp t"><b></b><div class="arhb"><i></i></div><small></small></div>`)}catch(e){}return r})(arOpen);
+arClose=(F0=>function(){try{if(AR._lq!=null)LOWQ=AR._lq}catch(e){}return F0.apply(this,arguments)})(arClose);
+arHit=(F0=>function(A,D,mul,o){const en0=A&&A.en||0,ins=A&&A.sb&&(A.sb.R.ult||(AR.pcin&&AR.pcin.sb===A.sb));const r=F0.apply(this,arguments);try{if(A){A.en=ins?en0:en0+Math.max(0,(A.en||0)-en0)*.5}AR.hs=0}catch(e){}return r})(arHit);
+arStep=(F0=>function(dt){AR.hs=0;const r=F0.apply(this,arguments);try{AR.hs=0;AR.shake=Math.min(AR.shake||0,.06)}catch(e){}return r})(arStep);
+function arHud(){const P=AR.P;if(!P)return;const set=(id,E)=>{const el=document.getElementById(id);if(!el)return;if(!E){el.style.display='none';return}el.style.display='';const k=Math.max(0,Math.min(1,E.hp/E.max));el.querySelector('b').textContent=E.name;el.querySelector('i').style.width=(k*100)+'%';el.querySelector('i').style.background=k>.5?'#7dffa8':k>.25?'#ffd23e':'#ff5a6e';el.querySelector('small').textContent=Math.max(0,Math.round(E.hp))+' / '+E.max};
+  set('arHp',P);set('arHpT',AR.pcin&&AR.pcin.T&&arAlive(AR.pcin.T)?AR.pcin.T:null)}
+arDraw=(F0=>function(dt){AR.shake=Math.min(AR.shake||0,.06);const r=F0.apply(this,arguments);try{arHud()}catch(e){}return r})(arDraw);
+
+/* ---------- Arena: facing follows movement, finisher by time ---------- */
+const AR_ULT_T=45;
+sbGeo=(F0=>function(A){const sb=A.sb;if(!sb)return F0.apply(this,arguments);const keep=sb.lockT>0?sb.dir:null;F0.apply(this,arguments);try{if(AR.pcin&&AR.pcin.sb===sb)return;const F=sb.F,busy=F&&F.st!=='idle'&&F.st!=='block';
+  if(keep!=null){sb.dir=keep;A.sg=keep;return}if(busy)return;const mv=A.mv||[0,0];if(A.moving&&Math.abs(mv[0])>.25){sb.dir=mv[0]>0?1:-1;A.sg=sb.dir}}catch(e){}})(sbGeo);
+arUse=(F0=>function(A,k){try{if(A&&A.sb&&k!=='b'&&k!=='bu'&&k!=='g'){const T=arPick(A,460);if(T&&arAlive(T)){const d=T.x>=A.x?1:-1;A.sb.dir=d;A.sg=d;A.sb.lockT=.45;A.sb.T=T}}}catch(e){}return F0.apply(this,arguments)})(arUse);
+sbStep=(F0=>function(A,dt){if(A.sb&&A.sb.lockT>0)A.sb.lockT-=dt;return F0.apply(this,arguments)})(sbStep);
+arHit=(F0=>function(A,D,mul,o){const ea=A&&A.en,ed=D&&D.en;const r=F0.apply(this,arguments);try{if(A)A.en=ea||0;if(D)D.en=ed||0}catch(e){}return r})(arHit);
+arStep=(F0=>function(dt){const r=F0.apply(this,arguments);try{if(!AR.pcin&&!AR.over)for(const e of AR.ents)if(arAlive(e)&&!(e.sb&&e.sb.R.ult))e.en=Math.min(100,(e.en||0)+dt*100/AR_ULT_T)}catch(e){}return r})(arStep);
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
