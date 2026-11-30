@@ -683,6 +683,13 @@ html,body{overflow:hidden;max-width:100vw;max-height:100dvh}
 #arPg.moba #mbShopB{min-width:84px!important}
 #mbPing{position:absolute;right:8px;top:42%;display:flex;flex-direction:column;gap:6px;z-index:4}#mbPing button{width:34px;height:34px;border-radius:50%;border:1.5px solid #ffffff44;background:#0b0920cc;font-size:16px;padding:0}
 .arb .cdsw{position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;text-decoration:none}.arb em{z-index:3!important}
+#cs.mb5 .cs-main{grid-template-columns:128px 1fr 150px 128px}#cs.mb5 .cs-side{gap:4px}#cs.mb5 .cs-slot{min-height:0;flex:1;padding:3px 5px;border-color:#5ab8ff44}
+#cs.mb5 .cs-side.op .cs-slot{border-color:#ff5a6e44}#cs.mb5 .cs-slot.on{border-color:#5ab8ffaa;background:linear-gradient(90deg,#5ab8ff2a,transparent)}#cs.mb5 .cs-side.op .cs-slot.on{border-color:#ff5a6eaa;background:linear-gradient(270deg,#ff5a6e2a,transparent)}
+#cs.mb5 .cs-slot.me{border-color:#ffd23e;box-shadow:0 0 10px #ffd23e55}#cs.mb5 .cs-slot.cur{border-color:#fff;animation:mb5c 1s infinite alternate}@keyframes mb5c{to{box-shadow:0 0 14px #ffffffaa}}
+#cs.mb5 .cs-slot img,#cs.mb5 .cs-q{width:32px;height:32px}#cs.mb5 .cs-slot b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px}
+#cs.mb5 .cs-bans img.bl,#cs.mb5 .cs-bans i.bl{border-color:#5ab8ff}#cs.mb5 .cs-ph.my{color:#7dffa8;animation:mb5c 1s infinite alternate}#cs.mb5 .mb5x{font-size:12px;margin-inline-start:6px}
+#cs.mb5 .cs-vs img.rd{border-color:#ff5a6e}#cs.mb5 .cs-vs img{width:46px;height:46px}
+@media (max-width:720px){#cs.mb5 .cs-main{grid-template-columns:104px 1fr 120px 104px}#cs.mb5 .cs-slot img,#cs.mb5 .cs-q{width:26px;height:26px}#cs.mb5 .cs-slot b{max-width:62px}}
 #pAll{background:linear-gradient(#7dffa8,#2fbf6a);color:#05210f}
 .side .bar{height:13px;border-radius:7px;background:#00000066;border:1.5px solid #ffffff2e}
 .side .bar i{width:100%;transform-origin:left;will-change:transform} .side.en .bar i{transform-origin:right}
@@ -3452,6 +3459,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:131,ar:['5 ضد 5: بان وبيك قبل الماتش — حظر واحد لكل فريق، وبعدين كل فريق بيختار بالدور، ودورك بييجي في مكان عشوائي، والماتش بيتبني بالأبطال اللي اتختارت بالظبط'],en:['5v5: Ban & Pick before the match: 1 ban per team, then teams pick in turns with your turn in a random slot, and the match uses exactly the drafted heroes']},
  {v:130,ar:['5 ضد 5: الماب بقى مقفول زي ليج: غابة مبتعديش منها، والمشي على اللينات والنهر وممرات الجانجل بس، والبيز مبتدخلوش غير من اللينات','5 ضد 5: صف الأيتمز تحت الماب، بار دم متقسم، تنشين على الأرض (خط أو دايرة)، كول داون دايري على الزراير، لينات حجر وسور حوالين البيز مبتدخلوش غير من اللينات وصخور في الجانجل وحشيش بيخبيك، وزراير بينج (خلي بالك / اتجمعوا)'],en:['5v5: the map is closed like LoL: forest walls everywhere, you walk only on the lanes, the river and jungle paths, and enter bases only from the lanes','5v5: item row under the map, segmented health bars, ground aiming (line or circle), circular cooldowns on buttons, stone lanes, base walls you can only pass through the lanes, jungle rocks and hiding bushes, and ping buttons (Careful / Gather)']},
  {v:129,ar:['5 ضد 5: عداد في شاشة التحميل، و10 ثواني لحد ما المنينز تطلع، ووقت الماتش فوق، وصور فريقك على اليمين بالدم والليفل وعداد الرجوع لكل واحد'],en:['5v5: a countdown on the loading screen, 10 seconds before the first minions, the match time on top, and your team portraits on the right with health, level and each respawn timer']},
  {v:128,ar:['الحلبة و5 ضد 5: شاشة بحث عن لاعبين، وبعدها شاشة تحميل فيها كل لاعب ببطله ورانكه وشريط تحميله، واللعبة بتحمّل كل حاجة قبل ما الماتش يبدأ علشان مفيش تهنيج'],en:['Arena and 5v5: a player search screen, then a loading screen with every player, their hero, rank and loading bar; everything loads before the match so it does not stutter']},
@@ -6284,6 +6292,49 @@ arBg=(F0=>function(g){if(!AR.moba)return F0.apply(this,arguments);if(!AR.mbBg3){
     const rim=document.createElement('canvas');rim.width=c.width;rim.height=c.height;const rb=rim.getContext('2d');rb.filter='blur(3px)';rb.drawImage(w,0,0);b.globalAlpha=.6;b.globalCompositeOperation='source-over';b.filter='brightness(0)';b.drawImage(rim,3,5);b.filter='none';b.globalAlpha=1;b.drawImage(w,0,0);
     AR.mbBg3=c}g.drawImage(AR.mbBg3,0,0,MB.W,MB.H)})(arBg);
 arOpen=(F0=>function(){AR.mbBg3=null;return F0.apply(this,arguments)})(arOpen);
+
+/* ---------- 5v5 ban & pick ---------- */
+const MB_ORDER=[[0,0],[1,0],[1,1],[0,1],[0,2],[1,2],[1,3],[0,3],[0,4],[1,4]];
+function mbDraft(done){document.getElementById('cs')?.remove();const d=document.createElement('div');d.id='cs';d.className='mb5';document.body.appendChild(d);
+  const st={ph:'ban',t:15,bans:[null,null],B:[null,null,null,null,null],R:[null,null,null,null,null],step:0,sel:null,done:false};
+  const me=Math.floor(Math.random()*5),pool=csPool(),free=freeRot();let iv=null,bt=null;const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  const taken=()=>[...st.bans,...st.B,...st.R].filter(Boolean);
+  const myList=()=>{const t=taken(),l=pool.filter(x=>!t.includes(x));return l.length?l:CHAR_IDS.filter(x=>!t.includes(x))};
+  const cur=()=>MB_ORDER[st.step]||null;
+  const myTurn=()=>st.ph==='pick'&&!!cur()&&cur()[0]===0&&cur()[1]===me;
+  const botPick=side=>{const team=side?st.R:st.B,have=new Set(team.filter(Boolean).map(roleOf)),need=MB_ROLES.filter(r=>!have.has(r)),t=taken();let opts=CHAR_IDS.filter(x=>!t.includes(x));
+    if(side===0&&!st.B[me]){const o2=opts.filter(x=>!pool.includes(x));if(o2.length)opts=o2}const pr=opts.filter(x=>need.includes(roleOf(x)));return rnd(pr.length?pr:opts)};
+  const finish=()=>{st.done=true;clearInterval(iv);clearTimeout(bt);st.ph='ready';draw();try{sfx('morph')}catch(e){}
+    setTimeout(()=>{d.remove();done({me:st.B[me],a:st.B.filter((_,i)=>i!==me),e:st.R.slice(),bans:st.bans.slice()})},1600)};
+  const next=()=>{st.step++;if(st.step>=MB_ORDER.length)return finish();begin()};
+  const begin=()=>{const [side,i]=cur();clearTimeout(bt);if(side===0&&i===me){st.t=20;try{sfx('ready')}catch(e){}draw();return}
+    st.t=2;draw();bt=setTimeout(()=>{if(st.done)return;(side?st.R:st.B)[i]=botPick(side);try{sfx('click')}catch(e){}next()},900+Math.random()*1200)};
+  const put=()=>{let id=st.sel;const l=myList();if(!id||!l.includes(id))id=rnd(l);st.B[me]=id;voPlay(id);try{sfx('morph')}catch(e){}d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),350);st.sel=null;next()};
+  const lockBan=()=>{st.bans[0]=st.sel||null;if(st.bans[0]){try{sfx('boom')}catch(e){}voPlay(st.bans[0]+'_ban')}
+    const o=CHAR_IDS.filter(x=>x!==st.bans[0]&&(pool.length>5||!pool.includes(x)));st.bans[1]=rnd(o.length?o:CHAR_IDS.filter(x=>x!==st.bans[0]));st.ph='pick';st.step=0;st.sel=null;begin()};
+  const tick=()=>{if(st.done)return;st.t=Math.max(0,st.t-1);if(st.t<=0){if(st.ph==='ban')return lockBan();if(myTurn())return put()}const te=d.querySelector('.cs-t');if(te)te.textContent=st.t};
+  const slot=(id,i,side)=>{const isMe=side===0&&i===me,c=st.ph==='pick'&&cur()&&cur()[0]===side&&cur()[1]===i;
+    return `<div class="cs-slot${id?' on':''}${c?' cur':''}${isMe?' me':''}">${id?`<img src="${avSrc(id)}" alt=""><div><b>${CHARS[id].name}</b><small>${isMe?LL('انت','You')+' · ':''}${roleName(id)}</small></div>`:`<i class="cs-q">${c?'…':'?'}</i><div><b>${isMe?LL('انت','You'):side?LL('الخصم','Enemy'):LL('زميلك','Ally')}</b>${c?`<small>${LL('بيختار...','picking...')}</small>`:''}</div>`}</div>`};
+  function draw(){const ph=st.phase=st.ph;
+    if(ph==='ready'){d.innerHTML=`<div class="cs-acc"><b>${LL('استعد!','GET READY')}</b><div class="cs-vs">${st.B.map(id=>`<img src="${avSrc(id)}">`).join('')}<i>VS</i>${st.R.map(id=>`<img class="rd" src="${avSrc(id)}">`).join('')}</div></div>`;return}
+    const g0=d.querySelector('.cs-grid'),y=g0?g0.scrollTop:0,mt=myTurn(),c=cur();
+    const title=ph==='ban'?LL('احظر بطل (حظر واحد لكل فريق)','BAN A HERO (1 per team)'):mt?LL('دورك! اختار بطلك','YOUR TURN! Pick your hero'):(c&&c[0]?LL('الخصم بيختار...','Enemy is picking...'):LL('فريقك بيختار...','Your team is picking...'));
+    const t=taken(),list=ph==='ban'?CHAR_IDS:(pool.some(x=>!t.includes(x))?pool:CHAR_IDS),sel=st.sel,can=!!sel&&(ph==='ban'||mt);
+    d.innerHTML=`<div class="cs-top"><b class="cs-ph${ph==='ban'?' ban':''}${mt?' my':''}">${title}</b><span class="cs-t">${st.t}</span><div class="cs-bans"><small>${LL('محظور','Bans')}</small>${st.bans.map((b,i)=>b?`<img class="${i?'rd':'bl'}" src="${avSrc(b)}" alt="">`:`<i class="${i?'rd':'bl'}"></i>`).join('')}</div><button class="cs-no mb5x">${LL('خروج','Leave')}</button></div>
+      <div class="cs-main"><div class="cs-side">${st.B.map((id,i)=>slot(id,i,0)).join('')}</div>
+        <div class="cs-grid">${list.map(id=>{const dis=ph==='ban'?false:t.includes(id);return `<button class="cs-h${sel===id?' sel':''}${dis?' dis':''}" data-cs="${id}"${dis?' disabled':''}><img src="${avSrc(id)}" alt=""><b>${CHARS[id].name}</b><i class="rolebd" style="--rc:${ROLES[roleOf(id)].col}">${roleName(id)}</i>${ph==='pick'&&free.includes(id)&&!owns(id)?`<em>${LL('مجاني','FREE')}</em>`:''}</button>`}).join('')}</div>
+        <div class="cs-pv">${sel?`<img class="cs-art" src="${heroArt(sel)}" alt=""><b>${CHARS[sel].name}</b><small>${roleName(sel)}</small>`:`<small class="cs-hint">${ph==='ban'?LL('اختار بطل تحظره أو استنى','Choose a hero to ban, or wait'):mt?LL('اختار بطل من القايمة','Choose a hero from the list'):LL('جهّز اختيارك لحد ما ييجي دورك','Get your pick ready for your turn')}</small>`}
+          <button class="go cs-lock${ph==='ban'?' ban':''}"${can?'':' disabled'}>${ph==='ban'?LL('احظر','BAN'):LL('تثبيت','LOCK IN')}</button></div>
+        <div class="cs-side op">${st.R.map((id,i)=>slot(id,i,1)).join('')}</div></div>`;
+    const g=d.querySelector('.cs-grid');g.scrollTop=y;
+    d.querySelector('.cs-lock').onclick=()=>{if(!st.sel||st.done)return;if(st.ph==='ban')lockBan();else if(myTurn())put()};
+    d.querySelector('.mb5x').onclick=()=>{st.done=true;clearInterval(iv);clearTimeout(bt);d.remove();try{sfx('click')}catch(e){}};
+    g.onclick=e=>{const b=e.target.closest('[data-cs]');if(!b||b.disabled)return;st.sel=b.dataset.cs;try{sfx('click')}catch(x){}draw()}}
+  draw();try{sfx('morph')}catch(e){}iv=setInterval(tick,1000)}
+arMk=(F0=>function(ch,isP){if(isP&&AR.draftMe&&CHARS[AR.draftMe])ch=AR.draftMe;const a=[...arguments];a[0]=ch;return F0.apply(this,a)})(arMk);
+mbPickHero=(F0=>function(role,used){const Q=AR.draftQ;if(Q){const L=Q.a.length?Q.a:Q.e;if(L.length){let k=L.findIndex(x=>roleOf(x)===role);if(k<0)k=0;const h=L.splice(k,1)[0];used.add(h);return h}}return F0.apply(this,arguments)})(mbPickHero);
+arLoad=(F0=>function(kind){if(kind==='moba'&&!AR.drafted){const self=this;mbDraft(r=>{AR.draftMe=r.me;AR.draftQ={a:r.a.slice(),e:r.e.slice()};AR.drafted=1;try{F0.call(self,'moba')}catch(e){console.error(e)}AR.drafted=0;AR.draftQ=null});return}return F0.apply(this,arguments)})(arLoad);
+arClose=(F0=>function(){const r=F0.apply(this,arguments);AR.draftMe=null;AR.draftQ=null;return r})(arClose);
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
