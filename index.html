@@ -3500,6 +3500,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:136,ar:['5 ضد 5: الضرب مبقاش يلاحقك لحد البيز لما ترجع أو تعمل ريكول، ومحدش يقدر يضربك جوه النافورة بتاعتك','الحشيش اتنقل على أطراف اللينات وجنب النهر وفي طرق الجانجل بدل نص الطريق','وحوش الجانجل الصغيرة اتنقلت جوه الغابة بدل ما تكون على الطريق'],en:['5v5: shots no longer follow you to the base after respawn or recall, and you cannot be hit inside your own fountain','Bushes moved to the lane edges, the river sides and the jungle paths instead of the middle of the road','Small jungle camps moved into the jungle, off the roads']},
  {v:135,ar:['لوحة النتيجة في 5 ضد 5 اتعملت من جديد: نتيجة كل فريق ودهبه وأبراجه فوق، وكل لاعب بصورة بطله وليفله وK/D/A والأيتمز بتاعته','القتل بيتحسب صح: لو البرج أو المنيون أو الوحش خلّص على بطل، القتلة بتتحسب لآخر بطل ضربه، والنتيجة بقت مظبوطة مع اللوحة','وحوش الجانجل بقت تضرب الأبطال أخف'],en:['New 5v5 scoreboard: team kills, gold and towers on top, each player with hero portrait, level, K/D/A and items','Kills are credited correctly: if a tower, minion or monster finishes a hero, the last enemy hero who hit him gets the kill, so the list matches the score','Jungle monsters hit heroes softer']},
  {v:134,ar:['أيقونات جديدة للحلبة و5 ضد 5 في القايمة','زرار للمتصدرين فوق جنب الإنجازات، وشكل جديد للوحة المتصدرين بالكاس والميداليات'],en:['New icons for Arena and 5v5 in the menu','A leaderboard button in the top bar and a new look for the leaderboard with a cup and medals']},
  {v:133,ar:['5 ضد 5 بالرسومات الجديدة: الأبراج والكور والمنينز والوحوش والنهر والبيز والحشيش','أيقونات جديدة لكل الأيتمز والسبيلز وأزرار المتجر والريكول والبينج','أسهل على الموبايل: القدرات بتتطور لوحدها، والأيتم الجاي بيتشترى لوحده لما تكون في البيز'],en:['5v5 with the new art: towers, cores, minions, monsters, river, bases and bushes','New icons for all items, spells and the shop, recall and ping buttons','Easier on the phone: skills level up by themselves and the next item is bought for you at the base']},
@@ -6185,7 +6186,7 @@ arUse=(F0=>function(A,k){try{if(AR.on&&A&&!AR.pcin){if((k==='a'||k==='k')&&!arHa
 voFile=(F0=>function(n,v){if(typeof n==='string'&&n.indexOf('ann_')===0&&n!=='ann_killsfx')n='annf_'+n.slice(4);return F0.call(this,n,v)})(voFile);
 const MB_MON={small:{hp:1000,dmg:38,gold:45,xp:70,re:60,ar:'وحش الغابة',en:'Jungle beast',sz:.9},red:{hp:2300,dmg:62,gold:80,xp:110,re:90,ar:'عملاق النار',en:'Fire Golem',sz:1.25,buff:'red'},blue:{hp:2300,dmg:55,gold:80,xp:110,re:90,ar:'روح الجليد',en:'Frost Spirit',sz:1.25,buff:'blue'},
   crab:{hp:5000,dmg:45,gold:110,xp:90,re:120,first:120,ar:'الكابوريا الدهبي',en:'Golden Crab',sz:1.5,team:1},lord:{hp:14000,dmg:150,gold:150,xp:150,re:180,first:360,ar:'سيد الظلام',en:'Dark Lord',sz:2.1,aoe:1}};
-function mbCamps(){const L=[['red',1250,760],['blue',1250,1440],['small',1620,700],['small',930,820],['small',1620,1500],['small',930,1380]],out=[];for(const [k,x,y] of L){out.push([k,x,y,0]);out.push([k,4000-x,2200-y,1])}out.push(['crab',2000,740,2]);out.push(['lord',2000,1460,2]);return out}
+function mbCamps(){const L=[['red',1250,760],['blue',1250,1440],['small',1620,700],['small',1090,890],['small',1620,1500],['small',1090,1310]],out=[];for(const [k,x,y] of L){out.push([k,x,y,0]);out.push([k,4000-x,2200-y,1])}out.push(['crab',2000,740,2]);out.push(['lord',2000,1460,2]);return out}
 arOpen=(F0=>function(){const r=F0.apply(this,arguments);try{if(!AR.moba)return r;for(const [k,x,y,side] of mbCamps()){const M=MB_MON[k];AR.units.push(mbUnit({kind:'monster',mk:k,team:2,side,x,y,hx:x,hy:y,hp:M.hp,max:M.hp,dmg:M.dmg,rng:k==='lord'?120:75,cd:0,spd:115,name:LL(M.ar,M.en),dead:1,reT:M.first||30}))}
   AR.mbRk0=S.mbRp||0}catch(e){console.error(e)}return r})(arOpen);
 mbTargetable=(F0=>function(u){if(u&&u.kind==='monster')return !u.dead;return F0.apply(this,arguments)})(mbTargetable);
@@ -6309,7 +6310,7 @@ arDraw=(F0=>function(dt){const r=F0.apply(this,arguments);try{
   if(AR.moba&&AR.pings&&AR.pings.length){const m=document.getElementById('mbMini');if(m){const mg=m.getContext('2d'),sx=m.width/MB.W,sy=m.height/MB.H;for(const p of AR.pings){mg.strokeStyle=p.k==='gather'?'#7ec8ff':'#ffb23e';mg.lineWidth=2;mg.beginPath();mg.arc(p.x*sx,p.y*sy,4+((3-p.t)*8)%10,0,7);mg.stroke()}}}}catch(e){}return r})(arDraw);
 
 /* =================== LoL-style terrain =================== */
-MB_ROCK.length=0;MB_WX.length=0;MB_BUSH.length=0;[[1350,440],[1700,1050],[1180,1100],[1500,700],[2000,985],[2000,1215]].forEach(b=>{MB_BUSH.push([b[0],b[1],78,28]);MB_BUSH.push([4000-b[0],2200-b[1],78,28])});
+MB_ROCK.length=0;MB_WX.length=0;MB_BUSH.length=0;[[1450,452],[1450,1748],[1500,1030],[1500,1172],[1300,600],[1985,860]].forEach(b=>{MB_BUSH.push([b[0],b[1],78,28]);MB_BUSH.push([4000-b[0],2200-b[1],78,28])});
 const MB_COR=[[[1350,380],[1300,600],[1250,760]],[[930,820],[1250,760],[1620,700],[1960,740]],[[1620,700],[1700,960],[1700,1100]],[[1350,1820],[1300,1600],[1250,1440]],[[930,1380],[1250,1440],[1620,1500],[1960,1460]],[[1620,1500],[1700,1240],[1700,1100]]];
 const MB_CELL=10;let MB_MASK=null,MB_MW=0,MB_MH=0;
 function mbWalkShapes(b,sc){b.save();b.scale(sc,sc);b.fillStyle='#fff';b.strokeStyle='#fff';b.lineCap='round';b.lineJoin='round';
@@ -6527,6 +6528,12 @@ function mbScHtml(){const T=t=>AR.ents.filter(e=>e.team===t),g=t=>T(t).reduce((a
 mbScore=function(){const d=document.getElementById('arPg');if(!d)return;const old=d.querySelector('#mbSc');if(old){clearInterval(old._iv);old.remove();return}const o=document.createElement('div');o.id='mbSc';o.className='msx';o.innerHTML=`<div class="mswrap">${mbScHtml()}<small class="mshint">${LL('اضغط في أي حتة علشان تقفل','Tap anywhere to close')}</small></div>`;
   o.addEventListener('pointerdown',e=>{e.stopPropagation();clearInterval(o._iv);o.remove()});d.appendChild(o);o._iv=setInterval(()=>{if(!o.isConnected){clearInterval(o._iv);return}const w=o.querySelector('.mswrap');w.innerHTML=mbScHtml()+`<small class="mshint">${LL('اضغط في أي حتة علشان تقفل','Tap anywhere to close')}</small>`},1000)};
 mbEnd=(F0=>function(win){const was=AR._mbEnd;const r=F0.apply(this,arguments);if(!was)setTimeout(()=>{try{const m=document.querySelector('#arRes .mbres');if(m){m.outerHTML=`<div class="mbres2 msx">${mbScHtml()}</div>`}const R=document.getElementById('arRes');const fixFoot=()=>{if(!R||!R.isConnected)return;let f=R.querySelector('.mrfoot');if(!f){f=document.createElement('div');f.className='mrfoot';R.appendChild(f)}for(const el of R.querySelectorAll(':scope>.arrk,:scope>.arrc,:scope>.arrb'))f.appendChild(el)};fixFoot();setTimeout(fixFoot,400)}catch(e){}},1350);return r})(mbEnd);
+
+/* ---------- 5v5: shots stop chasing teleported targets, safe fountain ---------- */
+mbProjStep=(F0=>function(dt){try{for(const p of AR.mpr){const T=p.T;if(!T){p.done=1;continue}p.age=(p.age||0)+dt;const d=Math.hypot(T.x-p.x,T.y-p.y);if(p.d0==null)p.d0=d;
+  if(p.age>2||d>p.d0+220||(!T.unit&&p.tp0!=null&&(T._tp||0)!==p.tp0))p.done=1;if(p.tp0==null)p.tp0=T._tp||0}AR.mpr=AR.mpr.filter(p=>!p.done)}catch(e){}return F0.apply(this,arguments)})(mbProjStep);
+arStep=(F0=>function(dt){const pos=AR.moba&&AR.ents?AR.ents.map(e=>[e,e.x,e.y]):null;const r=F0.apply(this,arguments);try{if(pos)for(const [e,x,y] of pos)if(Math.hypot(e.x-x,e.y-y)>140)e._tp=(e._tp||0)+1}catch(x){}return r})(arStep);
+arHit=(F0=>function(A,D,mul,o){if(AR.moba&&D&&!D.unit&&D.team!=null){const B=mbBase(D.team);if(Math.hypot(D.x-B.fx,D.y-B.fy)<270)return false}return F0.apply(this,arguments)})(arHit);
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
