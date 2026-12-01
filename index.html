@@ -3504,6 +3504,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:138,ar:['الحلبة و5 ضد 5: القدرات بقت تحرّك البطل بجد زي القتال العادي: الاندفاع والضربات اللي بتجري والقفزات والنط ورا العدو، والبطل بيفضل مكان ما القدرة وصلته بدل ما يرجع مكانه','لو الموبايل تقيل الرسم بيخف أكتر لوحده'],en:['Arena and 5v5: abilities really move the hero like in the normal fight: lunges, charging kicks, leaps and blinks behind the enemy, and the hero stays where the ability took him','If the phone is slow the drawing gets lighter by itself']},
  {v:137,ar:['الحلبة و5 ضد 5 بقوا أخف بكتير على الموبايل: القايمة اللي ورا الماتش بطلت تترسم، والأزرار بطلت تتحدث كل فريم، والرسم بقى بدقة أخف','لو الموبايل لسه تقيل اللعبة بتخفف الرسم لوحدها','عداد FPS جوه الماتش لو مفعّل من الإعدادات'],en:['Arena and 5v5 are much lighter on phones: the menu behind the match stops drawing, the buttons stop refreshing every frame, lighter canvas resolution','If a phone is still slow the game lightens the drawing by itself','FPS counter in the match when enabled in settings']},
  {v:136,ar:['5 ضد 5: الضرب مبقاش يلاحقك لحد البيز لما ترجع أو تعمل ريكول، ومحدش يقدر يضربك جوه النافورة بتاعتك','الحشيش اتنقل على أطراف اللينات وجنب النهر وفي طرق الجانجل بدل نص الطريق','وحوش الجانجل الصغيرة اتنقلت جوه الغابة بدل ما تكون على الطريق'],en:['5v5: shots no longer follow you to the base after respawn or recall, and you cannot be hit inside your own fountain','Bushes moved to the lane edges, the river sides and the jungle paths instead of the middle of the road','Small jungle camps moved into the jungle, off the roads']},
  {v:135,ar:['لوحة النتيجة في 5 ضد 5 اتعملت من جديد: نتيجة كل فريق ودهبه وأبراجه فوق، وكل لاعب بصورة بطله وليفله وK/D/A والأيتمز بتاعته','القتل بيتحسب صح: لو البرج أو المنيون أو الوحش خلّص على بطل، القتلة بتتحسب لآخر بطل ضربه، والنتيجة بقت مظبوطة مع اللوحة','وحوش الجانجل بقت تضرب الأبطال أخف'],en:['New 5v5 scoreboard: team kills, gold and towers on top, each player with hero portrait, level, K/D/A and items','Kills are credited correctly: if a tower, minion or monster finishes a hero, the last enemy hero who hit him gets the kill, so the list matches the score','Jungle monsters hit heroes softer']},
@@ -6556,6 +6557,19 @@ arLoop=(F0=>function(ts){try{if(AR.on){const d=AR._lt?ts-AR._lt:16;AR._lt=ts;if(
   if(AR._fe>33){AR._slowT+=d;AR._fastT=0;if(!AR.half&&AR._slowT>2000){AR.half=true;AR._slowT=0}}else if(AR._fe<20){AR._fastT+=d;AR._slowT=0;if(AR.half&&AR._fastT>4000){AR.half=false;AR._fastT=0}}else{AR._slowT=Math.max(0,AR._slowT-d)}}
   if(S.fps){AR._fc=(AR._fc||0)+1;if(ts-(AR._ft||0)>500){const d2=document.getElementById('arPg');let el=document.getElementById('arFps');if(d2&&!el){d2.insertAdjacentHTML('beforeend','<div id="arFps"></div>');el=document.getElementById('arFps')}stxt(el,Math.round(AR._fc*1000/Math.max(1,ts-(AR._ft||ts-500)))+' fps'+(AR.half?' ·½':''));AR._fc=0;AR._ft=ts}}}}catch(e){}return F0.apply(this,arguments)})(arLoop);
 arDraw=(F0=>function(dt){if(AR.half&&AR.on&&!AR.pcin&&!AR.over){AR._dn=(AR._dn||0)+1;if(AR._dn%2)return}return F0.apply(this,arguments)})(arDraw);
+
+/* ---------- abilities move the hero for real ---------- */
+function arMoveBy(e,dx){if(!dx)return;let nx=e.x+dx;const T=e.sb&&e.sb.T;if(T&&!T.dead){const side=Math.sign(T.x-e.x)||1;if(Math.sign(dx)===side){const lim=T.x-side*48;nx=side>0?Math.min(nx,Math.max(e.x,lim)):Math.max(nx,Math.min(e.x,lim))}}
+  nx=Math.max(40,Math.min(AR.W-40,nx));if(AR.moba&&typeof mbWalk==='function'){let k=1;while(k>0&&!mbWalk(e.x+(nx-e.x)*k,e.y))k-=.25;nx=e.x+(nx-e.x)*Math.max(0,k)}e.x=nx;e._lx=null}
+arStep=(F0=>function(dt){const r=F0.apply(this,arguments);try{if(!AR.on||!AR.ents)return r;for(const e of AR.ents){const sb=e.sb;if(!sb||e.dead)continue;const F=sb.F;if(!F)continue;
+    if(sb.R.ult||AR.pcin||F.kind==='special'){e._po=F.off||0;e._pl=F.leapT||0;e._ps=F.spinT||0;e._np=null;continue}const dir=sb.dir||1;
+    const off=F.off||0,prev=e._po||0;if(off>prev+.5&&(F.st==='wind'||F.st==='recover')){const g=off-prev;const x0=e.x;arMoveBy(e,dir*g);F.off=Math.max(0,off-Math.abs(e.x-x0))}e._po=F.off||0;
+    if((e._pl||0)>0&&!(F.leapT>0))arMoveBy(e,dir*REACH*1.1);e._pl=F.leapT||0;
+    if((e._ps||0)>0&&!(F.spinT>0))arMoveBy(e,dir*REACH*1.1);e._ps=F.spinT||0;
+    if(F.ninPos!=null)e._np=dir*(F.ninPos-sb.px);else if(e._np!=null){arMoveBy(e,e._np);e._np=null}}}catch(x){}return r})(arStep);
+/* lighter resolution while the frame guard is on */
+arResize=(F0=>function(){F0.apply(this,arguments);try{const c=document.getElementById('arCv');if(!c)return;const k=AR.half?.8:1,w=Math.round(innerWidth*k),h=Math.round(innerHeight*k);if(c.width!==w||c.height!==h){c.width=w;c.height=h}AR.dp=k}catch(e){}})(arResize);
+arLoop=(F0=>function(ts){const h=AR.half;const r=F0.apply(this,arguments);try{if(AR.on&&AR.half!==h)arResize()}catch(e){}return r})(arLoop);
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
 function renderArena(){const r=rankOf(S.rp);
