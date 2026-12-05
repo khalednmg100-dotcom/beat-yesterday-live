@@ -806,6 +806,10 @@ body.ccon>*:not(#cc):not(script):not(style){visibility:hidden!important}body.cco
 .cccodebig{font:900 40px system-ui;letter-spacing:6px;color:#7dffa8;text-shadow:0 0 16px #7dffa888;user-select:text;-webkit-user-select:text}
 .ccjoin{display:flex;gap:6px}.ccjoin input{width:130px;padding:8px 10px;border-radius:10px;border:1.5px solid #ffffff33;background:#0b0920;color:#fff;font:900 18px system-ui;letter-spacing:4px;text-transform:uppercase;text-align:center}
 .ccvs{display:flex;align-items:center;gap:14px;font:900 18px system-ui}.ccvs i{color:#ff5a6e;font-style:normal}.cctimer{font:900 12px system-ui;color:#ffd23e;min-width:28px}.ccrk{color:#7dffa8;font-weight:800}.ccnet{opacity:.6}
+.lbtabs2{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.lbtabs2::-webkit-scrollbar{display:none}.lbtabs2 .lbt{flex:0 0 auto;padding:5px 10px}
+.lbcount{text-align:center;font-size:11px;opacity:.75;margin:2px 0 4px}.ccrki{width:18px;height:18px;vertical-align:middle;margin-inline-end:3px}.ccvs .ccrki{width:28px;height:28px}.ccq2{font-size:12px;opacity:.85}
+.ccc.km.kboss{box-shadow:0 0 0 2px #ff4a3a,0 0 14px #ff4a3a88;background:linear-gradient(160deg,#3a0d0d,#1a0606)}.ccc.km.kboss .ccn{color:#ffd2c8}
+.ccbossb{position:absolute;top:2px;inset-inline-start:2px;font-size:13px;text-decoration:none;filter:drop-shadow(0 0 3px #000);z-index:3}
 #pAll{background:linear-gradient(#7dffa8,#2fbf6a);color:#05210f}
 .side .bar{height:13px;border-radius:7px;background:#00000066;border:1.5px solid #ffffff2e}
 .side .bar i{width:100%;transform-origin:left;will-change:transform} .side.en .bar i{transform-origin:right}
@@ -3575,6 +3579,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:146,ar:['لوحة المتصدرين بقت على سيرفرنا وكل الناس شايفاها من غير تسجيل دخول: رانكد 1v1 و3 ضد 3 والحلبة و5 ضد 5 والكروت وأعلى ضرر وضرر البوص','رانك الكروت ظاهر جنب اسمك واسم خصمك في الأونلاين، وفي زرار لترتيب الكروت','شاشة البحث بتوريك كام لاعب أونلاين وكام بيدوّر على ماتش','لعبة الكروت: 14 كارت بوص من اللعبة (العملاق القرمزي وملكة الهاوية والبارون وملكة الصقيع...) وكل واحد ليه تأثير مختلف'],en:['The leaderboard now runs on our own server and everyone sees it without signing in: Ranked 1v1, 3v3, Arena, 5v5, Cards, Top damage and Boss damage','Card rank shows next to your name and your rival\'s online, plus a Card leaderboard button','The search screen shows how many players are online and searching','Card Clash: 14 boss cards from the game (Crimson Titan, Abyss Queen, Baron, Frost Queen...), each one with its own effect']},
  {v:145,ar:['معركة الكروت بقت أونلاين! دوّر على خصم حقيقي أو اعمل أوضة وابعت الكود لصاحبك','لما الخصم يهجم إنت اللي بتقرر تشغّل فخ ولا لأ','عداد للدور، ورانك للكروت، وكوينز زيادة للفوز أونلاين'],en:['Card Clash is online! Find a real opponent or create a room and send the code to a friend','When the rival attacks, you decide whether to spring a trap','Turn timer, card rank and bonus coins for online wins']},
  {v:144,ar:['مود جديد: معركة الكروت بنفس قواعد ألعاب الكروت الكلاسيكية: 8000 حياة، دِك 40 كارت، 5 أماكن للوحوش و5 للقدرات والفخاخ، تسحب ← تجهيز ← معركة ← تجهيز 2','كل أبطال اللعبة والمرافقين كروت وحوش بليفل وهجوم ودفاع وقدرة مكتوبة عليهم، و13 كارت قدرة و7 فخاخ','الكروت ليها ندرة: عادي ونادر وملحمي وأسطوري، والأسطوري بيلمع','وحوش مقلوبة للدفاع، تضحية للوحوش الكبيرة، كروت تجهيز ودايمة وسريعة، والفخاخ بتسألك تشغلها لما الخصم يهجم','باكو بـ 300 وباكو ملحمي بـ 900 بفتحة كروت بأنيميشن'],en:['New mode: Card Clash with classic card-duel rules: 8000 LP, 40-card deck, 5 monster and 5 spell/trap zones, draw → main → battle → main 2','All heroes and companions are monster cards with level, ATK, DEF and their effect written on them, plus 13 spells and 7 traps','Cards have rarities: Common, Rare, Epic and shining Legendary','Face-down defense sets, tributes for big monsters, equip/continuous/quick spells, and traps that ask you when the rival attacks','300-coin pack and 900-coin epic pack with animated card reveals']},
  {v:143,ar:['الضربات والقدرات بقت باينة: خط ضوء من الضارب للهدف للضرب من بعيد، وضربة سيف للضرب القريب، وانفجار عند الإصابة، في الحلبة و5 ضد 5','5 ضد 5: الضربة العادية مبقتش تحركك لقدام غصب عنك','صورة 5 ضد 5 أوضح','الأبراج بقت أبعد عن بعض، وفي مكان تقاتل في النص','الخريطة الصغيرة بقت بشكل الماب الحقيقي','البارون في النهر: قوي جدًا ومحتاج الفريق كله، ولما تقتله فريقك ياخد +20% ضرب دقيقتين والسيد بيهجم معاكم','الدريك الدهبي: للجانجلر في ليفل 6 مع العقاب، وكل مرة الفريق ياخد +6% ضرب','سبيل جديد اسمه العقاب: ضرر كبير على الوحوش والمنينز، والقاتل بياخده لوحده'],en:['Hits and abilities are visible: a light tracer for ranged hits, a slash for melee hits and an impact burst, in Arena and 5v5','5v5: basic attacks no longer drag you forward','Sharper 5v5 picture','Towers are farther apart, leaving room to fight in the middle','The minimap shows the real map','Baron in the river: very tough and needs the whole team; killing it gives +20% damage for 2 minutes and the Lord pushes with you','Golden Drake: for a level 6 jungler with Smite; each kill gives the team +6% damage','New Smite spell: big damage to monsters and minions, assassins take it by default']},
@@ -4555,7 +4560,7 @@ pgsSync=(f=>function(){try{if(PGS.auth&&PGS.P&&!S.pgsTagged){S.pgsTagged=1;const
 async function lbLoad(kind,force){const id={rank:PGS.ids.lb.rank,dmg:PGS.ids.lb.dmg,boss:PGS.ids.lb.boss}[kind];const c=LB.cache[kind];if(!force&&c&&Date.now()-c.t<60000)return c.d;
   const d=await PGS.P.loadTop({id,span:2,max:25});LB.cache[kind]={t:Date.now(),d};return d}
 function lbRow(e,kind,me){const nm=(lbUntag(e.tag)||e.name||'?').replace(/[<>&]/g,'');let val;
-  if(kind==='rank'){const k=rankOf(e.score||0);val=`<span class="rk" style="color:${k.col}"><img class="rki" src="${rankPic(k)}" alt="">${tr(k.full)}</span><b>${e.score}</b>`}else val=`<span class="rk"></span><b>${fmt(e.score||0)}</b>`;
+  if(LB_RANKED.includes(kind)){const k=rankOf(e.score||0);val=`<span class="rk" style="color:${k.col}"><img class="rki" src="${rankPic(k)}" alt="">${tr(k.full)}</span><b>${e.score}</b>`}else val=`<span class="rk"></span><b>${fmt(e.score||0)}</b>`;
   const medal=e.rank<=3?['🥇','🥈','🥉'][e.rank-1]:'#'+e.rank;return `<div class="row${me?' me':''} rr"><span class="p">${medal}</span><span class="n">${nm}</span>${val}</div>`}
 async function arenaBoard(el){const box=el&&el.nodeType?el:$('aBoard');if(!box)return;const kind=LB.kind;
   const tabs=`<div class="lbtabs">${[['rank',LL('أعلى رانك','Top rank')],['dmg',LL('أعلى دمج','Top damage')],['boss',LL('ضرر البوص','Boss damage')]].map(([k,t])=>`<button class="lbt${k===kind?' on':''}" data-lb="${k}">${t}</button>`).join('')}</div>`;
@@ -6794,7 +6799,7 @@ const CC_SP={
  chains:{k:'t',sub:'cont',r:'r',ar:'قيود',en:'Shackles',fx:['فخ دايم: لما الخصم يهجم، الوحش ده يتقيد ومايهجمش تاني','Continuous trap: when the rival attacks, that monster is shackled and cannot attack again'],ic:'⛓️',col:'#c77dff'},
  reflect:{k:'t',sub:'normal',r:'s',ar:'رد الضربة',en:'Reflect',fx:['فخ: لما الخصم يهجمك مباشرة، الضرر يرجعله هو','Trap: when the rival attacks you directly, they take the damage instead'],ic:'🪞',col:'#c77dff'},
  mirror:{k:'t',sub:'normal',r:'u',ar:'مراية القوة',en:'Power Mirror',fx:['فخ: لما الخصم يهجم، كل وحوشه اللي في وضع الهجوم تتكسر','Trap: when the rival attacks, destroy all their attack-position monsters'],ic:'💠',col:'#c77dff'}};
-const CC_ALL=()=>Object.keys(CC_M).filter(id=>CHARS[id]||(typeof COMPS!=='undefined'&&COMPS[id])).concat(Object.keys(CC_SP));
+const CC_ALL=()=>Object.keys(CC_M).filter(id=>CHARS[id]||(typeof COMPS!=='undefined'&&COMPS[id])).concat(Object.keys(CC_SP)).concat(CC_BOSS_IDS);
 function ccDef(id){const sp=CC_SP[id];if(sp)return {id,k:sp.k,sub:sp.sub,r:sp.r,name:LL(sp.ar,sp.en),txt:LL(sp.fx[0],sp.fx[1]),ic:sp.ic,col:sp.col};
   const m=CC_M[id]||[4,1500,1200,'c','',''];const comp=!CHARS[id]&&typeof COMPS!=='undefined'&&!!COMPS[id];
   const name=comp?LL(COMPS[id].name,CC_CEN[id]||id):((CHARS[id]&&CHARS[id].name)||id);const ro=(()=>{try{return roleOf(id)}catch(e){return 'bruiser'}})();
@@ -7150,6 +7155,83 @@ ccWin=(F0=>function(w,why){if(!CC||CC.over)return;const online=CC.online,net=CC.
 ccOpen=(F0=>function(){const r=F0.apply(this,arguments);try{const m=document.querySelector('#cc .ccmenu');if(m&&!m.querySelector('.cconl')){m.querySelector('.ccplay').insertAdjacentHTML('afterend',`<button class="go cconl">🌐 ${LL('العب أونلاين','Play online')}</button>`);m.querySelector('.cconl').onclick=ccOnlineMenu}}catch(e){}return r})(ccOpen);
 ccClose=(F0=>function(){try{const net=CC&&CC.net;if(CC&&CC.online&&!CC.over)ccNetSend({k:'quit'});if(net)setTimeout(()=>{try{net.ws.close()}catch(e){}},300)}catch(e){}ccLobbyClose();return F0.apply(this,arguments)})(ccClose);
 ccBeginTurn=(F0=>async function(){const r=await F0.apply(this,arguments);try{if(CC&&CC.online&&CC.turn===1&&!CC.over)ccHint(LL('دور الخصم… استنى حركته','Rival’s turn… wait for their move'))}catch(e){}return r})(ccBeginTurn);
+
+/* =================== shared leaderboards + card ranks + queue info =================== */
+function ccHttp(){return ccWsUrl().replace(/^ws/,'http')}
+function myPid(){if(!S.pid){S.pid=(crypto&&crypto.randomUUID?crypto.randomUUID():'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,12));save()}return S.pid}
+const LB_KINDS=[['rank','رانكد 1v1','Ranked 1v1'],['tag','3 ضد 3','3v3'],['arena','الحلبة','Arena'],['moba','5 ضد 5','5v5'],['cards','الكروت','Cards'],['dmg','أعلى ضرر','Top damage'],['boss','ضرر البوص','Boss damage']];
+const LB_RANKED=['rank','tag','arena','moba','cards'];
+function lbMine(){return {rank:S.rp||0,tag:S.tagRp||0,arena:S.arRp||0,moba:S.mbRp||0,cards:S.ccRp||0,dmg:Math.round(S.bestDmg||0),boss:Math.round(S.bossDmg||0)}}
+let lbSentKey='';
+async function lbSubmit(force){try{const sc=lbMine(),key=myName()+JSON.stringify(sc);if(!force&&key===lbSentKey)return;lbSentKey=key;
+  await fetch(ccHttp()+'/lb/submit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pid:myPid(),name:myName(),scores:sc})})}catch(e){lbSentKey=''}}
+setTimeout(()=>lbSubmit(true),6000);setInterval(()=>lbSubmit(false),45000);
+lbData=async function(kind){LB.err=null;let rows=[];try{const r=await fetch(`${ccHttp()}/lb/top?kind=${kind}&n=50&pid=${encodeURIComponent(myPid())}`);const d=await r.json();
+    rows=(d.top||[]).map(e=>({rank:e.rank,name:e.name,score:e.score,me:!!e.me,real:1}));LB.total=d.total||rows.length;
+    if(!rows.some(x=>x.me)){const mine=lbMine()[kind]||0;rows.push({name:myName(),score:mine,me:1,out:1,rank:d.me?d.me.rank:0})}
+    try{if(kind==='rank'){const w=rows[0]&&rows[0].me?1:0;if((S.w1||0)!==w){S.w1=w;save()}}}catch(e){}}catch(e){LB.err='load';rows=[{name:myName(),score:lbMine()[kind]||0,me:1,out:1,rank:0}]}return rows};
+arenaBoard=async function(el){const box=el&&el.nodeType?el:$('aBoard');if(!box)return;if(!LB_KINDS.some(k=>k[0]===LB.kind))LB.kind='rank';const kind=LB.kind;
+  const tabs=`<div class="lbtabs lbtabs2">${LB_KINDS.map(([k,a,e])=>`<button class="lbt${k===kind?' on':''}" data-lb="${k}">${LL(a,e)}</button>`).join('')}</div>`;
+  const head=`<h4>${LL('المتصدرين في العالم','World leaderboard')}</h4>`+tabs;box.innerHTML=head+`<div class="lbmsg">${LL('بيحمّل...','Loading...')}</div>`;lbSubmit(true);
+  const all=await lbData(kind);if(LB.kind!==kind)return;const top=all.filter(e=>!e.out).slice(0,50),me=all.find(e=>e.out);
+  box.innerHTML=head+`<div class="lbcount">👥 ${LB.total||0} ${LL('لاعب','players')}</div>`+(top.length?top.map(e=>lbRow({rank:e.rank,name:e.name,score:e.score},kind,e.me)).join(''):`<div class="lbmsg">${LL('لسه مفيش حد هنا، العب وكن الأول!','Nobody here yet — play and be first!')}</div>`)+(me?`<div class="lbme">${lbRow({rank:me.rank||0,name:me.name,score:me.score,out:1},kind,1)}</div>`:'')+(LB.err?`<div class="lbnote">${LL('مقدرناش نحمّل الترتيب دلوقتي، جرّب تاني','Could not load the board right now, try again')}</div>`:'');
+  box.querySelectorAll('.lbt').forEach(b=>b.onclick=()=>{LB.kind=b.dataset.lb;try{sfx('click')}catch(e){}arenaBoard(box)})};
+/* submit right after matches */
+for(const fn of['mbEnd','ccWin'])try{const F0=window[fn];if(typeof F0==='function')window[fn]=function(){const r=F0.apply(this,arguments);setTimeout(()=>lbSubmit(true),2500);return r}}catch(e){}
+/* ---------- card ranks visible + queue numbers ---------- */
+function ccRankImg(rp){try{const k=rankOf(rp||0);return `<img class="ccrki" src="${rankPic(k)}" alt="" title="${tr(k.full)}">`}catch(e){return ''}}
+ccRoom=(F0=>function(m){const r=F0.apply(this,arguments);try{CCL_OPP=m.opp||{};const v=document.querySelector('#cc .ccvs');if(v){const sp=v.querySelectorAll('span');if(sp[0])sp[0].insertAdjacentHTML('afterbegin',ccRankImg(S.ccRp));if(sp[1])sp[1].insertAdjacentHTML('afterbegin',ccRankImg(m.opp&&m.opp.rp))}}catch(e){}return r})(ccRoom);
+let CCL_OPP={};
+ccStartOnline=(F0=>function(net,x){const r=F0.apply(this,arguments);try{if(CC){CC.oppRp=CCL_OPP.rp||0;ccRender()}}catch(e){}return r})(ccStartOnline);
+ccRender=(F0=>function(){F0.apply(this,arguments);try{if(CC&&CC.online){const a=document.querySelector('#ccb .cctop .cclp.ai b');if(a&&!a.querySelector('.ccrki'))a.insertAdjacentHTML('afterbegin',ccRankImg(CC.oppRp));const m=document.querySelector('#ccb .ccbot .cclp.me b');if(m&&!m.querySelector('.ccrki'))m.insertAdjacentHTML('afterbegin',ccRankImg(S.ccRp))}}catch(e){}})(ccRender);
+ccLobby=(F0=>function(kind,code){F0.apply(this,arguments);try{const ws=CCL&&CCL.ws;if(!ws)return;const d=document.getElementById('cc');const box=d&&d.querySelector('.ccwait');if(box&&!box.querySelector('.ccq2'))box.querySelector('.ccwtime').insertAdjacentHTML('afterend',`<small class="ccq2"></small>`);
+  const on=ws.onmessage;ws.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.t==='q'){const q=document.querySelector('#cc .ccq2');if(q)q.textContent=`👥 ${m.online} ${LL('أونلاين','online')} · 🔎 ${m.searching} ${LL('بيدوّروا على ماتش','searching')}`;return}}catch(x){}return on&&on.call(ws,e)}}catch(e){}})(ccLobby);
+ccOnlineMenu=(F0=>function(){F0.apply(this,arguments);try{const sm=document.querySelector('#cc .ccmenu small');if(sm)sm.innerHTML=`${LL('رانك الكروت: ','Card rank: ')}${ccRankImg(S.ccRp)} ${ccRankTxt()}`;const n=document.querySelector('#cc .ccnet');
+  fetch(ccHttp()+'/stats').then(r=>r.json()).then(s=>{if(n&&n.isConnected)n.textContent=`👥 ${s.online} ${LL('أونلاين دلوقتي','online now')} · 🔎 ${s.searching} ${LL('بيدوّروا','searching')}`}).catch(()=>{});
+  const m=document.querySelector('#cc .ccmenu');if(m&&!m.querySelector('.cclbb')){m.insertAdjacentHTML('beforeend',`<button class="go alt cclbb">🏆 ${LL('ترتيب الكروت','Card leaderboard')}</button>`);m.querySelector('.cclbb').onclick=()=>{LB.kind='cards';lbOpen()}}}catch(e){}})(ccOnlineMenu);
+
+/* =================== BOSS CARDS =================== */
+/* id: [level, ATK, DEF, rarity, name ar, name en, effect ar, effect en, art, hue] */
+const CC_BOSS={
+ titan:[10,3500,3000,'u','العملاق القرمزي','The Crimson Titan','بوس: القدرات والفخاخ مبتكسرهوش، بيتكسر في المعركة بس','Boss: spells and traps cannot destroy it, only battle can','https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/bn_boss.webp',0],
+ abyss:[9,3200,2600,'u','ملكة الهاوية','The Abyss Queen','بوس: لما تظهر، كل وحوش الخصم يتقلبوا مقلوبين في الدفاع','Boss: when revealed, all rival monsters are turned face-down in defense','https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/boss_abyss.webp',0],
+ baron:[9,3300,2800,'u','البارون','The Baron','بوس: كل ما يكسر وحش، كل وحوشك ياخدوا +500 هجوم','Boss: each time it destroys a monster, all your monsters get +500 ATK','https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/moba/monster_lord.webp',0],
+ exiled:[8,2800,2500,'u','الملاك المنفي','The Exiled Angel','بوس: لما يظهر، يرجّع أقوى وحش من مقبرتك للملعب','Boss: when revealed, brings back your strongest monster from the graveyard','fallen',-40],
+ iron:[8,3000,3000,'s','أمير الحرب الحديدي','The Iron Warlord','بوس: طول ما هو موجود، كل وحوش الخصم -400 هجوم','Boss: while it stays, all rival monsters get -400 ATK','https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/boss_iron.webp',0],
+ ashdragon:[8,2900,2400,'s','تنين الرماد','The Ash Dragon','بوس: لما يظهر، نفَس نار 1000 ضرر للخصم','Boss: when revealed, a fire breath deals 1000 damage','archer',150],
+ frostq:[7,2600,2300,'s','ملكة الصقيع','The Frost Queen','بوس: لما تظهر، أقوى وحشين عند الخصم يتجمدوا ومايهجموش دورين','Boss: when revealed, the rival\'s 2 strongest monsters freeze and cannot attack for 2 turns','mage',170],
+ colossus:[7,2000,3200,'s','العملاق الحديدي','The Iron Colossus','بوس: الحارس، والخصم لازم يهجم عليه الأول، ومبيتكسرش في المعركة','Boss: guardian the rival must attack first, and it is never destroyed in battle','golem',200],
+ shadowlord:[7,2500,1800,'s','سيد الظلال','The Shadow Lord','بوس: يقدر يهجم الخصم مباشرة دايمًا بكل قوته','Boss: can always attack the rival directly at full power','ninja',250],
+ count:[7,2400,2000,'s','الكونت الأحمر','The Crimson Count','بوس: أي ضرر بيعمله للخصم بيرجعلك حياة','Boss: any damage it deals to the rival heals you the same','vampire',320],
+ gdrake:[6,2300,2000,'s','الدريك الدهبي','The Golden Drake','بوس: كل أول دورك، تاخد 300 حياة','Boss: at the start of each of your turns, gain 300 LP','https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/moba/monster_crab.webp',0],
+ firegolem:[6,2200,1900,'r','عملاق النار','The Fire Golem','بوس: أي وحش يهجم عليه بينقص 500 هجوم','Boss: any monster that attacks it loses 500 ATK','https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/moba/monster_red.webp',0],
+ frostspirit:[5,1900,1700,'r','روح الجليد','The Frost Spirit','بوس: لما تظهر، أقوى وحش للخصم يتجمد ومايهجمش الدور الجاي','Boss: when revealed, the rival\'s strongest monster freezes for a turn','https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/moba/monster_blue.webp',0],
+ beast:[4,1500,1300,'c','وحش الغابة','The Jungle Beast','بوس صغير: لما يتكسر، اسحب كارت','Small boss: when destroyed, draw a card','https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/moba/monster_small.webp',0]};
+const CC_BOSS_IDS=Object.keys(CC_BOSS);
+ccDef=(F0=>function(id){const b=CC_BOSS[id];if(!b)return F0.apply(this,arguments);return {id,k:'m',lvl:b[0],atk:b[1],def:b[2],r:b[3],name:LL(b[4],b[5]),txt:LL(b[6],b[7]),boss:true,comp:false,col:'#ff4a3a'}})(ccDef);
+ccArt=(F0=>function(id){const b=CC_BOSS[id];if(!b)return F0.apply(this,arguments);return b[8].indexOf('/')>=0?b[8]:heroArt(b[8])})(ccArt);
+ccCardHtml=(F0=>function(c,o){let h=F0.apply(this,arguments);const b=CC_BOSS[c.id];if(!b||(c.down&&!(o&&o.reveal))||(o&&o.back))return h;
+  h=h.replace('class="ccc km','class="ccc km kboss');const monster=b[8].indexOf('https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/moba/')===0;
+  h=h.replace(/<div class="cca" style="background-image:url\('([^']*)'\)"><\/div>/,(m,u)=>`<div class="cca${monster?' cmp':''}" style="background-image:url('${u}')${b[9]?`;filter:hue-rotate(${b[9]}deg) saturate(1.3) contrast(1.1)`:''}${b[8].indexOf('bn_')>=0?';background-position:50% 30%':''}"></div><u class="ccbossb">👑</u>`);return h})(ccCardHtml);
+/* ---------- boss effects ---------- */
+ccA=(F0=>function(c,s){let v=F0.apply(this,arguments);try{if(s>=0&&CC&&CC.p){const n=CC.p[1-s].mz.filter(x=>x&&!x.down&&x.id==='iron').length;if(n)v=Math.max(0,v-400*n)}}catch(e){}return v})(ccA);
+ccTaunt=(F0=>function(s){const t=F0.apply(this,arguments);for(const c of ccMons(s))if(!c.down&&c.id==='colossus'&&!t.includes(c))t.push(c);return t})(ccTaunt);
+ccCanDirect=(F0=>function(s,a){if(a&&a.id==='shadowlord'&&!ccTaunt(1-s).length)return true;return F0.apply(this,arguments)})(ccCanDirect);
+ccDestroy=(F0=>async function(s,c,battle){if(c&&ccOnField(c)){if(c.id==='titan'&&!battle){ccPop(c.uid,LL('مبيتكسرش بالقدرات!','Immune!'),'#ff4a3a');try{sfx('shieldHit')}catch(x){}await ccSleep(350);return false}
+    if(c.id==='colossus'&&battle){ccPop(c.uid,LL('صامد!','Unbreakable!'),'#7ec8ff');try{sfx('shieldHit')}catch(x){}await ccSleep(350);return false}}
+  const r=await F0.apply(this,arguments);try{if(r&&c&&c.id==='beast'){ccDraw(s);ccRender()}}catch(e){}return r})(ccDestroy);
+ccReveal=(F0=>async function(s,c){const first=c&&!c.seen&&ccOnField(c);await F0.apply(this,arguments);if(!first||!CC_BOSS[c.id]||!ccOnField(c))return;const id=c.id,op=CC.p[1-s],me=CC.p[s];
+  try{sfx('slam')}catch(x){}ccShake(14);
+  if(id==='abyss'){for(const m of ccMons(1-s)){m.pos='def';m.down=true;m.seen=false;m.att=0}ccRender();try{sfx('magicCast')}catch(x){}}
+  else if(id==='exiled'){const t=me.gy.filter(x=>x.k==='m').sort((a,b)=>b.atk-a.atk)[0];if(t&&ccFree(s,'mz')>=0)await ccSpecial(s,t,'atk')}
+  else if(id==='ashdragon'){try{sfx('fireHit')}catch(x){}await ccDamage(1-s,1000,'#ff7a3a')}
+  else if(id==='frostq'){for(const m of ccMons(1-s).filter(x=>!x.down).sort((a,b)=>ccA(b,1-s)-ccA(a,1-s)).slice(0,2)){m.lock=3;ccPop(m.uid,'❄ '+LL('متجمد','Frozen'),'#9ad8ff')}ccRender();try{sfx('freeze')}catch(x){}}
+  else if(id==='frostspirit'){const m=ccMons(1-s).filter(x=>!x.down).sort((a,b)=>ccA(b,1-s)-ccA(a,1-s))[0];if(m){m.lock=2;ccPop(m.uid,'❄ '+LL('متجمد','Frozen'),'#9ad8ff');ccRender();try{sfx('freeze')}catch(x){}}}
+  else if(id==='iron'){for(const m of ccMons(1-s))ccPop(m.uid,'-400 ⚔','#ff5a6e');ccRender()}})(ccReveal);
+ccAfterKill=(F0=>async function(s,a,t){await F0.apply(this,arguments);try{if(a&&a.id==='baron'&&ccOnField(a)){for(const m of ccMons(s)){m.atk+=500;ccPop(m.uid,'+500 ⚔','#c77dff')}ccRender();try{sfx('powerUp')}catch(x){}}}catch(e){}})(ccAfterKill);
+ccAttack=(F0=>async function(s,a,t){const prevA=CC&&CC._atkr;if(CC)CC._atkr=a;try{return await F0.apply(this,arguments)}finally{try{if(CC){CC._atkr=prevA;if(t&&t.id==='firegolem'&&a&&ccOnField(a)&&ccOnField(t)){a.atk=Math.max(0,a.atk-500);ccPop(a.uid,'🔥 -500 ⚔','#ff7a3a');ccRender()}}}catch(e){}}})(ccAttack);
+ccDamage=(F0=>async function(s,n,col){const a=CC&&CC._atkr;await F0.apply(this,arguments);try{if(a&&a.id==='count'&&n>0&&CC&&!CC.over&&ccOnField(a)){const sa=ccSide(a);if(sa>=0&&sa!==s)await ccHeal(sa,n)}}catch(e){}})(ccDamage);
+ccBeginTurn=(F0=>async function(){try{if(CC&&!CC.over&&CC.tn>0){const n=CC.p[CC.turn].mz.filter(x=>x&&!x.down&&x.id==='gdrake').length;if(n){for(const m of CC.p[CC.turn].mz)if(m&&m.id==='gdrake'&&!m.down)ccPop(m.uid,'+300 ❤','#7dffa8');await ccHeal(CC.turn,300*n)}}}catch(e){}return F0.apply(this,arguments)})(ccBeginTurn);
 
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
