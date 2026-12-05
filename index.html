@@ -801,6 +801,11 @@ body.ccon>*:not(#cc):not(script):not(style){visibility:hidden!important}body.cco
 .ccpk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.ccpk>b{font-family:var(--display);font-weight:400;font-size:28px;color:#ffd23e}.ccpr{display:flex;gap:10px;perspective:900px}
 .ccflip{position:relative;width:104px;height:150px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.3,1.2)}.ccflip.open{transform:rotateY(180deg)}.ccbk2,.ccfr{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .ccbk2{border-radius:10px;background:repeating-linear-gradient(45deg,#3a1460 0 8px,#2a0c48 8px 16px);border:3px solid #c77dff;display:grid;place-items:center;font-size:36px;box-shadow:0 0 20px #c77dff88}.ccfr{transform:rotateY(180deg)}.ccfr .ccc{width:104px;height:150px}.ccfr .ccc .cct{font-size:7.5px}.ccflip.ru .ccbk2{border-color:#ffd23e;box-shadow:0 0 26px #ffd23e}
+.ccwait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 16px}.ccwait>b{font-family:var(--display);font-weight:400;font-size:26px;color:#ffd23e}
+.ccspin{font-size:44px;animation:ccspin 1.4s linear infinite}@keyframes ccspin{to{transform:rotateY(360deg)}}.ccwtime{font:800 18px system-ui;opacity:.8}.ccwc{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.cccodebig{font:900 40px system-ui;letter-spacing:6px;color:#7dffa8;text-shadow:0 0 16px #7dffa888;user-select:text;-webkit-user-select:text}
+.ccjoin{display:flex;gap:6px}.ccjoin input{width:130px;padding:8px 10px;border-radius:10px;border:1.5px solid #ffffff33;background:#0b0920;color:#fff;font:900 18px system-ui;letter-spacing:4px;text-transform:uppercase;text-align:center}
+.ccvs{display:flex;align-items:center;gap:14px;font:900 18px system-ui}.ccvs i{color:#ff5a6e;font-style:normal}.cctimer{font:900 12px system-ui;color:#ffd23e;min-width:28px}.ccrk{color:#7dffa8;font-weight:800}.ccnet{opacity:.6}
 #pAll{background:linear-gradient(#7dffa8,#2fbf6a);color:#05210f}
 .side .bar{height:13px;border-radius:7px;background:#00000066;border:1.5px solid #ffffff2e}
 .side .bar i{width:100%;transform-origin:left;will-change:transform} .side.en .bar i{transform-origin:right}
@@ -3570,6 +3575,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:145,ar:['معركة الكروت بقت أونلاين! دوّر على خصم حقيقي أو اعمل أوضة وابعت الكود لصاحبك','لما الخصم يهجم إنت اللي بتقرر تشغّل فخ ولا لأ','عداد للدور، ورانك للكروت، وكوينز زيادة للفوز أونلاين'],en:['Card Clash is online! Find a real opponent or create a room and send the code to a friend','When the rival attacks, you decide whether to spring a trap','Turn timer, card rank and bonus coins for online wins']},
  {v:144,ar:['مود جديد: معركة الكروت بنفس قواعد ألعاب الكروت الكلاسيكية: 8000 حياة، دِك 40 كارت، 5 أماكن للوحوش و5 للقدرات والفخاخ، تسحب ← تجهيز ← معركة ← تجهيز 2','كل أبطال اللعبة والمرافقين كروت وحوش بليفل وهجوم ودفاع وقدرة مكتوبة عليهم، و13 كارت قدرة و7 فخاخ','الكروت ليها ندرة: عادي ونادر وملحمي وأسطوري، والأسطوري بيلمع','وحوش مقلوبة للدفاع، تضحية للوحوش الكبيرة، كروت تجهيز ودايمة وسريعة، والفخاخ بتسألك تشغلها لما الخصم يهجم','باكو بـ 300 وباكو ملحمي بـ 900 بفتحة كروت بأنيميشن'],en:['New mode: Card Clash with classic card-duel rules: 8000 LP, 40-card deck, 5 monster and 5 spell/trap zones, draw → main → battle → main 2','All heroes and companions are monster cards with level, ATK, DEF and their effect written on them, plus 13 spells and 7 traps','Cards have rarities: Common, Rare, Epic and shining Legendary','Face-down defense sets, tributes for big monsters, equip/continuous/quick spells, and traps that ask you when the rival attacks','300-coin pack and 900-coin epic pack with animated card reveals']},
  {v:143,ar:['الضربات والقدرات بقت باينة: خط ضوء من الضارب للهدف للضرب من بعيد، وضربة سيف للضرب القريب، وانفجار عند الإصابة، في الحلبة و5 ضد 5','5 ضد 5: الضربة العادية مبقتش تحركك لقدام غصب عنك','صورة 5 ضد 5 أوضح','الأبراج بقت أبعد عن بعض، وفي مكان تقاتل في النص','الخريطة الصغيرة بقت بشكل الماب الحقيقي','البارون في النهر: قوي جدًا ومحتاج الفريق كله، ولما تقتله فريقك ياخد +20% ضرب دقيقتين والسيد بيهجم معاكم','الدريك الدهبي: للجانجلر في ليفل 6 مع العقاب، وكل مرة الفريق ياخد +6% ضرب','سبيل جديد اسمه العقاب: ضرر كبير على الوحوش والمنينز، والقاتل بياخده لوحده'],en:['Hits and abilities are visible: a light tracer for ranged hits, a slash for melee hits and an impact burst, in Arena and 5v5','5v5: basic attacks no longer drag you forward','Sharper 5v5 picture','Towers are farther apart, leaving room to fight in the middle','The minimap shows the real map','Baron in the river: very tough and needs the whole team; killing it gives +20% damage for 2 minutes and the Lord pushes with you','Golden Drake: for a level 6 jungler with Smite; each kill gives the team +6% damage','New Smite spell: big damage to monsters and minions, assassins take it by default']},
  {v:142,ar:['الحلبة: الضربة العادية بتاعة الفامباير كانت بتقف بعد أول طلقة، اتصلحت','لما تموت وترجع مبقتش بترجع وانت لسه جوه نفس القدرة'],en:['Arena: Vampire\'s basic attack stopped after the first shot, fixed','When you die and respawn you no longer come back still inside the same ability']},
@@ -6888,13 +6894,13 @@ function ccPreview(){const pv=document.getElementById('ccPv');if(!pv||!CC)return
   pv.className='on';pv.innerHTML=`<div class="ccbig">${ccCardHtml(c,{reveal:true})}</div><div class="ccpb">${btns}</div>`;
   pv.onclick=async e=>{e.stopPropagation();const t=e.target.closest('button');if(!t||CC.busy)return;
     if(t.classList.contains('ccsum'))await ccNormal(0,c,'atk');else if(t.classList.contains('ccset'))await ccNormal(0,c,'set');else if(t.classList.contains('ccsets'))await ccSetST(0,c);
-    else if(t.classList.contains('ccact'))await ccPlayerSpell(c);else if(t.classList.contains('ccflip'))await ccFlip(0,c);else if(t.classList.contains('ccpos')){c.pos=c.pos==='atk'?'def':'atk';c.chg=true;try{sfx('block')}catch(x){}ccRender()}}}
+    else if(t.classList.contains('ccact'))await ccPlayerSpell(c);else if(t.classList.contains('ccflip'))await ccFlip(0,c);else if(t.classList.contains('ccpos')){ccNetPos(c);try{sfx('block')}catch(x){}ccRender()}}}
 function ccClick(e){if(!CC||CC.over)return;const t=e.target;if(t.closest('.ccq')){if(confirm(LL('تنسحب من الماتش؟','Leave the duel?')))ccClose();return}
   const pile=t.closest('.ccpile');if(pile){ccShowGy(+pile.dataset.gy);return}
   if(CC.turn!==0||CC.busy)return;
   if(t.closest('.ccpx')){const p=CC.pick;CC.pick=null;ccRender();if(p)p.done(null);return}
-  if(t.closest('.ccbat')){CC.phase='battle';CC.sel=null;ccRender();ccHint(LL('اختار وحش من عندك وبعدين الهدف','Pick your monster, then a target'));try{sfx('ready')}catch(x){}return}
-  if(t.closest('.ccm2')){CC.phase='main2';CC.sel=null;ccRender();return}
+  if(t.closest('.ccbat')){ccNetPhase('battle');CC.sel=null;ccRender();ccHint(LL('اختار وحش من عندك وبعدين الهدف','Pick your monster, then a target'));try{sfx('ready')}catch(x){}return}
+  if(t.closest('.ccm2')){ccNetPhase('main2');CC.sel=null;ccRender();return}
   if(t.closest('.ccend')){ccEndTurn();return}
   if(t.closest('.ccdir')){const f=ccFind(CC.sel);if(f)ccAttack(0,f.c,null);return}
   const el=t.closest('.ccc');if(!el){if(!CC.pick){CC.sel=null;ccRender()}return}const uid=+el.dataset.uid,f=ccFind(uid);if(!f)return;
@@ -6953,13 +6959,13 @@ async function ccFlipTrap(s,t){const S2=CC.p[s],i=S2.sz.indexOf(t);t.down=false;
 function ccAsk(title,opts){return new Promise(res=>{const d=document.getElementById('cc');if(!d){res(null);return}const o=document.createElement('div');o.className='ccask';o.innerHTML=`<b>${title}</b><div class="ccaskc">${opts.map(t=>`<div class="ccaskx" data-uid="${t.uid}">${ccCardHtml(t,{reveal:true})}<button class="go">${LL('شغّل','Activate')}</button></div>`).join('')}</div><button class="go alt ccno">${LL('لأ، كمّل','No, continue')}</button>`;d.appendChild(o);try{sfx('warn')}catch(x){}
   o.onclick=e=>{const x=e.target.closest('.ccaskx');if(e.target.closest('.ccno')){o.remove();res(null)}else if(x&&e.target.closest('button')){o.remove();res(opts.find(t=>t.uid===+x.dataset.uid))}}})}
 async function ccOnSummonTrap(s,c){const d=1-s;if(!ccOnField(c)||c.down||ccA(c,s)<1500)return;const pits=ccReadyTraps(d,['pit']);if(!pits.length)return;
-  const use=CC.p[d].ai?pits[0]:await ccAsk(LL('الخصم نزّل ','The rival summoned ')+ccDef(c.id).name+' ('+ccA(c,s)+'⚔) — '+LL('تشغّل الحفرة؟','use Pitfall?'),pits);
+  const use=CC.p[d].ai?pits[0]:await ccAskSide(d,LL('الخصم نزّل ','The rival summoned ')+ccDef(c.id).name+' ('+ccA(c,s)+'⚔) — '+LL('تشغّل الحفرة؟','use Pitfall?'),pits);
   if(use){await ccFlipTrap(d,use);await ccDestroy(s,c)}}
 async function ccOnAttackTrap(s,a,t){const d=1-s,list=ccReadyTraps(d,['barrier','net','mirror','reflect','ambush','chains']).filter(x=>(x.id!=='reflect'||!t)&&(x.id!=='ambush'||(CC.p[d].hand.some(m=>m.k==='m'&&m.lvl<=4)&&ccFree(d,'mz')>=0))&&(x.id!=='chains'||ccFree(d,'sz')>=-1));if(!list.length)return {go:true,t};
   let use=null;const A=ccA(a,s)+(a.id==='ryu'?500:0);
   if(CC.p[d].ai){const tv=t?(t.down?ccD(t):t.pos==='atk'?ccA(t,d):ccD(t)):0;const wouldLose=t?tv<A:A>=1200;const atkCount=ccMons(s).filter(m=>!m.down&&m.pos==='atk').length;
     use=list.find(x=>x.id==='mirror'&&atkCount>=2)||list.find(x=>x.id==='reflect'&&!t&&A>=1500)||(wouldLose?(list.find(x=>x.id==='chains')||list.find(x=>x.id==='barrier')||list.find(x=>x.id==='net'&&A-800<=tv)||list.find(x=>x.id==='mirror')||list.find(x=>x.id==='ambush')):null)||null}
-  else use=await ccAsk(LL('الخصم بيهجم بـ ','The rival attacks with ')+ccDef(a.id).name+' ('+A+'⚔)'+(t?LL(' على ',' on ')+(t.down?LL('وحش مقلوب','a set monster'):ccDef(t.id).name):LL(' عليك مباشرة!',' you directly!'))+' — '+LL('تشغّل فخ؟','activate a trap?'),list);
+  else use=await ccAskSide(d,LL('الخصم بيهجم بـ ','The rival attacks with ')+ccDef(a.id).name+' ('+A+'⚔)'+(t?LL(' على ',' on ')+(t.down?LL('وحش مقلوب','a set monster'):ccDef(t.id).name):LL(' عليك مباشرة!',' you directly!'))+' — '+LL('تشغّل فخ؟','activate a trap?'),list);
   if(!use)return {go:true,t};await ccFlipTrap(d,use);
   if(use.id==='barrier'){ccPop(a.uid,LL('اتوقف!','Stopped!'),'#c77dff');CC.stopBattle=true;return {go:false}}
   if(use.id==='mirror'){for(const m of ccMons(s).filter(m=>!m.down&&m.pos==='atk'))await ccDestroy(s,m);return {go:false}}
@@ -7061,6 +7067,89 @@ async function ccPack(prem){const cost=prem?900:300;if((S.coins||0)<cost){alert(
 /* menu button */
 function ccMenuBtn(){try{const mb=document.getElementById('mMoba');if(mb&&!document.getElementById('mCards')){const b=document.createElement('button');b.className='mb arm mbm';b.id='mCards';b.innerHTML=`<span class="arico"><img src="https://khalednmg100-dotcom.github.io/beat-yesterday-live/img/ui/mode_cards.webp" alt=""></span><span class="mt"><b>${LL('معركة الكروت','Card Clash')}</b><span>${LL('كروت بأبطال اللعبة والمرافقين','Duels with hero & companion cards')}</span></span>`;b.onclick=()=>{try{sfx('click')}catch(e){}ccOpen()};mb.after(b)}}catch(e){}}
 setTimeout(ccMenuBtn,900);setInterval(()=>{if(typeof mode!=='undefined'&&mode==='menu')ccMenuBtn()},3000);
+
+/* =================== CARD CLASH ONLINE (lockstep over the Cloudflare server) =================== */
+const CC_WS_DEFAULT='wss://beat-yesterday-cards.beat-yesterday-cards-server.workers.dev';
+function ccWsUrl(){try{const v=localStorage.getItem('ccWs');if(v)return v}catch(e){}return CC_WS_DEFAULT}
+function ccMul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function ccRnd(){return CC&&CC.rng?CC.rng():Math.random()}
+/* deterministic replacements for the few random bits inside the rules */
+ccAfterKill=async function(s,a,t){if(!ccOnField(a))return;if(a.id==='vampire')await ccHeal(s,Math.floor(t.atk/2));if(a.id==='imp')await ccDamage(1-s,400,'#ff3b1f');
+  if(a.id==='vex'){const op=CC.p[1-s];if(op.hand.length){const k=Math.floor(ccRnd()*op.hand.length);op.gy.push(op.hand.splice(k,1)[0]);ccRender();ccBanner(LL('الخصم رمى كارت','The rival discarded'))}}};
+/* ---------- lobby screens ---------- */
+let CCL=null;
+function ccOnlineMenu(){const d=document.getElementById('cc');if(!d)return;ccLobbyClose();
+  d.innerHTML=`<div class="cch"><b>🌐 ${LL('معركة الكروت أونلاين','Card Clash Online')}</b><button class="ico ccx">✕</button></div><div class="ccmenu"><button class="go ccfind">⚔️ ${LL('دوّر على خصم','Find an opponent')}</button><button class="go alt cchost">👥 ${LL('اعمل أوضة لصاحبك','Create a room for a friend')}</button><div class="ccjoin"><input id="ccCode" maxlength="5" placeholder="${LL('كود الأوضة','Room code')}" autocomplete="off"><button class="go alt ccjoinb">${LL('ادخل','Join')}</button></div><small>${LL('رانك الكروت: ','Card rank: ')}${ccRankTxt()}</small><small class="ccnet"></small></div>`;
+  d.querySelector('.ccx').onclick=()=>{ccLobbyClose();ccOpen()};d.querySelector('.ccfind').onclick=()=>ccLobby('find');d.querySelector('.cchost').onclick=()=>ccLobby('host');d.querySelector('.ccjoinb').onclick=()=>{const c=(document.getElementById('ccCode').value||'').trim().toUpperCase();if(c.length===5)ccLobby('join',c)}}
+function ccRankTxt(){try{const r=rankOf(S.ccRp||0);return tr(r.full)+' · '+(S.ccRp||0)}catch(e){return ''+(S.ccRp||0)}}
+function ccLobbyClose(){if(CCL){try{CCL.ws.close()}catch(e){}clearInterval(CCL.iv);CCL=null}}
+function ccLobby(kind,code){const d=document.getElementById('cc');ccLobbyClose();let ws;try{ws=new WebSocket(ccWsUrl()+'/lobby')}catch(e){ccNetErr();return}
+  CCL={ws,t:0,iv:null};const t0=Date.now();
+  d.innerHTML=`<div class="ccwait"><b class="ccwt">${kind==='host'?LL('بنجهز الأوضة…','Creating the room…'):kind==='join'?LL('بندخل الأوضة…','Joining…'):LL('بندوّر على خصم…','Looking for an opponent…')}</b><div class="ccspin">🃏</div><span class="ccwc"></span><span class="ccwtime">0:00</span><button class="go alt ccwx">${LL('إلغاء','Cancel')}</button></div>`;
+  d.querySelector('.ccwx').onclick=()=>{try{ws.send(JSON.stringify({t:'cancel'}))}catch(e){}ccLobbyClose();ccOnlineMenu()};
+  CCL.iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),el=d.querySelector('.ccwtime');if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500);
+  ws.onopen=()=>{ws.send(JSON.stringify({t:kind,code,name:myName(),rp:S.ccRp||0}))};
+  ws.onerror=()=>{if(CCL&&CCL.ws===ws){ccLobbyClose();ccNetErr()}};
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+    if(m.t==='code'){const c=d.querySelector('.ccwc');if(c)c.innerHTML=`${LL('ابعت الكود ده لصاحبك:','Send this code to your friend:')}<b class="cccodebig">${m.code}</b>`;const w=d.querySelector('.ccwt');if(w)w.textContent=LL('مستني صاحبك…','Waiting for your friend…')}
+    else if(m.t==='nocode'){ccLobbyClose();ccOnlineMenu();ccBanner(LL('الكود غلط','Wrong code'))}
+    else if(m.t==='match'){ccLobbyClose();try{sfx('ready')}catch(x){}ccRoom(m)}}}
+function ccNetErr(){const d=document.getElementById('cc');if(!d)return;d.innerHTML=`<div class="ccwait"><b>${LL('مش قادرين نوصل للسيرفر','Could not reach the server')}</b><small>${LL('اتأكد من النت وجرب تاني','Check your connection and try again')}</small><button class="go ccwx">${LL('رجوع','Back')}</button></div>`;d.querySelector('.ccwx').onclick=ccOnlineMenu}
+/* ---------- room / duel ---------- */
+function ccRoom(m){const d=document.getElementById('cc');d.innerHTML=`<div class="ccwait"><b class="ccwt">${LL('لقينا خصم!','Opponent found!')}</b><div class="ccvs"><span>${myName()}</span><i>VS</i><span>${(m.opp&&m.opp.name)||'?'}</span></div><small>${LL('بنجهز الماتش…','Preparing the duel…')}</small></div>`;
+  let ws;try{ws=new WebSocket(`${ccWsUrl()}/room/${m.room}?seat=${m.seat}&seed=${m.seed}`)}catch(e){ccNetErr();return}
+  const net={ws,seat:m.seat,n:0,q:[],busy:false,waiter:null,pendResp:[],room:m.room,last:Date.now()};
+  ws.onopen=()=>ws.send(JSON.stringify({t:'hello',name:myName(),rp:S.ccRp||0,deck:ccMyDeck()}));
+  ws.onerror=()=>{if(!CC||!CC.online)ccNetErr()};
+  ws.onclose=()=>{if(CC&&CC.online&&CC.net===net&&!CC.over){ccBanner(LL('النت فصل','Connection lost'));setTimeout(()=>{if(CC&&CC.net===net&&!CC.over)ccWin(1,LL('النت فصل','Connection lost'))},4000)}};
+  ws.onmessage=e=>{let x;try{x=JSON.parse(e.data)}catch(y){return}net.last=Date.now();
+    if(x.t==='start')ccStartOnline(net,x);
+    else if(x.t==='act'){net.n=Math.max(net.n,x.n+1);if(x.a&&x.a.k==='resp'){if(net.waiter){const w=net.waiter;net.waiter=null;w(x.a.uid)}else net.pendResp.push(x.a.uid)}else{net.q.push(x.a);ccNetPump()}}
+    else if(x.t==='left'){if(CC&&CC.net===net&&!CC.over){ccBanner(LL('الخصم خرج','Opponent left'));setTimeout(()=>{if(CC&&!CC.over)ccWin(0,LL('الخصم خرج من الماتش','The opponent left'))},1200)}}
+    else if(x.t==='resync'){net.n=x.log.length}}}
+function ccNetSend(a){const N=CC&&CC.net;if(!N)return;try{N.ws.send(JSON.stringify({t:'act',n:N.n,a}));N.n++}catch(e){}}
+function ccStartOnline(net,x){const my=net.seat,op=1-my;const mk=(seat,name)=>{const r=ccMul((x.seed+seat*7919)|0);const ids=x.decks[seat].slice();for(let i=ids.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+    const deck=ids.map((id,i)=>{const c=ccMk(id);c.uid=(seat+1)*1000+i;return c});return {name,ai:false,remote:seat!==my,lp:8000,deck,hand:[],mz:[null,null,null,null,null],sz:[null,null,null,null,null],gy:[],ns:false}};
+  const me=mk(my,x.names[my]),opp=mk(op,x.names[op]);CC={p:[me,opp],turn:x.first===my?0:1,tn:0,phase:'draw',busy:true,sel:null,pick:null,over:false,online:true,net,rng:ccMul((x.seed^0x5bd1e995)|0)};
+  for(let i=0;i<5;i++){ccDraw(0,true);ccDraw(1,true)}const d=document.getElementById('cc');d.innerHTML=`<div id="ccb"></div><canvas id="ccFx"></canvas><div id="ccPv"></div>`;ccFxInit();ccRender();
+  ccBanner(CC.turn===0?LL('إنت تبدأ!','You go first!'):x.names[op]+LL(' بيبدأ',' goes first'));CC.turnT=Date.now();setTimeout(ccBeginTurn,900);ccTurnTimer()}
+/* ---------- applying the rival's moves ---------- */
+async function ccNetPump(){const N=CC&&CC.net;if(!N||N.busy)return;N.busy=true;try{while(N.q.length&&CC&&!CC.over){const a=N.q.shift();await ccNetApply(a);await ccSleep(60)}}catch(e){console.error('net',e)}N.busy=false}
+function ccNetCard(uid){if(!uid)return null;const f=ccFind(uid);if(f)return f.c;for(const s of[0,1])for(const c of CC.p[s].gy)if(c.uid===uid)return c;return null}
+async function ccNetApply(a){let tries=0;while(CC&&!CC.over&&(CC.turn!==1&&a.k!=='quit')&&tries++<100)await ccSleep(100);if(!CC||CC.over)return;
+  CC._rp=true;try{const c=ccNetCard(a.uid),t=ccNetCard(a.t);
+    if(a.k==='sum'&&c)await ccNormal(1,c,a.how);else if(a.k==='set'&&c)await ccSetST(1,c);else if(a.k==='spell'&&c)await ccSpell(1,c,t);else if(a.k==='flip'&&c)await ccFlip(1,c);
+    else if(a.k==='atk'&&c)await ccAttack(1,c,t);else if(a.k==='phase'){CC.phase=a.ph;ccRender()}else if(a.k==='pos'&&c){c.pos=c.pos==='atk'?'def':'atk';c.chg=true;ccRender()}
+    else if(a.k==='end')await ccEndTurn();else if(a.k==='quit'){CC._rp=false;ccWin(0,LL('الخصم انسحب','The opponent surrendered'));return}}finally{if(CC)CC._rp=false}}
+/* ---------- sending our moves ---------- */
+const ccSendIf=(s)=>CC&&CC.online&&s===0&&!CC._rp&&!CC.over;
+ccNormal=(F0=>async function(s,c,how){if(ccSendIf(s)&&!CC.p[0].ns&&ccSummonable(0,c))ccNetSend({k:'sum',uid:c.uid,how});return F0.apply(this,arguments)})(ccNormal);
+ccSetST=(F0=>async function(s,c){if(ccSendIf(s)&&ccFree(0,'sz')>=0)ccNetSend({k:'set',uid:c.uid});return F0.apply(this,arguments)})(ccSetST);
+ccSpell=(F0=>async function(s,c,tgt){if(ccSendIf(s))ccNetSend({k:'spell',uid:c.uid,t:tgt?tgt.uid:0});return F0.apply(this,arguments)})(ccSpell);
+ccFlip=(F0=>async function(s,c){if(ccSendIf(s))ccNetSend({k:'flip',uid:c.uid});return F0.apply(this,arguments)})(ccFlip);
+ccAttack=(F0=>async function(s,a,t){if(ccSendIf(s)&&ccCanAttack(0,a))ccNetSend({k:'atk',uid:a.uid,t:t?t.uid:0});return F0.apply(this,arguments)})(ccAttack);
+ccEndTurn=(F0=>async function(){if(CC&&CC.online&&CC.turn===0&&!CC._rp&&!CC.over)ccNetSend({k:'end'});const r=await F0.apply(this,arguments);if(CC&&CC.online)CC.turnT=Date.now();return r})(ccEndTurn);
+function ccNetPhase(ph){CC.phase=ph;if(CC.online&&!CC._rp)ccNetSend({k:'phase',ph})}
+function ccNetPos(c){c.pos=c.pos==='atk'?'def':'atk';c.chg=true;if(CC.online&&!CC._rp)ccNetSend({k:'pos',uid:c.uid})}
+/* trap questions: the defender decides on their own phone */
+async function ccAskSide(d,title,opts){if(!CC||!CC.online)return ccAsk(title,opts);
+  if(d===0){const r=await ccAskTimed(title,opts);ccNetSend({k:'resp',uid:r?r.uid:0});return r}
+  const N=CC.net;ccHint(LL('مستني الخصم يقرر…','Waiting for the rival to decide…'));let uid;if(N.pendResp.length)uid=N.pendResp.shift();else uid=await new Promise(res=>{N.waiter=res;setTimeout(()=>{if(N.waiter===res){N.waiter=null;res(0)}},25000)});
+  return opts.find(o=>o.uid===uid)||null}
+function ccAskTimed(title,opts){return new Promise(res=>{let done=false;const p=ccAsk(title,opts);p.then(r=>{if(!done){done=true;res(r)}});setTimeout(()=>{if(!done){done=true;document.querySelector('#cc .ccask')?.remove();res(null)}},20000)})}
+/* turn timer (75 s) */
+function ccTurnTimer(){clearInterval(ccTurnTimer.iv);ccTurnTimer.iv=setInterval(()=>{if(!CC||!CC.online||CC.over){clearInterval(ccTurnTimer.iv);return}const left=75-Math.floor((Date.now()-(CC.turnT||Date.now()))/1000);
+  const el=document.getElementById('ccTimer');if(el)el.textContent=left>0?left+'s':'';if(CC.turn===0&&left<=0&&!CC.busy&&!CC.pick){CC.turnT=Date.now();ccEndTurn()}},500)}
+ccBeginTurn=(F0=>async function(){if(CC&&CC.online)CC.turnT=Date.now();return F0.apply(this,arguments)})(ccBeginTurn);
+ccRender=(F0=>function(){F0.apply(this,arguments);try{if(CC&&CC.online){const m=document.querySelector('#ccb .ccmid');if(m&&!m.querySelector('#ccTimer'))m.insertAdjacentHTML('afterbegin','<span id="ccTimer" class="cctimer"></span>');const top=document.querySelector('#ccb .cctop .cclp.ai b');if(top&&!top.dataset.on){top.dataset.on=1;top.insertAdjacentHTML('afterbegin','🌐 ')}}}catch(e){}})(ccRender);
+/* results for online duels: rank points, more coins, close the room */
+ccWin=(F0=>function(w,why){if(!CC||CC.over)return;const online=CC.online,net=CC.net;if(!online)return F0.apply(this,arguments);
+  const r=F0.apply(this,arguments);try{const win=w===0;S.coins=(S.coins||0)+(win?50:0);S.ccRp=Math.max(0,(S.ccRp||0)+(win?25:-15));save();try{net.ws.send(JSON.stringify({t:'over'}))}catch(e){}setTimeout(()=>{try{net.ws.close()}catch(e){}},1500);
+    const res=document.querySelector('#cc .ccres');if(res){const sp=res.querySelector('span');sp&&sp.insertAdjacentHTML('afterend',`<small class="ccrk">${LL('رانك الكروت: ','Card rank: ')}${win?'+25':'-15'} · ${ccRankTxt()}</small>`);const ag=res.querySelector('.ccag');if(ag){ag.textContent=LL('ماتش أونلاين تاني','Another online duel');ag.onclick=()=>{res.remove();ccOnlineMenu();setTimeout(()=>ccLobby('find'),200)}}}}catch(e){}return r})(ccWin);
+/* menu entry */
+ccOpen=(F0=>function(){const r=F0.apply(this,arguments);try{const m=document.querySelector('#cc .ccmenu');if(m&&!m.querySelector('.cconl')){m.querySelector('.ccplay').insertAdjacentHTML('afterend',`<button class="go cconl">🌐 ${LL('العب أونلاين','Play online')}</button>`);m.querySelector('.cconl').onclick=ccOnlineMenu}}catch(e){}return r})(ccOpen);
+ccClose=(F0=>function(){try{const net=CC&&CC.net;if(CC&&CC.online&&!CC.over)ccNetSend({k:'quit'});if(net)setTimeout(()=>{try{net.ws.close()}catch(e){}},300)}catch(e){}ccLobbyClose();return F0.apply(this,arguments)})(ccClose);
+ccBeginTurn=(F0=>async function(){const r=await F0.apply(this,arguments);try{if(CC&&CC.online&&CC.turn===1&&!CC.over)ccHint(LL('دور الخصم… استنى حركته','Rival’s turn… wait for their move'))}catch(e){}return r})(ccBeginTurn);
 
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
