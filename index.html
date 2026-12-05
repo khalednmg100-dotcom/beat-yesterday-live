@@ -810,6 +810,15 @@ body.ccon>*:not(#cc):not(script):not(style){visibility:hidden!important}body.cco
 .lbcount{text-align:center;font-size:11px;opacity:.75;margin:2px 0 4px}.ccrki{width:18px;height:18px;vertical-align:middle;margin-inline-end:3px}.ccvs .ccrki{width:28px;height:28px}.ccq2{font-size:12px;opacity:.85}
 .ccc.km.kboss{box-shadow:0 0 0 2px #ff4a3a,0 0 14px #ff4a3a88;background:linear-gradient(160deg,#3a0d0d,#1a0606)}.ccc.km.kboss .ccn{color:#ffd2c8}
 .ccbossb{position:absolute;top:2px;inset-inline-start:2px;font-size:13px;text-decoration:none;filter:drop-shadow(0 0 3px #000);z-index:3}
+.ccres,.ccpk{overflow-y:auto;justify-content:safe center;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.ccres>*{flex:0 0 auto;animation:ccrIn .5s cubic-bezier(.2,1.5,.4,1) both}.ccres>*:nth-child(2){animation-delay:.12s}.ccres>*:nth-child(3){animation-delay:.24s}.ccres>*:nth-child(4){animation-delay:.36s}.ccres>*:nth-child(5){animation-delay:.48s}.ccres>*:nth-child(6){animation-delay:.6s}
+.ccres>b{animation:ccrTitle .7s cubic-bezier(.2,1.6,.4,1) both;text-shadow:0 0 18px #ffd23e88}.ccgot .ccc{animation:ccrFlip .8s .3s cubic-bezier(.2,1.3,.4,1) both;box-shadow:0 0 22px var(--rc,#fff)}
+@keyframes ccrIn{from{opacity:0;transform:translateY(18px) scale(.9)}}
+@keyframes ccrTitle{0%{opacity:0;transform:scale(2.2)}60%{opacity:1;transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes ccrFlip{0%{opacity:0;transform:perspective(500px) rotateY(180deg) scale(.6)}100%{opacity:1;transform:none}}
+@media (max-height:430px){.ccres{gap:5px}.ccres>b{font-size:28px}.ccres>span{font-size:16px}.ccgot .ccc{width:78px;height:112px}.ccgot .ccc .cct{display:none}.ccres .go{padding:8px 16px;font-size:14px}.ccmenu{gap:6px}.ccrules{font-size:10px;line-height:1.35}}
+@media (max-height:300px){.ccgot{display:none}}
+#rq .rqn{display:block;font-size:12px;opacity:.85;margin-top:2px}#rq .rqb{display:block;font-size:11px;opacity:.6;margin-top:2px}
 #pAll{background:linear-gradient(#7dffa8,#2fbf6a);color:#05210f}
 .side .bar{height:13px;border-radius:7px;background:#00000066;border:1.5px solid #ffffff2e}
 .side .bar i{width:100%;transform-origin:left;will-change:transform} .side.en .bar i{transform-origin:right}
@@ -3579,6 +3588,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:148,ar:['رانكد 1v1 و3 ضد 3 بقوا أونلاين حقيقي: بتلعب ضد لاعب بيتحكم في بطله بنفسه في نفس اللحظة','لو مالقيناش لاعب في 3 دقايق بتلعب ضد بوت زي الأول','شاشة الدور بتوريك كام لاعب أونلاين وكام بيدوّر على نفس الطور','شاشة نهاية ماتش الكروت بقت مظبوطة على الشاشات الصغيرة وزراير الرجوع مبقتش بتطلع برة الشاشة، ومعاها أنيميشن أحلى','اختيار الأبطال مبقاش بيقف لو أبطالك قليلين'],en:['Ranked 1v1 and 3v3 are now real online: your rival controls their own hero live','If no player is found in 3 minutes you play a bot like before','The queue shows how many players are online and searching the same mode','The Card Clash result screen fits small screens, the buttons no longer go off screen, with smoother animation','Hero pick no longer gets stuck when you own few heroes']},
  {v:147,ar:['كروت البوصات بقت بصور البوصات الحقيقية من اللعبة'],en:['Boss cards now use the real boss pictures from the game']},
  {v:146,ar:['لوحة المتصدرين بقت على سيرفرنا وكل الناس شايفاها من غير تسجيل دخول: رانكد 1v1 و3 ضد 3 والحلبة و5 ضد 5 والكروت وأعلى ضرر وضرر البوص','رانك الكروت ظاهر جنب اسمك واسم خصمك في الأونلاين، وفي زرار لترتيب الكروت','شاشة البحث بتوريك كام لاعب أونلاين وكام بيدوّر على ماتش','لعبة الكروت: 14 كارت بوص من اللعبة (العملاق القرمزي وملكة الهاوية والبارون وملكة الصقيع...) وكل واحد ليه تأثير مختلف'],en:['The leaderboard now runs on our own server and everyone sees it without signing in: Ranked 1v1, 3v3, Arena, 5v5, Cards, Top damage and Boss damage','Card rank shows next to your name and your rival\'s online, plus a Card leaderboard button','The search screen shows how many players are online and searching','Card Clash: 14 boss cards from the game (Crimson Titan, Abyss Queen, Baron, Frost Queen...), each one with its own effect']},
  {v:145,ar:['معركة الكروت بقت أونلاين! دوّر على خصم حقيقي أو اعمل أوضة وابعت الكود لصاحبك','لما الخصم يهجم إنت اللي بتقرر تشغّل فخ ولا لأ','عداد للدور، ورانك للكروت، وكوينز زيادة للفوز أونلاين'],en:['Card Clash is online! Find a real opponent or create a room and send the code to a friend','When the rival attacks, you decide whether to spring a trap','Turn timer, card rank and bonus coins for online wins']},
@@ -4482,7 +4492,7 @@ function champSelect(cfg){document.getElementById('cs')?.remove();const n=cfg.te
   const botPickOne=()=>{const opts=CHAR_IDS.filter(id=>!taken().includes(id));const id=opts[Math.floor(Math.random()*opts.length)];if(id){st.foe.push(id);sfx('click')}};
   const setPhase=(ph,t)=>{st.phase=ph;st.t=t;st.sel=null;draw()};
   const lock=()=>{if(st.phase==='ban'){st.bans[0]=st.sel||null;if(st.sel){sfx('boom');voPlay(st.sel+'_ban')}if(!st.bans[1]){const o=CHAR_IDS.filter(x=>x!==st.bans[0]&&(pool.length>n+3||!pool.includes(x)));st.bans[1]=o[Math.floor(Math.random()*o.length)]}setPhase('pick',25);return}
-    if(st.phase==='pick'){let id=st.sel;const left=pool.filter(x=>!taken().includes(x));if(!id||taken().includes(id))id=left[Math.floor(Math.random()*left.length)];if(!id)return;
+    if(st.phase==='pick'){let id=st.sel;const left=pool.filter(x=>!taken().includes(x));if(!id||taken().includes(id))id=left[Math.floor(Math.random()*left.length)];if(!id){const l2=CHAR_IDS.filter(x=>!taken().includes(x));id=l2[Math.floor(Math.random()*l2.length)]}if(!id||st.mine.length>=n)return;
       st.mine.push(id);voPlay(id);sfx('morph');d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),350);st.sel=null;
       clearTimeout(botT);botT=setTimeout(()=>{if(st.done)return;if(st.foe.length<st.mine.length)botPickOne();if(st.mine.length>=n&&st.foe.length>=n)end(true);else{st.t=25;draw()}},900+Math.random()*700);draw()}};
   const tick=()=>{st.t--;if(st.t<=0){if(st.phase==='accept')return end(false);if(st.phase==='ban'||st.phase==='pick')lock()}const te=d.querySelector('.cs-t');if(te)te.textContent=Math.max(0,st.t)};
@@ -7233,6 +7243,96 @@ ccAfterKill=(F0=>async function(s,a,t){await F0.apply(this,arguments);try{if(a&&
 ccAttack=(F0=>async function(s,a,t){const prevA=CC&&CC._atkr;if(CC)CC._atkr=a;try{return await F0.apply(this,arguments)}finally{try{if(CC){CC._atkr=prevA;if(t&&t.id==='firegolem'&&a&&ccOnField(a)&&ccOnField(t)){a.atk=Math.max(0,a.atk-500);ccPop(a.uid,'🔥 -500 ⚔','#ff7a3a');ccRender()}}}catch(e){}}})(ccAttack);
 ccDamage=(F0=>async function(s,n,col){const a=CC&&CC._atkr;await F0.apply(this,arguments);try{if(a&&a.id==='count'&&n>0&&CC&&!CC.over&&ccOnField(a)){const sa=ccSide(a);if(sa>=0&&sa!==s)await ccHeal(sa,n)}}catch(e){}})(ccDamage);
 ccBeginTurn=(F0=>async function(){try{if(CC&&!CC.over&&CC.tn>0){const n=CC.p[CC.turn].mz.filter(x=>x&&!x.down&&x.id==='gdrake').length;if(n){for(const m of CC.p[CC.turn].mz)if(m&&m.id==='gdrake'&&!m.down)ccPop(m.uid,'+300 ❤','#7dffa8');await ccHeal(CC.turn,300*n)}}}catch(e){}return F0.apply(this,arguments)})(ccBeginTurn);
+
+/* =================== ONLINE 1v1 (real-time) =================== */
+/* Each phone owns its own fighter: it decides every hit it takes (block/dodge are exact on the victim's screen),
+   and streams its fighter state ~15x a second. The rival's fighter on your screen replays that state. */
+let NF=null;
+function nfSend(o){try{if(NF&&NF.ws&&NF.ws.readyState===1)NF.ws.send(JSON.stringify(o))}catch(e){}}
+function nfRt(d){nfSend({t:'rt',d})}
+function nfClose(){try{if(NF){clearInterval(NF.iv);clearInterval(NF.qi);clearInterval(NF.si);NF.ws&&NF.ws.close();NF.lws&&NF.lws.close()}}catch(e){}NF=null}
+/* ---------- queue (real players first, a bot after 3 minutes) ---------- */
+const NF_BOT_AFTER=180;
+function nfQueue(mode,onMatch,onBot){nfClose();document.getElementById('rq')?.remove();const r=rankOf(S.rp),d=document.createElement('div');d.id='rq';
+  d.innerHTML=`<div class="rqc"><img class="rqr" src="${rankPic(r)}" alt=""><b class="rqt">${LL('بندوّر على لاعب أونلاين','Finding an online player')}</b><span class="rqk">${tr(r.full)}</span><div class="rqtime">0:00</div><small class="rqn">${LL('بنوصل للسيرفر...','Connecting...')}</small><small class="rqb">${LL('لو مالقيناش لاعب في 3 دقايق هتلعب ضد بوت','No player in 3 minutes = you play a bot')}</small><div class="rqd"><i></i><i></i><i></i></div><button class="rqx">${LL('إلغاء','Cancel')}</button></div>`;
+  document.body.appendChild(d);const N=NF={mode,t:0};let done=false;
+  const fin=(fn)=>{if(done)return;done=true;clearInterval(N.qi);try{N.lws&&N.lws.close()}catch(e){}N.lws=null;fn&&fn()};
+  N.qi=setInterval(()=>{N.t++;const q=d.querySelector('.rqtime');if(q)q.textContent=Math.floor(N.t/60)+':'+String(N.t%60).padStart(2,'0');
+    if(N.t>=NF_BOT_AFTER)fin(()=>{d.querySelector('.rqt').textContent=LL('لقينا خصم!','Match found!');d.classList.add('found');d.querySelector('.rqx').hidden=true;sfx('morph');setTimeout(()=>{d.remove();NF=null;onBot()},1000)})},1000);
+  d.querySelector('.rqx').onclick=()=>{sfx('click');fin(()=>{d.remove();NF=null})};
+  try{const ws=N.lws=new WebSocket(ccWsUrl()+'/lobby');
+    ws.onopen=()=>ws.send(JSON.stringify({t:'find',mode,name:myName(),rp:mode==='f3'?(S.tagRp||0):(S.rp||0)}));
+    ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+      if(m.t==='q'){const n=d.querySelector('.rqn');if(n)n.textContent=`👥 ${m.online} ${LL('أونلاين','online')} · 🔎 ${m.searching} ${LL('بيدوّروا على نفس الطور','searching this mode')}`}
+      else if(m.t==='match')fin(()=>{d.querySelector('.rqt').textContent=LL('لقينا لاعب حقيقي!','Real player found!');d.classList.add('found');d.querySelector('.rqx').hidden=true;sfx('morph');try{buzz(40)}catch(x){}setTimeout(()=>{d.remove();onMatch(m)},900)})};
+    ws.onerror=()=>{const n=d.querySelector('.rqn');if(n)n.textContent=LL('مفيش اتصال بالسيرفر — هتلعب ضد بوت بعد الوقت','No server connection — a bot will join after the timer')}}catch(e){}}
+/* ---------- room: exchange heroes, then start together ---------- */
+function nfMyData(){return {char:S.char,comp:S.comp||null,perk:perksOf(S.char||'fighter'),rp:S.rp||0,tagRp:S.tagRp||0,name:myName(),bn:(()=>{try{return myBn()}catch(e){return null}})(),team:(typeof TAG!=='undefined'&&TAG&&TAG.team)||null}}
+function nfHello(data){nfSend({t:'hello',mode:'f',name:myName(),rp:S.rp||0,data:Object.assign(nfMyData(),data||{})});if(NF)NF.hello=1}
+function nfRoom(m,mode,onStart,defer){const N=NF={mode,seat:m.seat,room:m.room,last:Date.now(),started:false,rdy:[false,false],t:0};
+  const ws=N.ws=new WebSocket(`${ccWsUrl()}/room/${m.room}?seat=${m.seat}&seed=${m.seed}`);
+  ws.onopen=()=>{if(!defer)nfHello()};
+  ws.onmessage=e=>{let x;try{x=JSON.parse(e.data)}catch(er){return}N.last=Date.now();
+    if(x.t==='start'&&!N.started){N.started=true;const o=(x.datas||[])[1-N.seat]||{};onStart(o,x)}
+    else if(x.t==='rt')nfOnRt(x.d||{});
+    else if(x.t==='left')nfLeft()};
+  ws.onclose=()=>{if(NF===N&&N.started&&R&&R.net&&R.phase!=='over')setTimeout(()=>{if(NF===N&&R&&R.phase!=='over')nfLeft()},4000)};
+  N.iv=setInterval(()=>{if(NF!==N)return;if(N.started&&R&&R.net&&R.phase!=='over'&&Date.now()-N.last>10000)nfLeft();nfSend({t:'ping'})},2000);
+  setTimeout(()=>{if(NF===N&&!N.started){if(document.getElementById('cs'))return;toast(LL('الخصم ماردّش — جرّب تاني','The rival did not answer — try again'));nfClose()}},defer?150000:20000)}
+function nfLeft(){if(!R||!R.net||R.phase==='over'){if(NF&&!NF.started){toast(LL('الخصم خرج','The rival left'));nfClose()}return}
+  const E=R.E;if(E&&!E._dead){E._dead=1;E.hp=0;R.fx.push({k:'name',txt:LL('الخصم خرج من الماتش!','Your rival left the match!'),col:'#ffd23e',t:0,d:1.8})}}
+/* ---------- fight sync ---------- */
+function nfSig(P){return P.st+'|'+P.kind+'|'+(P.sk||'')}
+function nfSnap(){if(!R||!R.net||!R.P)return;const P=R.P;
+  if(P.st==='wind'&&(NF._ps!=='wind'||NF._pk!==P.kind||P.t>NF._pt+.01))P._ws=(P._ws||0)+1;NF._ps=P.st;NF._pk=P.kind;NF._pt=P.t;
+  nfRt({k:'s',st:P.st,kd:P.kind,sk:P.sk||null,t:+(P.t||0).toFixed(3),w:+(P.w||0).toFixed(3),ws:P._ws||0,hp:Math.round(P.hp),mx:Math.round(P.max),dm:+(P.dmg||0).toFixed(2),en:Math.round(R.energy||0),ch:R.tagN||0})}
+function nfCheck(){if(!R||!R.net||!R.P||!NF)return;const s=nfSig(R.P)+(R.P.st==='wind'?'|'+(R.P.t>(NF._pt||0)+.01?1:0):'');if(s!==NF._sig||R.P.hp<=0&&!NF._deadSent){NF._sig=s;if(R.P.hp<=0)NF._deadSent=1;nfSnap()}}
+function nfOnRt(d){if(d.k==='rdy'){if(NF){NF.rdy[1]=true;nfGo()}return}
+  if(!R||!R.net||!R.E)return;const E=R.E;
+  if(d.k==='c'){if(d.u){E.cpE=100;compUlt(E)}else{E.cpCd=0;compSkill(E)}return}
+  if(d.k==='bye'){nfLeft();return}
+  if(d.k!=='s'||E._dead)return;if(E._minCh!=null&&(d.ch||0)<E._minCh)return;
+  if(d.mx>0)E.max=d.mx;if(d.dm>0)E.dmg=d.dm;E.energy=d.en||0;
+  if(d.hp<=0){E._dead=1;if(NF)NF.deadCh=d.ch||0;E.hp=0;return}
+  const now=performance.now();if(d.hp<E.hp){E.hp=d.hp;E._up=0}else if(d.hp>E.hp){if(!E._up)E._up=now;if(now-E._up>600){E.hp=d.hp;E._up=0}}else E._up=0;
+  if(d.st==='wind'&&d.ws!==E._ws){E._ws=d.ws;E.st='wind';E.kind=d.kd;E.sk=d.sk;E.w=d.w||d.t;E.t=Math.max(.04,d.t-.03);E.open=false;E.react=0;
+    if(d.kd==='special'){E.energy=0;if(!R.ult)ultStart(E)}else if(d.kd==='heavy')sfx('warn');else if(d.kd==='skill'){try{sfx(castSnd(E.char,d.sk))}catch(x){}}else sfx('swing');return}
+  if(E.st==='wind')return;
+  if(d.st==='block'){if(E.st!=='block'){E.st='block';E.blockT=0}E.t=9;return}
+  if(d.st==='dodge'){if(E.st!=='dodge'){E.st='dodge';E.t=Math.max(.1,d.t);E.dodgeCd=1;try{dodgeStart(E)}catch(x){}sfx('dodge')}return}
+  if(d.st==='stun'){E.st='stun';E.t=Math.max(.05,d.t);return}
+  if(d.st==='idle'&&(E.st==='block'||E.st==='stun'||E.st==='dodge'))E.st='idle'}
+function nfEStep(E,P,dt){if(E.st==='idle'||E.st==='block'||E._dead)return;E.t-=dt;if(E.t>0)return;
+  if(E.st==='wind'){E.open=false;if(E.kind==='skill'){castSkill(E);E.st='recover';E.t=.35;return}const res=resolve(E,P);if(res!=='parry'){E.st='recover';E.t=.3}}
+  else E.st='idle'}
+function nfGo(){if(!NF||!R||!R.net||NF.go)return;if(NF.rdy[0]&&NF.rdy[1]){NF.go=true;setTimeout(()=>{if(R&&R.net){R.netWait=false;R.fx.push({k:'name',txt:LL('ابدأ!','FIGHT!'),col:'#ffd23e',t:0,d:1});sfx('morph')}},350)}}
+aiPvp=(F0=>function(E,P,dt){if(E&&E.net)return nfEStep(E,P,dt);return F0.apply(this,arguments)})(aiPvp);
+step=(F0=>function(dt){if(R&&R.net){if(R.netWait){if(NF&&!NF.rdy[1]&&(NF.t=(NF.t||0)+dt)>12){NF.rdy[1]=true;nfGo()}return}F0.apply(this,arguments);nfCheck();return}return F0.apply(this,arguments)})(step);
+act=(F0=>function(a){const r=F0.apply(this,arguments);if(R&&R.net)nfCheck();return r})(act);
+compSkill=(F0=>function(f){const r=F0.apply(this,arguments);if(r&&R&&R.net&&f===R.P)nfRt({k:'c',u:0});return r})(compSkill);
+compUlt=(F0=>function(f){const r=F0.apply(this,arguments);if(r&&R&&R.net&&f===R.P)nfRt({k:'c',u:1});return r})(compUlt);
+/* your hits on the rival only show on your screen; the rival's phone decides the real damage */
+function nfSetupE(E){if(!E)return;E.net=1;E.pvp=1;E._dead=0;E._ws=undefined;E._minCh=NF&&NF.deadCh!=null?NF.deadCh+1:0;nfGuardE(E)}
+function nfGuardE(E){let h=E.hp;Object.defineProperty(E,'hp',{configurable:true,get(){return h},set(v){if(!E._dead&&R&&R.net&&v<1&&h>0)v=Math.min(h,1);h=v}})}
+function nfBegin(){R.net=1;R.netWait=true;nfSetupE(R.E);
+    NF.rdy[0]=true;nfRt({k:'rdy'});nfGo();clearInterval(NF.si);NF.si=setInterval(()=>{if(!R||!R.net){clearInterval(NF&&NF.si);return}nfSnap();if(R.phase==='over'){clearInterval(NF.si)}},66)}
+startRun=(F0=>function(mode){const r=F0.apply(this,arguments);try{if(mode==='pvp'&&OPP&&OPP.net&&NF&&NF.started&&R&&R.E){R.E.name=OPP.name;nfBegin()}}catch(e){console.warn(e)}return r})(startRun);
+/* ---------- 3v3 online ---------- */
+tagStart=(F0=>function(team,foes){const r=F0.apply(this,arguments);try{if(NF&&NF.started&&NF.mode==='f3'&&R&&R.E)nfBegin()}catch(e){console.warn(e)}return r})(tagStart);
+tagNextE=(F0=>function(){const r=F0.apply(this,arguments);try{if(R&&R.net)nfSetupE(R.E)}catch(e){}return r})(tagNextE);
+tagNextP=(F0=>function(){const r=F0.apply(this,arguments);try{if(R&&R.net&&NF){NF._deadSent=0;NF._sig='';NF._ps='';nfSnap()}}catch(e){}return r})(tagNextP);
+tagFinish=(F0=>function(win){const net=R&&R.net;const r=F0.apply(this,arguments);if(net){try{nfSnap();nfSend({t:'over'})}catch(e){}setTimeout(()=>{if(R)R.net=0;nfClose()},2500)}return r})(tagFinish);
+tagPick=(F0=>function(){auInit();sfx('click');const rk=rankOf(S.tagRp||0);
+  nfQueue('f3',m=>{nfRoom(m,'f3',(od)=>{const foes=(Array.isArray(od.team)?od.team:[]).filter(id=>CHARS[id]).slice(0,3);while(foes.length<3)foes.push(CHAR_IDS[Math.floor(Math.random()*CHAR_IDS.length)]);
+      const team=NF.team;tagVsShow(team,foes,()=>loadUI(()=>tagStart(team,foes),null))},true);
+    champSelect({team:3,title:LL('3 ضد 3 أونلاين · ','3v3 online · ')+tr(rk.full),onDone:(team)=>{if(!NF)return;NF.team=team.slice(0,3);nfHello({team:NF.team});toast(LL('مستنيين الخصم يختار...','Waiting for the rival to pick...'))},onCancel:()=>{nfRt({k:'bye'});toast(LL('رفضت الماتش','Match declined'));setTimeout(nfClose,300)}})},()=>F0.call(this))})(tagPick);
+
+pvpFinish=(F0=>function(win){const net=R&&R.net;const r=F0.apply(this,arguments);if(net){try{nfSnap();nfSend({t:'over'})}catch(e){}setTimeout(()=>{if(R)R.net=0;nfClose()},2500);try{S.onW=(S.onW||0)+(win?1:0);S.onG=(S.onG||0)+1;save()}catch(e){}}return r})(pvpFinish);
+/* ranked 1v1: online first */
+findMatch=(F0=>function(o){if((o&&o.lv)||TOUR_FIGHT)return F0.apply(this,arguments);auInit();sfx('click');
+  nfQueue('f1',m=>{nfRoom(m,'f1',(od)=>{const base=makeOpp();OPP=Object.assign(base,{name:od.name||m.opp.name||'Player',rp:+od.rp||m.opp.rp||0,char:CHARS[od.char]?od.char:base.char,comp:od.comp&&typeof COMPS!=='undefined'&&COMPS[od.comp]?od.comp:null,perk:od.perk||null,net:1});
+      if(OPP.perk){const p={};for(const k of KEYS)p[k]=Math.max(0,Math.min(PERK_MAX,+OPP.perk[k]||0));OPP.perk=p}
+      vsShow(()=>loadUI(()=>{show('play');startRun('pvp')},()=>music(true)))})},()=>F0.call(this))})(findMatch);
 
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
