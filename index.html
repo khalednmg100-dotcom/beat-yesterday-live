@@ -819,6 +819,9 @@ body.ccon>*:not(#cc):not(script):not(style){visibility:hidden!important}body.cco
 @media (max-height:430px){.ccres{gap:5px}.ccres>b{font-size:28px}.ccres>span{font-size:16px}.ccgot .ccc{width:78px;height:112px}.ccgot .ccc .cct{display:none}.ccres .go{padding:8px 16px;font-size:14px}.ccmenu{gap:6px}.ccrules{font-size:10px;line-height:1.35}}
 @media (max-height:300px){.ccgot{display:none}}
 #rq .rqn{display:block;font-size:12px;opacity:.85;margin-top:2px}#rq .rqb{display:block;font-size:11px;opacity:.6;margin-top:2px}
+.nfdr .cs-grid.nfoff{opacity:.5;filter:saturate(.6)}.nfdr .cs-ph.wait{color:#9fd4e6;animation:nfpulse 1.2s ease-in-out infinite}
+.nfdr .cs-slot.cur{box-shadow:0 0 0 2px #ffd23e,0 0 14px #ffd23e88;animation:nfpulse 1.2s ease-in-out infinite}.nfdr .cs-side.op .cs-slot.on{animation:nfin .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes nfpulse{50%{opacity:.6}}@keyframes nfin{from{transform:scale(.6);opacity:0}}
 #pAll{background:linear-gradient(#7dffa8,#2fbf6a);color:#05210f}
 .side .bar{height:13px;border-radius:7px;background:#00000066;border:1.5px solid #ffffff2e}
 .side .bar i{width:100%;transform-origin:left;will-change:transform} .side.en .bar i{transform-origin:right}
@@ -3588,6 +3591,7 @@ function kitsuUlt(A,D,v){const U=R.ult;if(U)U.dur=1.9;const rage=A.fox>0||(A.tai
 
 /* ---------- patch notes: simple words, newest first ---------- */
 const PATCH_NOTES=[
+ {v:149,ar:['شاشة اختيار الأبطال في الأونلاين بقت مشتركة مع الخصم الحقيقي: كل واحد بيحظر بطل، والاختيار بالدور، وبتشوف اختيار خصمك قدامك في نفس اللحظة','الفريق اللي بتشوفه في الاختيار هو نفسه اللي بتقابله في الماتش'],en:['The online hero pick is now shared with your real rival: each bans a hero, picks go in turns, and you see the rival’s picks live','The team you see in the pick screen is the one you face in the match']},
  {v:148,ar:['رانكد 1v1 و3 ضد 3 بقوا أونلاين حقيقي: بتلعب ضد لاعب بيتحكم في بطله بنفسه في نفس اللحظة','لو مالقيناش لاعب في 3 دقايق بتلعب ضد بوت زي الأول','شاشة الدور بتوريك كام لاعب أونلاين وكام بيدوّر على نفس الطور','شاشة نهاية ماتش الكروت بقت مظبوطة على الشاشات الصغيرة وزراير الرجوع مبقتش بتطلع برة الشاشة، ومعاها أنيميشن أحلى','اختيار الأبطال مبقاش بيقف لو أبطالك قليلين'],en:['Ranked 1v1 and 3v3 are now real online: your rival controls their own hero live','If no player is found in 3 minutes you play a bot like before','The queue shows how many players are online and searching the same mode','The Card Clash result screen fits small screens, the buttons no longer go off screen, with smoother animation','Hero pick no longer gets stuck when you own few heroes']},
  {v:147,ar:['كروت البوصات بقت بصور البوصات الحقيقية من اللعبة'],en:['Boss cards now use the real boss pictures from the game']},
  {v:146,ar:['لوحة المتصدرين بقت على سيرفرنا وكل الناس شايفاها من غير تسجيل دخول: رانكد 1v1 و3 ضد 3 والحلبة و5 ضد 5 والكروت وأعلى ضرر وضرر البوص','رانك الكروت ظاهر جنب اسمك واسم خصمك في الأونلاين، وفي زرار لترتيب الكروت','شاشة البحث بتوريك كام لاعب أونلاين وكام بيدوّر على ماتش','لعبة الكروت: 14 كارت بوص من اللعبة (العملاق القرمزي وملكة الهاوية والبارون وملكة الصقيع...) وكل واحد ليه تأثير مختلف'],en:['The leaderboard now runs on our own server and everyone sees it without signing in: Ranked 1v1, 3v3, Arena, 5v5, Cards, Top damage and Boss damage','Card rank shows next to your name and your rival\'s online, plus a Card leaderboard button','The search screen shows how many players are online and searching','Card Clash: 14 boss cards from the game (Crimson Titan, Abyss Queen, Baron, Frost Queen...), each one with its own effect']},
@@ -7271,7 +7275,7 @@ function nfMyData(){return {char:S.char,comp:S.comp||null,perk:perksOf(S.char||'
 function nfHello(data){nfSend({t:'hello',mode:'f',name:myName(),rp:S.rp||0,data:Object.assign(nfMyData(),data||{})});if(NF)NF.hello=1}
 function nfRoom(m,mode,onStart,defer){const N=NF={mode,seat:m.seat,room:m.room,last:Date.now(),started:false,rdy:[false,false],t:0};
   const ws=N.ws=new WebSocket(`${ccWsUrl()}/room/${m.room}?seat=${m.seat}&seed=${m.seed}`);
-  ws.onopen=()=>{if(!defer)nfHello()};
+  ws.onopen=()=>{nfRt({k:'in',nm:myName()});if(!defer)nfHello()};
   ws.onmessage=e=>{let x;try{x=JSON.parse(e.data)}catch(er){return}N.last=Date.now();
     if(x.t==='start'&&!N.started){N.started=true;const o=(x.datas||[])[1-N.seat]||{};onStart(o,x)}
     else if(x.t==='rt')nfOnRt(x.d||{});
@@ -7322,17 +7326,61 @@ tagStart=(F0=>function(team,foes){const r=F0.apply(this,arguments);try{if(NF&&NF
 tagNextE=(F0=>function(){const r=F0.apply(this,arguments);try{if(R&&R.net)nfSetupE(R.E)}catch(e){}return r})(tagNextE);
 tagNextP=(F0=>function(){const r=F0.apply(this,arguments);try{if(R&&R.net&&NF){NF._deadSent=0;NF._sig='';NF._ps='';nfSnap()}}catch(e){}return r})(tagNextP);
 tagFinish=(F0=>function(win){const net=R&&R.net;const r=F0.apply(this,arguments);if(net){try{nfSnap();nfSend({t:'over'})}catch(e){}setTimeout(()=>{if(R)R.net=0;nfClose()},2500)}return r})(tagFinish);
-tagPick=(F0=>function(){auInit();sfx('click');const rk=rankOf(S.tagRp||0);
-  nfQueue('f3',m=>{nfRoom(m,'f3',(od)=>{const foes=(Array.isArray(od.team)?od.team:[]).filter(id=>CHARS[id]).slice(0,3);while(foes.length<3)foes.push(CHAR_IDS[Math.floor(Math.random()*CHAR_IDS.length)]);
-      const team=NF.team;tagVsShow(team,foes,()=>loadUI(()=>tagStart(team,foes),null))},true);
-    champSelect({team:3,title:LL('3 ضد 3 أونلاين · ','3v3 online · ')+tr(rk.full),onDone:(team)=>{if(!NF)return;NF.team=team.slice(0,3);nfHello({team:NF.team});toast(LL('مستنيين الخصم يختار...','Waiting for the rival to pick...'))},onCancel:()=>{nfRt({k:'bye'});toast(LL('رفضت الماتش','Match declined'));setTimeout(nfClose,300)}})},()=>F0.call(this))})(tagPick);
 
 pvpFinish=(F0=>function(win){const net=R&&R.net;const r=F0.apply(this,arguments);if(net){try{nfSnap();nfSend({t:'over'})}catch(e){}setTimeout(()=>{if(R)R.net=0;nfClose()},2500);try{S.onW=(S.onW||0)+(win?1:0);S.onG=(S.onG||0)+1;save()}catch(e){}}return r})(pvpFinish);
-/* ranked 1v1: online first */
-findMatch=(F0=>function(o){if((o&&o.lv)||TOUR_FIGHT)return F0.apply(this,arguments);auInit();sfx('click');
+
+/* =================== ONLINE SHARED DRAFT (ban & pick with the real rival) =================== */
+/* both phones run the same order; only the player whose turn it is decides, and sends it through the room */
+const NF_PICK_ORDER={1:[0,1],3:[0,1,1,0,0,1]};
+function nfDraft(n,title,onDone){document.getElementById('cs')?.remove();const d=document.createElement('div');d.id='cs';d.classList.add('nfdr');document.body.appendChild(d);
+  const me=NF?NF.seat:0,order=NF_PICK_ORDER[n]||NF_PICK_ORDER[1],pool=csPool(),free=freeRot();
+  const st={bans:[undefined,undefined],picks:[],sel:null,t:15,done:false,stepKey:''};
+  const D=NF.dr={st,on:null};
+  const taken=()=>[...st.bans,...st.picks.map(p=>p.id)].filter(Boolean);
+  const phase=()=>st.done?'ready':(st.bans[0]===undefined||st.bans[1]===undefined)?'ban':'pick';
+  const turn=()=>order[st.picks.length];
+  const myTurn=()=>phase()==='ban'?st.bans[me]===undefined:(phase()==='pick'&&turn()===me);
+  const sideIds=s=>st.picks.filter(p=>p.s===s).map(p=>p.id);
+  const autoPick=list=>{const l=list.filter(x=>!taken().includes(x));const l2=l.length?l:CHAR_IDS.filter(x=>!taken().includes(x));return l2[Math.floor(Math.random()*l2.length)]||null};
+  const finish=()=>{st.done=true;clearInterval(iv);draw();sfx('morph');setTimeout(()=>{d.remove();if(NF)NF.dr=null;onDone(sideIds(me),sideIds(1-me),st.bans.slice())},1600)};
+  const advance=()=>{const key=phase()+st.picks.length;if(key!==st.stepKey){st.stepKey=key;st.sel=null;st.t=phase()==='ban'?15:20;if(phase()==='pick'&&myTurn()){sfx('morph');try{buzz(25)}catch(e){}}}
+    if(phase()==='pick'&&st.picks.length>=order.length)return finish();draw()};
+  const doBan=id=>{if(st.bans[me]!==undefined)return;st.bans[me]=id||null;nfRt({k:'dr',t:'ban',id:id||null});if(id){sfx('boom');try{voPlay(id+'_ban')}catch(e){}}advance()};
+  const doPick=id=>{if(!myTurn()||phase()!=='pick')return;if(!id||taken().includes(id))id=autoPick(pool);if(!id)return;st.picks.push({s:me,id});nfRt({k:'dr',t:'pick',n:st.picks.length-1,id});try{voPlay(id)}catch(e){}sfx('morph');d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),350);advance()};
+  D.on=m=>{if(st.done)return;if(m.t==='ban'){if(st.bans[1-me]===undefined){st.bans[1-me]=m.id||null;if(m.id)sfx('boom')}}
+    else if(m.t==='pick'){if(m.n===st.picks.length&&turn()===1-me){let id=m.id;if(!CHARS[id]||taken().includes(id))id=autoPick(CHAR_IDS);st.picks.push({s:1-me,id});try{voPlay(id)}catch(e){}sfx('click')}}advance()};
+  const tick=()=>{if(st.done)return;st.t--;if(st.t<=0){if(phase()==='ban'&&st.bans[me]===undefined)doBan(st.sel);else if(phase()==='pick'&&myTurn())doPick(st.sel)}const te=d.querySelector('.cs-t');if(te)te.textContent=Math.max(0,st.t)};
+  const slot=(id,i,side,cur)=>`<div class="cs-slot${id?' on':''}${cur?' cur':''}">${id?`<img src="${avSrc(id)}" alt=""><div><b>${CHARS[id].name}</b><small>${roleName(id)}</small></div>${side==='me'?mastBadge(id):''}`:`<i class="cs-q">${cur?'…':'?'}</i><div><b>${side==='me'?LL('بطلك','Your pick'):(NF&&NF.oppName)||LL('الخصم','Rival')}</b>${cur?`<small>${side==='me'?LL('دورك!','Your turn!'):LL('بيختار...','Picking...')}</small>`:''}</div>`}</div>`;
+  function draw(){const ph=phase();
+    if(ph==='ready'){d.innerHTML=`<div class="cs-acc"><b>${LL('استعد!','GET READY')}</b><div class="cs-vs">${sideIds(me).map(id=>`<img src="${avSrc(id)}">`).join('')}<i>VS</i>${sideIds(1-me).map(id=>`<img src="${avSrc(id)}">`).join('')}</div></div>`;return}
+    const mine=myTurn(),list=ph==='ban'?CHAR_IDS:pool,sel=st.sel,tk=taken();
+    const title=ph==='ban'?(mine?LL('احظر بطل','BAN A HERO'):LL('مستنيين حظر الخصم...','Waiting for the rival ban...')):(mine?LL('دورك! اختار بطل','YOUR TURN! PICK'):LL('الخصم بيختار...','RIVAL IS PICKING...'));
+    const mI=sideIds(me),oI=sideIds(1-me),nextMe=ph==='pick'&&turn()===me,nextOp=ph==='pick'&&turn()===1-me;
+    d.innerHTML=`<div class="cs-top"><b class="cs-ph${ph==='ban'?' ban':''}${mine?'':' wait'}">${title}</b><span class="cs-t">${st.t}</span><div class="cs-bans"><small>${LL('محظور','Bans')}</small>${[st.bans[me],st.bans[1-me]].map(b=>b?`<img src="${avSrc(b)}" alt="">`:'<i></i>').join('')}</div></div>
+      <div class="cs-main"><div class="cs-side">${Array.from({length:n},(_,i)=>slot(mI[i],i,'me',nextMe&&i===mI.length)).join('')}</div>
+        <div class="cs-grid${mine?'':' nfoff'}">${list.map(id=>{const dis=!mine||(ph==='pick'?tk.includes(id):st.bans.includes(id));return `<button class="cs-h${sel===id?' sel':''}${tk.includes(id)?' dis':''}" data-cs="${id}"${dis?' disabled':''}><img src="${avSrc(id)}" alt=""><b>${CHARS[id].name}</b><i class="rolebd" style="--rc:${ROLES[roleOf(id)].col}">${roleName(id)}</i>${ph==='pick'?mastBadge(id).replace('mbadge','mbadge oncard'):''}${ph==='pick'&&free.includes(id)&&!owns(id)?`<em>${LL('مجاني','FREE')}</em>`:''}</button>`}).join('')}</div>
+        <div class="cs-pv">${sel?`<img class="cs-art" src="${heroArt(sel)}" alt=""><b>${CHARS[sel].name}</b><small>${roleName(sel)} · ${LL('ماستري ','Mastery ')+mastLv(sel)}</small>`:`<small class="cs-hint">${mine?(ph==='ban'?LL('اختار بطل تحظره أو استنى','Choose a hero to ban, or wait'):LL('اختار بطل من القايمة','Choose a hero from the list')):LL('استنى دورك — اختيار الخصم بيظهر قدامك على طول','Wait for your turn — the rival’s choice shows up live')}</small>`}
+          <button class="go cs-lock${ph==='ban'?' ban':''}"${sel&&mine?'':' disabled'}>${ph==='ban'?LL('احظر','BAN'):LL('تثبيت','LOCK IN')}</button></div>
+        <div class="cs-side op">${Array.from({length:n},(_,i)=>slot(oI[i],i,'op',nextOp&&i===oI.length)).join('')}</div></div>`;
+    d.querySelector('.cs-lock').onclick=()=>{if(!st.sel||!myTurn())return;if(phase()==='ban')doBan(st.sel);else doPick(st.sel)};
+    d.querySelector('.cs-grid').onclick=e=>{const b=e.target.closest('[data-cs]');if(!b||b.disabled)return;st.sel=b.dataset.cs;sfx('click');const g=d.querySelector('.cs-grid'),y=g.scrollTop;draw();d.querySelector('.cs-grid').scrollTop=y}}
+  const iv=setInterval(tick,1000);
+  /* wait until both phones are in the room */
+  const wait=()=>{if(!NF||NF.dr!==D){clearInterval(iv);return}if(NF.drIn){advance();return}d.innerHTML=`<div class="cs-acc"><b>${LL('لقينا لاعب!','PLAYER FOUND')}</b><small>${title||''}</small><small>${LL('بنوصّلكم ببعض...','Connecting you...')}</small></div>`;st.t=15;setTimeout(wait,300)};wait()}
+/* room handshake + draft messages */
+nfOnRt=(F0=>function(d){if(d&&d.k==='in'){if(NF){if(!NF.inAck){NF.inAck=1;nfRt({k:'in',nm:myName()})}if(d.nm)NF.oppName=String(d.nm).slice(0,20);NF.drIn=1}return}
+  if(d&&d.k==='dr'){if(NF&&NF.dr&&NF.dr.on)NF.dr.on(d);return}return F0.apply(this,arguments)})(nfOnRt);
+nfLeft=(F0=>function(){if(NF&&!NF.started)document.getElementById('cs')?.remove();return F0.apply(this,arguments)})(nfLeft);
+/* ranked 1v1 + 3v3: queue -> room -> shared draft -> start */
+findMatch=(F0=>function(o){if((o&&o.lv)||TOUR_FIGHT)return F0.apply(this,arguments);auInit();sfx('click');const rk=rankOf(S.rp);
   nfQueue('f1',m=>{nfRoom(m,'f1',(od)=>{const base=makeOpp();OPP=Object.assign(base,{name:od.name||m.opp.name||'Player',rp:+od.rp||m.opp.rp||0,char:CHARS[od.char]?od.char:base.char,comp:od.comp&&typeof COMPS!=='undefined'&&COMPS[od.comp]?od.comp:null,perk:od.perk||null,net:1});
       if(OPP.perk){const p={};for(const k of KEYS)p[k]=Math.max(0,Math.min(PERK_MAX,+OPP.perk[k]||0));OPP.perk=p}
-      vsShow(()=>loadUI(()=>{show('play');startRun('pvp')},()=>music(true)))})},()=>F0.call(this))})(findMatch);
+      vsShow(()=>loadUI(()=>{show('play');startRun('pvp')},()=>music(true)))},true);NF.oppName=m.opp&&m.opp.name;
+    nfDraft(1,LL('رانكد أونلاين · ','Ranked online · ')+tr(rk.full),(mine)=>{if(!NF)return;if(mine[0]&&mine[0]!==S.char)switchChar(mine[0]);save();nfHello();toast(LL('مستنيين الخصم...','Waiting for the rival...'))})},()=>F0.call(this))})(findMatch);
+tagPick=(F0=>function(){auInit();sfx('click');const rk=rankOf(S.tagRp||0);
+  nfQueue('f3',m=>{nfRoom(m,'f3',(od)=>{const foes=(Array.isArray(od.team)?od.team:[]).filter(id=>CHARS[id]).slice(0,3);while(foes.length<3)foes.push(CHAR_IDS[Math.floor(Math.random()*CHAR_IDS.length)]);
+      const team=NF.team;tagVsShow(team,foes,()=>loadUI(()=>tagStart(team,foes),null))},true);NF.oppName=m.opp&&m.opp.name;
+    nfDraft(3,LL('3 ضد 3 أونلاين · ','3v3 online · ')+tr(rk.full),(team)=>{if(!NF)return;NF.team=team.slice(0,3);nfHello({team:NF.team})})},()=>F0.call(this))})(tagPick);
 
 setTimeout(achBadge,1500);
 /* a stable little leaderboard around your rank */
